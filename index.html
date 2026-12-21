@@ -2,1858 +2,1372 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>만신전 연대기 — 차원 관측 및 신전 대리전</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>만신전 연대기 — 다차원 용사 관측 및 신전 대리전</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg-void: #0D0E10;
-  --bg-slab: #15171A;
-  --bg-card: #1C1F24;
-  --bg-inset: #111316;
-  --border-subtle: #2A2E35;
-  --border-stone: #3F3B33;
-  --border-gold: #9E824C;
-  --text-primary: #E3DDD1;
-  --text-secondary: #A49D91;
-  --text-muted: #6E6960;
-  --accent-gold: #C6A467;
-  --accent-gold-dim: #7A633A;
-  --signal-crimson: #B84A4A;
-  --signal-verdigris: #5E9481;
-  --signal-indigo: #6C7FA6;
-  --signal-ochre: #C48B45;
-
-  --font-serif: 'Noto Serif KR', 'Batang', 'AppleMyungjo', Georgia, serif;
-  --font-sans: 'Pretendard', 'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  background: var(--bg-void);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-}
-button, input, select, textarea {
-  font-family: inherit;
-  color: inherit;
-}
-button {
-  cursor: pointer;
-  background: var(--bg-card);
-  border: 1px solid var(--border-stone);
-  border-radius: 3px;
-  padding: 7px 13px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
-}
-button:hover:not(:disabled) {
-  border-color: var(--border-gold);
-  background: #23272D;
-}
-button:disabled {
-  opacity: 0.42;
-  cursor: not-allowed;
-}
-button.btn-primary {
-  background: rgba(198, 164, 103, 0.14);
-  border-color: var(--accent-gold);
-  color: #F0E6D2;
-}
-button.btn-primary:hover:not(:disabled) {
-  background: rgba(198, 164, 103, 0.24);
-}
-button.btn-danger {
-  background: rgba(184, 74, 74, 0.12);
-  border-color: var(--signal-crimson);
-  color: #E8A6A6;
-}
-button.btn-danger:hover:not(:disabled) {
-  background: rgba(184, 74, 74, 0.22);
-}
-button.btn-ghost {
-  background: transparent;
-  border-color: var(--border-subtle);
-  color: var(--text-secondary);
-}
-button.btn-sm { padding: 4px 9px; font-size: 12px; }
-
-input[type="text"], input[type="password"], select, textarea {
-  background: var(--bg-inset);
-  border: 1px solid var(--border-stone);
-  border-radius: 3px;
-  padding: 8px 10px;
-  font-size: 13px;
-  color: var(--text-primary);
-  width: 100%;
-}
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--border-gold);
-}
-
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.serif {
-  font-family: var(--font-serif);
-  word-break: keep-all;
-}
-
-/* Header & Navigation */
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--bg-slab);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.header-top {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 10px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.god-identity {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-.god-title-main {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--accent-gold);
-  letter-spacing: -0.01em;
-}
-.god-xp-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  color: var(--text-secondary);
-}
-.mini-bar {
-  width: 90px;
-  height: 5px;
-  background: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-}
-.mini-bar-fill {
-  height: 100%;
-  background: var(--accent-gold);
-  transition: width 250ms ease;
-}
-.header-resources {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.res-pill {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-.res-val {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--accent-gold);
-}
-.dp-delta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  margin-left: 4px;
-  font-weight: 600;
-}
-.dp-delta.pos { color: var(--signal-verdigris); }
-.dp-delta.neg { color: var(--signal-crimson); }
-
-.header-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.api-status-badge {
-  font-size: 11.5px;
-  padding: 4px 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-inset);
-  border-radius: 3px;
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--text-muted);
-}
-.status-dot.ready { background: var(--signal-verdigris); }
-.status-dot.busy { background: var(--accent-gold); }
-.status-dot.err { background: var(--signal-crimson); }
-.btn-warn-ring {
-  border-color: var(--signal-ochre) !important;
-  color: var(--signal-ochre) !important;
-}
-
-.tab-bar {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 18px;
-  display: flex;
-  gap: 4px;
-  border-top: 1px solid var(--border-subtle);
-}
-.tab-btn {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  padding: 10px 18px;
-  color: var(--text-secondary);
-  font-size: 13.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.tab-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-primary);
-  border-color: transparent;
-}
-.tab-btn.active {
-  color: var(--accent-gold);
-  border-bottom-color: var(--accent-gold);
-}
-.tab-tag {
-  font-size: 10.5px;
-  padding: 1px 5px;
-  border: 1px solid var(--accent-gold-dim);
-  color: var(--accent-gold);
-  border-radius: 2px;
-}
-
-/* Main Layout */
-.app-container {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 18px;
-}
-.tx-banner {
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  background: rgba(184, 74, 74, 0.11);
-  border: 1px solid var(--signal-crimson);
-  border-radius: 3px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.tx-banner.busy-banner {
-  background: rgba(198, 164, 103, 0.10);
-  border-color: var(--border-gold);
-}
-.tx-banner-text {
-  font-size: 13px;
-  color: var(--text-primary);
-}
-.tx-banner-sub {
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-top: 3px;
-}
-.tx-banner-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.split-layout {
-  display: grid;
-  grid-template-columns: minmax(290px, 35%) 1fr;
-  gap: 18px;
-  align-items: start;
-}
-.sticky-panel {
-  position: sticky;
-  top: 104px;
-}
-@media (max-width: 920px) {
-  .split-layout { grid-template-columns: 1fr; }
-  .sticky-panel { position: static; }
-}
-
-/* Panels & Cards */
-.slab {
-  background: var(--bg-slab);
-  border: 1px solid var(--border-subtle);
-  border-radius: 3px;
-  padding: 16px;
-}
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-stone);
-  border-radius: 3px;
-  padding: 14px;
-}
-.inset-box {
-  background: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-  border-radius: 3px;
-  padding: 12px 14px;
-}
-.quote-box {
-  background: var(--bg-inset);
-  border-left: 2px solid var(--accent-gold-dim);
-  padding: 11px 14px;
-  margin: 12px 0;
-  font-family: var(--font-serif);
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--text-primary);
-}
-.quote-speaker {
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--accent-gold);
-  margin-bottom: 4px;
-  letter-spacing: 0.03em;
-}
-.section-title {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-primary);
-  padding-bottom: 8px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border-gold);
-  letter-spacing: -0.02em;
-}
-.sub-title {
-  font-family: var(--font-serif);
-  font-size: 16.5px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-.label-row {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 6px;
-}
-.narrative-body {
-  font-family: var(--font-serif);
-  font-size: 15.5px;
-  line-height: 1.85;
-  letter-spacing: -0.01em;
-  max-width: 68ch;
-  color: var(--text-primary);
-  white-space: pre-line;
-}
-
-/* Badges & Grades */
-.badge {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 2px 7px;
-  border-radius: 2px;
-  border: 1px solid var(--border-stone);
-  background: var(--bg-inset);
-  color: var(--text-secondary);
-  letter-spacing: 0.03em;
-}
-.badge-gold { border-color: var(--accent-gold-dim); color: var(--accent-gold); background: rgba(198,164,103,0.1); }
-.badge-crimson { border-color: var(--signal-crimson); color: #E28B8B; background: rgba(184,74,74,0.12); }
-.badge-verdigris { border-color: var(--signal-verdigris); color: #8AC2AE; background: rgba(94,148,129,0.12); }
-.badge-indigo { border-color: var(--signal-indigo); color: #9DB1D6; background: rgba(108,127,166,0.12); }
-.badge-ochre { border-color: var(--signal-ochre); color: #E0AE6C; background: rgba(196,139,69,0.12); }
-
-.grade-badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 2px;
-  border: 1px solid;
-  letter-spacing: 0.04em;
-}
-.grade-E { color: #736E65; border-color: #2E2C28; background: #141413; }
-.grade-D { color: #969188; border-color: #3E3C37; background: #191816; }
-.grade-C { color: #6F9480; border-color: #4D6A5B; background: rgba(111, 148, 128, 0.10); }
-.grade-B { color: #6A8BAE; border-color: #4B6580; background: rgba(106, 139, 174, 0.12); }
-.grade-A { color: #A07CC0; border-color: #74588F; background: rgba(160, 124, 192, 0.13); }
-.grade-S { color: #CFA968; border-color: #9E824C; background: rgba(207, 169, 104, 0.14); }
-.grade-SS { color: #D47259; border-color: #B55841; background: rgba(212, 114, 89, 0.15); }
-.grade-SSS {
-  color: #F2ECE0;
-  border-color: #C6A467;
-  outline: 1px solid #C6A467;
-  outline-offset: 1px;
-  background: #12110E;
-  box-shadow: 0 0 12px rgba(198, 164, 103, 0.18);
-}
-
-/* Stat Bars */
-.stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 12px;
-}
-.stat-row {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.stat-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-.stat-bar {
-  height: 6px;
-  background: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-}
-.stat-bar-fill {
-  height: 100%;
-  background: var(--accent-gold);
-}
-.stat-bar-fill.verdigris { background: var(--signal-verdigris); }
-.stat-bar-fill.indigo { background: var(--signal-indigo); }
-.stat-bar-fill.crimson { background: var(--signal-crimson); }
-.stat-bar-fill.ochre { background: var(--signal-ochre); }
-
-/* Grids & Lists */
-.candidates-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 14px;
-}
-@media (max-width: 960px) {
-  .candidates-grid { grid-template-columns: 1fr; }
-}
-.candidate-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-.choice-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.choice-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-stone);
-  border-radius: 3px;
-  padding: 11px 13px;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-.choice-card:hover { border-color: var(--border-gold); }
-.choice-card.selected {
-  border-color: var(--accent-gold);
-  background: rgba(198, 164, 103, 0.10);
-}
-.interv-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
-@media (max-width: 720px) {
-  .interv-grid { grid-template-columns: repeat(2, 1fr); }
-}
-.interv-btn {
-  text-align: left;
-  padding: 9px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.interv-btn.selected {
-  border-color: var(--accent-gold);
-  background: rgba(198, 164, 103, 0.12);
-}
-
-.scroll-list {
-  max-height: calc(100vh - 240px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-right: 4px;
-}
-.list-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border-stone);
-  border-radius: 3px;
-  padding: 10px 12px;
-  cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-.list-item:hover { border-color: var(--border-gold); }
-.list-item.active {
-  border-color: var(--accent-gold);
-  background: rgba(198, 164, 103, 0.10);
-}
-
-.filter-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-  align-items: center;
-}
-.filter-bar select, .filter-bar input {
-  width: auto;
-  min-width: 110px;
-  padding: 6px 9px;
-  font-size: 12.5px;
-}
-
-.divider {
-  border: none;
-  border-top: 1px solid var(--border-subtle);
-  margin: 14px 0;
-}
-.flex-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.tag-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-/* Crisis Banner */
-.crisis-banner {
-  padding: 9px 12px;
-  border-radius: 3px;
-  border: 1px solid var(--border-stone);
-  margin-bottom: 14px;
-  font-size: 12.5px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.crisis-낮음 { background: rgba(94,148,129,0.08); border-color: #3B5C50; }
-.crisis-보통 { background: rgba(198,164,103,0.08); border-color: #6B5A38; }
-.crisis-높음 { background: rgba(196,139,69,0.12); border-color: var(--signal-ochre); }
-.crisis-치명 { background: rgba(184,74,74,0.14); border-color: var(--signal-crimson); }
-
-/* Accordion */
-details.chronicle-acc {
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-inset);
-  border-radius: 3px;
-  margin-bottom: 14px;
-}
-details.chronicle-acc summary {
-  padding: 9px 12px;
-  cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  user-select: none;
-}
-.acc-body {
-  padding: 0 12px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 360px;
-  overflow-y: auto;
-}
-
-/* Holy War Scoreboard */
-.scoreboard {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 14px;
-  align-items: center;
-  margin-bottom: 16px;
-}
-@media (max-width: 780px) {
-  .scoreboard { grid-template-columns: 1fr; }
-}
-.roster-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.fighter-slot {
-  background: var(--bg-card);
-  border: 1px solid var(--border-stone);
-  padding: 8px 10px;
-  border-radius: 3px;
-}
-.fighter-slot.active-fighter {
-  border-color: var(--accent-gold);
-  background: rgba(198,164,103,0.10);
-}
-.fighter-slot.defeated {
-  opacity: 0.45;
-  border-style: dashed;
-}
-.prep-slots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.prep-slot-box {
-  background: var(--bg-inset);
-  border: 1px dashed var(--border-stone);
-  border-radius: 3px;
-  padding: 12px;
-  min-height: 110px;
-}
-.prep-slot-box.filled {
-  border-style: solid;
-  border-color: var(--border-gold);
-  background: var(--bg-card);
-}
-
-/* Modals */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 6, 8, 0.80);
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal-backdrop.open { display: flex; }
-.modal-box {
-  background: var(--bg-slab);
-  border: 1px solid var(--border-gold);
-  border-radius: 3px;
-  width: 100%;
-  max-width: 560px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 20px;
-}
-.form-group {
-  margin-bottom: 13px;
-}
-.form-group label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-}
-.help-text {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.toast-wrap {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 150;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 360px;
-}
-.toast {
-  background: var(--bg-slab);
-  border: 1px solid var(--border-gold);
-  padding: 10px 14px;
-  border-radius: 3px;
-  font-size: 12.5px;
-  color: var(--text-primary);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-}
-.toast.err { border-color: var(--signal-crimson); }
-.toast.ok { border-color: var(--signal-verdigris); }
-
-.empty-state {
-  text-align: center;
-  padding: 36px 20px;
-  color: var(--text-secondary);
-  border: 1px dashed var(--border-subtle);
-  border-radius: 3px;
-}
-.two-col-equal {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-@media (max-width: 780px) {
-  .two-col-equal { grid-template-columns: 1fr; }
-}
-.table-compact {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-.table-compact th, .table-compact td {
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 6px 8px;
-  text-align: left;
-}
-.table-compact th {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
+:root{--bg-void:#0D0E10;--bg-slab:#15171A;--bg-card:#1C1F24;--bg-inset:#111316;--b-sub:#2A2E35;--b-stone:#3F3B33;--b-gold:#9E824C;--t-pri:#E3DDD1;--t-sec:#A49D91;--t-mut:#6E6960;--gold:#C6A467;--gold-d:#7A633A;--crim:#B84A4A;--verd:#5E9481;--indi:#6C7FA6;--ochr:#C48B45;--f-ser:'Noto Serif KR','Batang',Georgia,serif;--f-san:'Pretendard','Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;--f-mon:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg-void);color:var(--t-pri);font-family:var(--f-san);font-size:14px;line-height:1.55;min-height:100vh;touch-action:manipulation;-webkit-tap-highlight-color:rgba(198,164,103,.22);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font-family:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;background:var(--bg-card);border:1px solid var(--b-stone);border-radius:3px;min-height:38px;padding:8px 13px;font-size:13px;font-weight:500;user-select:none;-webkit-user-select:none;transition:border-color 150ms ease,background 150ms ease}
+button:hover:not(:disabled){border-color:var(--b-gold);background:#22262C}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.pri{border-color:var(--gold);background:rgba(198,164,103,.12);color:var(--t-pri)}
+button.pri:hover:not(:disabled){background:rgba(198,164,103,.22)}
+button.dan{border-color:var(--crim);background:rgba(184,74,74,.12);color:#E5B4B4}
+button.sm{min-height:32px;padding:5px 10px;font-size:12px}
+input,select,textarea{background:var(--bg-inset);border:1px solid var(--b-sub);border-radius:3px;padding:8px 10px;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b-gold)}
+.mono{font-family:var(--f-mon);font-variant-numeric:tabular-nums}
+.ser{font-family:var(--f-ser);word-break:keep-all}
+header{position:sticky;top:0;z-index:20;background:var(--bg-slab);border-bottom:1px solid var(--b-sub)}
+.h-top{max-width:1280px;margin:0 auto;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.h-brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.h-title{font-family:var(--f-ser);font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--gold)}
+.h-res{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.h-res b{color:var(--gold);font-family:var(--f-mon)}
+.h-tools{display:flex;gap:8px;align-items:center}
+.dot{display:inline-block;padding:2px 7px;border:1px solid var(--b-sub);border-radius:2px;font-size:11.5px;color:var(--t-sec)}
+.dot.busy{border-color:var(--ochr);color:var(--ochr);background:rgba(196,139,69,.1)}
+.dot.err{border-color:var(--crim);color:var(--crim);background:rgba(184,74,74,.1)}
+.dot.ok{border-color:var(--verd);color:var(--verd)}
+.warn-btn{border-color:var(--crim)!important;color:#E5B4B4}
+nav{max-width:1280px;margin:0 auto;padding:0 14px;display:flex;gap:2px;border-top:1px solid #1E2127;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav button{background:none;border:none;border-bottom:2px solid transparent;border-radius:0;min-height:42px;padding:10px 14px;color:var(--t-sec);font-weight:600;white-space:nowrap;flex-shrink:0}
+nav button.act{color:var(--gold);border-bottom-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:16px 14px 48px}
+.split{display:grid;grid-template-columns:35% 1fr;gap:16px;align-items:start}
+.sticky{position:sticky;top:112px}
+.panel{background:var(--bg-slab);border:1px solid var(--b-sub);border-radius:3px;padding:15px}
+.card{background:var(--bg-card);border:1px solid var(--b-stone);border-radius:3px;padding:13px;transition:border-color 150ms ease}
+.card.sel{border-color:var(--b-gold);background:rgba(198,164,103,.08)}
+.card.click{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.card.click:hover{border-color:var(--b-gold)}
+.inset{background:var(--bg-inset);border:1px solid var(--b-sub);border-radius:2px;padding:12px}
+.quote{background:var(--bg-inset);border-left:2px solid var(--gold-d);padding:10px 14px;font-family:var(--f-ser);font-size:14.5px;line-height:1.75;margin:10px 0}
+.quote small{display:block;font-family:var(--f-san);font-size:11.5px;color:var(--t-sec);margin-bottom:4px}
+.h1{font-family:var(--f-ser);font-size:20px;font-weight:700;border-bottom:1px solid var(--b-gold);padding-bottom:8px;margin-bottom:12px}
+.h2{font-family:var(--f-ser);font-size:17px;font-weight:600;margin-bottom:8px}
+.h3{font-size:12.5px;font-weight:600;color:var(--t-sec);letter-spacing:.05em;text-transform:uppercase;margin:14px 0 7px}
+.prose{font-family:var(--f-ser);font-size:15.5px;line-height:1.85;max-width:68ch;color:var(--t-pri);white-space:pre-line}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bet{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.tag{display:inline-block;padding:2px 6px;font-size:11.5px;border:1px solid var(--b-sub);border-radius:2px;color:var(--t-sec);background:var(--bg-inset)}
+.tag.gold{border-color:var(--gold-d);color:var(--gold);background:rgba(198,164,103,.1)}
+.tag.crim{border-color:var(--crim);color:#DF8A8A;background:rgba(184,74,74,.12)}
+.tag.verd{border-color:var(--verd);color:#8AC2AE;background:rgba(94,148,129,.12)}
+.tag.indi{border-color:var(--indi);color:#A3B6DB;background:rgba(108,127,166,.12)}
+.tag.ochr{border-color:var(--ochr);color:#DFB178;background:rgba(196,139,69,.12)}
+.bar-wrap{margin:5px 0}
+.bar-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--t-sec);margin-bottom:2px}
+.bar{height:6px;background:var(--bg-inset);border:1px solid var(--b-sub);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--gold);transition:width 200ms ease}
+.bar.verd>i{background:var(--verd)}.bar.crim>i{background:var(--crim)}.bar.indi>i{background:var(--indi)}.bar.ochr>i{background:var(--ochr)}
+.g-badge{display:inline-block;padding:1px 7px;font-family:var(--f-mon);font-size:12px;font-weight:600;border-radius:2px}
+.g-E{color:#736E65;border:1px solid #2E2C28;background:var(--bg-inset)}
+.g-D{color:#969188;border:1px solid #3E3C37;background:var(--bg-inset)}
+.g-C{color:#6F9480;border:1px solid #4A6657;background:rgba(111,148,128,.1)}
+.g-B{color:#6A8BAE;border:1px solid #49617B;background:rgba(106,139,174,.12)}
+.g-A{color:#A07CC0;border:1px solid #6E5287;background:rgba(160,124,192,.13)}
+.g-S{color:#CFA968;border:1px solid #9E824C;background:rgba(207,169,104,.14)}
+.g-SS{color:#D47259;border:1px solid #B55841;background:rgba(212,114,89,.15)}
+.g-SSS{color:#F2ECE0;border:1px solid #C6A467;outline:1px solid #7A633A;outline-offset:1px;background:#111316;box-shadow:0 0 12px rgba(198,164,103,.18)}
+.banner{padding:11px 14px;border-radius:3px;border:1px solid var(--b-sub);margin-bottom:14px;font-size:13px}
+.banner.err{border-color:var(--crim);background:rgba(184,74,74,.11)}
+.banner.warn{border-color:var(--ochr);background:rgba(196,139,69,.1)}
+.banner.info{border-color:var(--indi);background:rgba(108,127,166,.1)}
+.scroll-list{max-height:70vh;overflow-y:auto;padding-right:4px}
+details{border:1px solid var(--b-sub);border-radius:2px;background:var(--bg-inset);padding:8px 11px;margin:8px 0}
+summary{cursor:pointer;font-size:12.5px;color:var(--t-sec);font-weight:500;padding:4px 0}
+.modal-bg{position:fixed;inset:0;background:rgba(5,6,8,.78);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg-slab);border:1px solid var(--b-gold);border-radius:3px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:16px}
+.muted{color:var(--t-mut);font-size:12.5px}.sec{color:var(--t-sec);font-size:13px}
+.hr{border:none;border-top:1px solid var(--b-sub);margin:12px 0}
+@media(max-width:860px){header{position:relative}.split,.grid3,.grid2{grid-template-columns:1fr}.sticky{position:static}}
 </style>
 </head>
 <body>
-
-<header class="app-header">
-  <div class="header-top">
-    <div class="god-identity" id="btn-god-info" title="신격 위계 상세 보기">
-      <div>
-        <div class="god-title-main" id="hdr-god-title">1위계 · 이름 없는 관측자</div>
-        <div class="god-xp-wrap">
-          <span>신위 경험치</span>
-          <div class="mini-bar"><div class="mini-bar-fill" id="hdr-xp-fill" style="width:0%"></div></div>
-          <span class="mono" id="hdr-xp-text">0 / 100</span>
-        </div>
-      </div>
+<header>
+  <div class="h-top">
+    <div class="h-brand">
+      <span class="h-title">◆ 만신전 연대기</span>
+      <span id="hdr-god" class="tag gold"></span>
+      <span id="hdr-xp" class="muted mono"></span>
     </div>
-
-    <div class="header-resources">
-      <div class="res-pill">
-        <span>보유 신력</span>
-        <span class="res-val" id="hdr-dp">120 / 300 DP</span>
-        <span class="dp-delta" id="hdr-dp-delta"></span>
-      </div>
-      <div class="res-pill">
-        <span>신전 영령</span>
-        <span class="res-val" id="hdr-slots">0 / 2</span>
-      </div>
-      <div class="res-pill">
-        <span>해금 차원</span>
-        <span class="res-val" id="hdr-dim-tier">1위계</span>
-      </div>
+    <div class="h-res">
+      <span>신력 <b id="hdr-dp">0</b> <span id="hdr-dp-diff" class="mono"></span></span>
+      <span>영령 <b id="hdr-slots">0/2</b></span>
+      <span id="hdr-status" class="dot">대기</span>
     </div>
-
-    <div class="header-tools">
-      <span class="api-status-badge" id="api-status-badge">
-        <span class="status-dot" id="api-status-dot"></span>
-        <span id="api-status-text">키 미설정</span>
-      </span>
-      <button id="btn-open-api" class="btn-sm">API 설정</button>
-      <button id="btn-open-save" class="btn-sm">저장/불러오기</button>
+    <div class="h-tools">
+      <button id="btn-api" class="sm" onclick="A.openModal('api')">API 설정</button>
+      <button class="sm" onclick="A.openModal('save')">저장/불러오기</button>
     </div>
   </div>
-
-  <nav class="tab-bar" id="tab-bar">
-    <button class="tab-btn active" data-tab="observe">관측실 <span class="tab-tag" id="tag-observe" style="display:none">진행중</span></button>
-    <button class="tab-btn" data-tab="pantheon">신전 <span class="tab-tag" id="tag-pantheon" style="display:none">0</span></button>
-    <button class="tab-btn" data-tab="holywar">성전 <span class="tab-tag" id="tag-holywar" style="display:none">교전중</span></button>
-    <button class="tab-btn" data-tab="dimensions">차원록</button>
-  </nav>
+  <nav id="tabs"></nav>
 </header>
 
-<main class="app-container">
-  <div id="tx-banner-slot"></div>
-  <div id="main-view"></div>
+<main>
+  <div id="tx-banner"></div>
+  <div id="view"></div>
 </main>
 
-<!-- API Settings Modal -->
-<div class="modal-backdrop" id="modal-api">
-  <div class="modal-box">
-    <div class="flex-between" style="margin-bottom:14px;">
-      <h2 class="sub-title" style="margin:0;">Gemini API 설정</h2>
-      <button class="btn-ghost btn-sm" data-close-modal="modal-api">닫기</button>
+<div id="m-api" class="modal-bg" onclick="if(event.target===this)A.closeModals()">
+  <div class="modal stack">
+    <div class="bet"><div class="h2" style="margin:0">Gemini API 설정</div><button class="sm" onclick="A.closeModals()">닫기</button></div>
+    <div class="muted">API 키는 브라우저 로컬 저장소에만 보관되며 세이브 파일 내보내기에서 자동 제외됩니다.</div>
+    <div><label class="sec">Gemini API 키</label><input id="cfg-key" type="password" placeholder="AIza..."></div>
+    <div class="grid2">
+      <div><label class="sec">기본 모델 (평시 호출)</label>
+        <select id="cfg-model" onchange="A.toggleCustom()">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본·초고속)</option>
+          <option value="gemini-helium">gemini-helium (균형형)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (안정판 Flash)</option>
+          <option value="gemini-4-neon">gemini-4-neon (서사 특화)</option>
+          <option value="gemini-4-carbon">gemini-4-carbon (최상위 추론)</option>
+          <option value="custom">직접 입력...</option>
+        </select>
+      </div>
+      <div><label class="sec">추론 깊이 (thinkingLevel)</label>
+        <select id="cfg-think">
+          <option value="minimal">minimal (최고속)</option>
+          <option value="low">low (권장)</option>
+          <option value="medium">medium (서사 강화)</option>
+          <option value="off">미사용 (구형 모델 호환)</option>
+        </select>
+      </div>
     </div>
-    <div class="form-group">
-      <label for="inp-api-key">Google AI Studio API Key</label>
-      <input type="password" id="inp-api-key" placeholder="AIzaSy...">
-      <div class="help-text">키는 브라우저의 별도 저장소(pantheon_api_config_v1)에만 보관되며 세이브 파일에 포함되지 않습니다.</div>
-    </div>
-    <div class="form-group">
-      <label for="sel-primary-model">기본 모델 (차원 생성 · 일대기 턴 · 교전)</label>
-      <select id="sel-primary-model">
-        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite — 기본값 (초고속 · 무료 티어 지원)</option>
-        <option value="gemini-helium">gemini-helium — 균형형 (고속 고품질 · 무료 티어 지원)</option>
-        <option value="gemini-3.8-flash">gemini-3.8-flash — 안정판 Flash (대체)</option>
-        <option value="gemini-4-neon">gemini-4-neon — 서사 특화 (구 Pro급 · 유료)</option>
-        <option value="gemini-4-carbon">gemini-4-carbon — 최상위 추론 (최고급 · 유료)</option>
-        <option value="custom">직접 입력 (Custom)</option>
-      </select>
-    </div>
-    <div class="form-group" id="wrap-custom-model" style="display:none;">
-      <label for="inp-custom-model">직접 입력 모델 ID</label>
-      <input type="text" id="inp-custom-model" placeholder="예: gemini-3.5-flash-lite">
-    </div>
-    <div class="form-group">
-      <label for="sel-thinking-level">추론 깊이 (thinkingLevel)</label>
-      <select id="sel-thinking-level">
-        <option value="minimal">minimal — 최저 지연 · 최소 토큰 (Flash-Lite 권장)</option>
-        <option value="low">low — 빠른 응답 · 균형 추론 (표준 권장)</option>
-        <option value="medium">medium — 깊은 서사 묘사 (Helium/Neon 권장)</option>
-        <option value="off">전송 안 함 (구형/커스텀 모델 호환)</option>
-      </select>
-      <div class="help-text">최신 Gemini 3.8/4 계열 규격에 따라 temperature 없이 thinkingLevel과 maxOutputTokens(8192)으로 제어합니다.</div>
-    </div>
-    <div class="form-group">
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="chk-dual-model" style="width:auto;">
-        <span>핵심 순간 고급 모델 분리 (임종 전설화 · 대기실 회화 · 성전 결산)</span>
-      </label>
-    </div>
-    <div class="form-group" id="wrap-narrative-model" style="display:none;">
-      <label for="sel-narrative-model">핵심 순간 전용 모델</label>
-      <select id="sel-narrative-model">
-        <option value="gemini-helium">gemini-helium (균형형 · 무료 티어)</option>
-        <option value="gemini-4-neon">gemini-4-neon (서사 특화 · 유료)</option>
-        <option value="gemini-4-carbon">gemini-4-carbon (최상위 · 유료)</option>
+    <div id="cfg-custom-wrap" style="display:none"><label class="sec">직접 입력 모델 ID</label><input id="cfg-custom" placeholder="예: gemini-3.5-flash-lite"></div>
+    <div class="inset stack">
+      <label class="row" style="font-size:13px"><input id="cfg-split" type="checkbox" style="width:auto"> 핵심 순간(전설화 정산·대기실 회화·성전 결산) 고급 모델 분리</label>
+      <select id="cfg-hi">
+        <option value="gemini-helium">gemini-helium</option>
+        <option value="gemini-4-neon">gemini-4-neon</option>
+        <option value="gemini-4-carbon">gemini-4-carbon</option>
         <option value="gemini-3.8-flash">gemini-3.8-flash</option>
       </select>
     </div>
-    <hr class="divider">
-    <div class="flex-between">
-      <button id="btn-test-api" class="btn-ghost">연결 테스트</button>
-      <div style="display:flex;gap:8px;">
-        <button id="btn-save-api" class="btn-primary">설정 저장</button>
-      </div>
-    </div>
-    <div id="api-test-result" class="help-text" style="margin-top:8px;"></div>
-  </div>
-</div>
-
-<!-- Save/Load Modal -->
-<div class="modal-backdrop" id="modal-save">
-  <div class="modal-box">
-    <div class="flex-between" style="margin-bottom:14px;">
-      <h2 class="sub-title" style="margin:0;">연대기 저장 및 불러오기</h2>
-      <button class="btn-ghost btn-sm" data-close-modal="modal-save">닫기</button>
-    </div>
-    <div class="inset-box" style="margin-bottom:12px;">
-      <div class="label-row">JSON 내보내기 (API 키 제외)</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="btn-export-file" class="btn-primary btn-sm">JSON 파일 다운로드</button>
-        <button id="btn-copy-json" class="btn-sm">JSON 텍스트 복사</button>
-        <button id="btn-restore-backup" class="btn-ghost btn-sm">직전 자동 백업 복구</button>
-      </div>
-    </div>
-    <div class="form-group">
-      <label>JSON 파일에서 불러오기</label>
-      <input type="file" id="inp-import-file" accept=".json,application/json" style="padding:6px;">
-    </div>
-    <div class="form-group">
-      <label for="txt-import-json">또는 JSON 텍스트 직접 붙여넣기</label>
-      <textarea id="txt-import-json" rows="5" placeholder='{"schemaVersion":"1.0.0", ...}'></textarea>
-      <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
-        <button id="btn-import-json" class="btn-primary btn-sm">검증 후 불러오기</button>
-        <button id="btn-hard-reset" class="btn-danger btn-sm">전체 초기화</button>
-      </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="pri" onclick="A.saveCfg()">설정 저장</button>
     </div>
   </div>
 </div>
 
-<!-- Godhood Tier Info Modal -->
-<div class="modal-backdrop" id="modal-god-info">
-  <div class="modal-box" style="max-width:640px;">
-    <div class="flex-between" style="margin-bottom:12px;">
-      <h2 class="sub-title" style="margin:0;">신격 위계 및 해금 구조</h2>
-      <button class="btn-ghost btn-sm" data-close-modal="modal-god-info">닫기</button>
+<div id="m-save" class="modal-bg" onclick="if(event.target===this)A.closeModals()">
+  <div class="modal stack">
+    <div class="bet"><div class="h2" style="margin:0">상태 저장 및 불러오기</div><button class="sm" onclick="A.closeModals()">닫기</button></div>
+    <div class="row">
+      <button class="pri" onclick="A.exportFile()">JSON 파일 다운로드</button>
+      <button onclick="A.copySave()">JSON 텍스트 복사</button>
+      <button onclick="A.restoreBackup()">직전 자동백업 복구</button>
     </div>
-    <table class="table-compact" id="god-tier-table"></table>
+    <hr class="hr">
+    <div><label class="sec">JSON 세이브 불러오기 (파일 또는 붙여넣기)</label>
+      <input type="file" accept=".json,application/json" onchange="A.importFile(this)" style="margin:6px 0">
+      <textarea id="imp-txt" rows="5" placeholder="내보낸 JSON 문자열을 붙여넣고 불러오기를 누르세요."></textarea>
+    </div>
+    <div class="bet">
+      <button class="dan sm" onclick="A.resetGame()">전체 초기화</button>
+      <button class="pri" onclick="A.importText()">JSON 불러오기 적용</button>
+    </div>
+    <div id="save-msg" class="muted"></div>
   </div>
 </div>
-
-<div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
-(() => {
+(()=>{
 'use strict';
+window.addEventListener('error',e=>{
+  const b=document.getElementById('tx-banner');
+  if(b)b.innerHTML=`<div class="banner err"><b>스크립트 오류</b> — ${String(e.message||'')} (줄 ${e.lineno||0})</div>`;
+});
 
-/* ============================================================
-   1. CONSTANTS, BALANCE TABLES & SYSTEM PROMPT
-============================================================ */
-const STORAGE_KEYS = {
-  API: 'pantheon_api_config_v1',
-  SAVE: 'pantheon_save_v1',
-  BACKUP: 'pantheon_backup_prev_v1'
+const K_CFG='pantheon_api_config_v1',K_SAVE='pantheon_save_v1',K_BAK='pantheon_backup_prev_v1';
+const BT=String.fromCharCode(96).repeat(3);
+const RE_FENCE_S=new RegExp('^'+BT+'(?:json)?\\s*','i'), RE_FENCE_E=new RegExp('\\s*'+BT+'$');
+
+const GRADES=[
+  {g:'E',t:'무명',min:0,k:0.60,au:1,dp:30},
+  {g:'D',t:'범인',min:200,k:0.80,au:1,dp:60},
+  {g:'C',t:'호걸',min:400,k:1.00,au:1,dp:110},
+  {g:'B',t:'위인',min:700,k:1.25,au:2,dp:180},
+  {g:'A',t:'영웅',min:1100,k:1.55,au:2,dp:280},
+  {g:'S',t:'전설',min:1600,k:1.95,au:3,dp:450},
+  {g:'SS',t:'신화',min:2300,k:2.45,au:3,dp:700},
+  {g:'SSS',t:'초월',min:3100,k:3.10,au:4,dp:1200}
+];
+const DIM_TIERS=[
+  {tier:1,name:'1위계 · 평온',m:1.0,risk:0.05,maxG:'A',ex:'봉건 변경, 소규모 영지 분쟁'},
+  {tier:2,name:'2위계 · 난세',m:1.3,risk:0.10,maxG:'S',ex:'멸망기 제국, 역병·전란 대륙'},
+  {tier:3,name:'3위계 · 재앙',m:1.6,risk:0.16,maxG:'SS',ex:'식어가는 태양의 증기 제국, 마수 범람'},
+  {tier:4,name:'4위계 · 종말',m:2.0,risk:0.24,maxG:'SSS',ex:'타락한 신들의 폐허, 차원 붕괴 직전'},
+  {tier:5,name:'5위계 · 심연',m:2.5,risk:0.32,maxG:'SSS',ex:'외신 침식 지대, 법칙이 뒤틀린 전장'}
+];
+const VESSELS=[
+  {id:'평범한 그릇',p:58.0,grow:1.00,surv:0.00,clue:'흙냄새, 흐릿한 미색, 생활에 지친 온기'},
+  {id:'비범한 그릇',p:28.0,grow:1.20,surv:0.08,clue:'쇠비린내, 잿불 같은 잔광, 날 선 고집'},
+  {id:'특이점(결함형)',p:10.0,grow:1.45,surv:0.12,clue:'타는 유황 냄새, 금 간 백자 빛, 광기나 깊은 결핍'},
+  {id:'천명',p:3.5,grow:1.60,surv:0.20,clue:'비 온 뒤 서늘한 쇠내, 선명한 심청색, 기묘한 고요'},
+  {id:'이레귤러',p:0.5,grow:1.90,surv:0.25,clue:'무취 혹은 차원의 틈새 같은 공허, 백금빛 균열'}
+];
+const INTVS=[
+  {id:'IDLE',name:'완전 방치',cost:0,pure:0.05,desc:'개입 없음. 순도 +0.05, 연속 방치 DP 배율 증가, 자력 돌파 시 업적 +20%'},
+  {id:'WHISPER',name:'운명의 속삭임',cost:15,pure:-0.02,desc:'선택 방향으로 유도(자립심 70+ 시 20% 거부). 신앙 +3'},
+  {id:'FATE',name:'미세한 기연',cost:40,pure:-0.06,desc:'조력자·병기 배치, 사망 위험 경감. 신앙 +6'},
+  {id:'ORACLE',name:'신탁 강림',cost:80,pure:-0.12,desc:'직접 대면·스탯 대폭 성장. 신앙 +18 / 의존 +15'},
+  {id:'SMITE',name:'신벌/강제교정',cost:100,pure:-0.15,desc:'타락·도피 차단. 신앙 -10 / 공포 +25 (충성도 하락 위험)'},
+  {id:'MIRACLE',name:'기적 행사',cost:150,pure:-0.25,desc:'확정 사망 무효화·전황 역전. 누적 사용 시 비용 1.5배, 2회+ 순도상한 0.90'}
+];
+const GOD_TIERS=[
+  {tier:1,title:'이름 없는 관측자',slots:2,maxDp:300,xpNeed:100,eDp:80,eCap:50,eCp:[40,65],rewDp:150},
+  {tier:2,title:'변경의 수호신',slots:4,maxDp:600,xpNeed:250,eDp:160,eCap:90,eCp:[70,105],rewDp:300},
+  {tier:3,title:'이계의 성좌',slots:6,maxDp:1000,xpNeed:450,eDp:280,eCap:150,eCp:[110,160],rewDp:500},
+  {tier:4,title:'대차원의 주신',slots:8,maxDp:1600,xpNeed:700,eDp:420,eCap:220,eCp:[170,240],rewDp:800},
+  {tier:5,title:'만신전의 패자',slots:10,maxDp:2500,xpNeed:1000,eDp:600,eCap:320,eCp:[260,360],rewDp:1150},
+  {tier:6,title:'차원 최강 (유일신)',slots:12,maxDp:4000,xpNeed:99999,eDp:850,eCap:450,eCp:[400,520],rewDp:1500}
+];
+const STYLES=['패왕','책사','불굴','기습','이단'];
+const STYLE_WIN={패왕:'책사',책사:'불굴',불굴:'기습',기습:'패왕'};
+const LOYALTY_M={적대:0.85,불신:0.93,계약:1.00,경외:1.06,헌신:1.12};
+const AI_TYPES=[
+  {id:'폭군형',split:[0.46,0.29,0.25],prefs:['패왕','기습'],hint:'선봉 압도·초반 DP 몰빵'},
+  {id:'거머리형',split:[0.35,0.35,0.30],prefs:['기습','불굴'],hint:'유산 전승 중심 소모전'},
+  {id:'모사형',split:[0.26,0.40,0.34],prefs:['책사','기습'],hint:'1라 정찰 후 순번 교체·역상성 저격'},
+  {id:'수호신형',split:[0.24,0.26,0.50],prefs:['불굴','책사'],hint:'대장 배수진 결전형'},
+  {id:'광신교주형',split:[0.34,0.33,0.33],prefs:['이단','패왕'],hint:'헌신 고정·변칙 도박 베팅'},
+  {id:'정석 패자형',split:[0.33,0.33,0.34],prefs:['패왕','책사','불굴'],hint:'동일 차원 시너지·접전 정밀 투자'}
+];
+const LAWS=[
+  {id:'LAW_BLOOD',name:'혈전의 황야',desc:'POW+10%/INT-10%, 패왕1.08·책사0.94, 승자 내구도 추가 -8%'},
+  {id:'LAW_FOG',name:'침묵의 안개 해협',desc:'INT+10%/POW-10%, 책사·기습1.07·패왕0.95, 선봉 세부 비공개, 순번교체 15DP'},
+  {id:'LAW_NO_DIVINITY',name:'신력 고갈 지대',desc:'순도1.15+ 1.12·인형(0.85-) 0.90, 가호상한 18%, 인터미션 비용 1.5배'},
+  {id:'LAW_MADNESS',name:'광기의 성역',desc:'WIL 32% 증폭, 이단1.10·적대/불신 0.92, 승률 난수 ±5% 추가'},
+  {id:'LAW_HISTORY',name:'역사의 무게',desc:'LEG 35% 증폭, A+ 1.06·C- 0.94, 권능시너지 1.3배, 유산전승 +18%'},
+  {id:'LAW_SUN',name:'식어가는 태양',desc:'불굴 1.08, 연승자 내구도 추가 -10%(불굴 면역), 응급수복 +12%'},
+  {id:'LAW_COLOSSEUM',name:'배신의 원형극장',desc:'우호 시너지 반감, 심각한 불화 페널티 삭제·1.05배·마진 +0.06'},
+  {id:'LAW_MIRROR',name:'거울 심연',desc:'상성 1.25/0.78 극대화, 신력 가호 상한 50% 개방'}
+];
+
+const MASTER_SYS=`당신은 다중 차원의 역사를 관측하는 냉철한 연대기 작가이자 인간 군상극 소설가입니다.
+모든 출력은 지정된 JSON 스키마를 100% 엄격히 따르며 마크다운이나 여분의 텍스트를 절대 붙이지 마십시오.
+[1. 리얼리티 규약] "정의의 이름으로", "포기하지 않아", "운명에 맞서겠다", "크크크", "어리석은 필멸자" 등 판타지·소년만화 클리셰를 전면 금지합니다. 생계, 통증, 체면, 사적인 원한, 생존 본능 등 현실적 동기를 우선하며 결함과 모순, 신체 노화와 과거 흉터·장애를 반드시 유지하십시오.
+[2. 차원 격리] 주어진 culturalTone(시대·문화·언어결)을 이탈하지 말고, 해당 시대에 맞는 인명·관직·무기만 사용하십시오.
+[3. 고유 권능] "화염의 일격" 같은 기계적 조합어를 금지하고 생전 사건·상처·오명에서 유래한 고유 명사로 작명하십시오.
+[4. 엔진 판정 복종] 입력 engineDirective에 확정된 승패, 사망, 등급, 개입 거부, 마진을 임의로 뒤집지 말고 인물과 상황으로 설득력 있게 증명하십시오.`;
+
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=(p='id')=>`${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gInfo=g=>GRADES.find(x=>x.g===g)||GRADES[0];
+const gradeByScore=sc=>{let r=GRADES[0];for(const x of GRADES)if(sc>=x.min)r=x;return r;};
+const godCfg=t=>GOD_TIERS[clamp((t||1)-1,0,5)];
+const lawInfo=id=>LAWS.find(l=>l.id===id);
+
+let CFG=loadCfg(), S=loadState();
+let UI={tab:'obs',selDimTier:1,selChoice:0,selIntv:'IDLE',panId:null,panF:{g:'ALL',s:'ALL',st:'ALL',sort:'cp'},chrId:null,chrF:{t:'ALL',q:''},banishId:null,scoutIdx:0,team:[],bet:0,useRep:false,useLeg:false,useSwp:false,busy:false,status:'대기',statusType:'ok',errMsg:'',dpDiff:''};
+
+function defCfg(){return{key:'',model:'gemini-3.5-flash-lite',customModel:'',thinkingLevel:'low',splitHi:false,hiModel:'gemini-helium'};}
+function loadCfg(){try{return Object.assign(defCfg(),JSON.parse(localStorage.getItem(K_CFG)||'{}'));}catch{return defCfg();}}
+function defState(){
+  const now=new Date().toISOString();
+  return{schemaVersion:'1.0.0',meta:{createdAt:now,updatedAt:now,totalRuns:0,apiCallCount:0},
+    god:{tier:1,xp:0,dp:120,maxDp:300,unlockedDimTier:1,defeatedRivals:0},
+    activeRun:{phase:'IDLE',dimension:null,candidates:[],hiddenVessel:null,heroLedger:null,metrics:null,turnLogs:[],currentChoices:[],pendingFinalization:null},
+    pantheon:[],holyWar:{phase:'SCOUTING',availableRivals:[],currentWar:null},dimensionArchive:[],pendingTransaction:null};
+}
+function sanitize(d){
+  const b=defState();
+  if(!d||typeof d!=='object')return b;
+  const o=Object.assign(b,d);
+  o.god=Object.assign(b.god,d.god||{});
+  o.god.tier=clamp(Number(o.god.tier)||1,1,6);
+  o.god.maxDp=godCfg(o.god.tier).maxDp;
+  o.god.dp=clamp(Math.round(Number(o.god.dp)||0),0,o.god.maxDp);
+  o.god.unlockedDimTier=clamp(Number(o.god.unlockedDimTier)||o.god.tier,1,5);
+  o.activeRun=Object.assign(b.activeRun,d.activeRun||{});
+  o.pantheon=Array.isArray(d.pantheon)?d.pantheon.map(h=>Object.assign({injuryTurns:0,valueTags:[],authorities:[],chronicleSummary:[],record:{wins:0,losses:0}},h)):[];
+  o.holyWar=Object.assign(b.holyWar,d.holyWar||{});
+  o.dimensionArchive=Array.isArray(d.dimensionArchive)?d.dimensionArchive:[];
+  o.meta=Object.assign(b.meta,d.meta||{});
+  return o;
+}
+function loadState(){try{const raw=localStorage.getItem(K_SAVE);return raw?sanitize(JSON.parse(raw)):defState();}catch{return defState();}}
+function saveState(){
+  try{
+    const prev=localStorage.getItem(K_SAVE);
+    if(prev)localStorage.setItem(K_BAK,prev);
+    S.meta.updatedAt=new Date().toISOString();
+    localStorage.setItem(K_SAVE,JSON.stringify(S));
+  }catch(e){console.error(e);}
+}
+function setDp(delta){
+  const before=S.god.dp;
+  S.god.dp=clamp(Math.round(S.god.dp+delta),0,S.god.maxDp);
+  const diff=S.god.dp-before;
+  if(diff){UI.dpDiff=(diff>0?'+':'')+diff;setTimeout(()=>{UI.dpDiff='';renderHeader();},1600);}
+}
+function setStatus(txt,type='ok'){UI.status=txt;UI.statusType=type;renderHeader();}
+
+function activeModel(isHi){
+  if(isHi&&CFG.splitHi&&CFG.hiModel)return CFG.hiModel;
+  return CFG.model==='custom'?(CFG.customModel.trim()||'gemini-3.5-flash-lite'):CFG.model;
+}
+function extractJson(raw){
+  let t=String(raw||'').trim().replace(RE_FENCE_S,'').replace(RE_FENCE_E,'').trim();
+  const s=t.indexOf('{'),e=t.lastIndexOf('}');
+  if(s>=0&&e>s)t=t.slice(s,e+1);
+  t=t.replace(/,\s*([}\]])/g,'$1');
+  return JSON.parse(t);
+}
+async function callGeminiOnce(prompt,isHi,extraHint='',disableThink=false){
+  if(!CFG.key.trim())throw{code:'NO_KEY',msg:'API 키가 설정되지 않았습니다. 상단 [API 설정]에서 키를 입력해 주세요.'};
+  const model=activeModel(isHi);
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(CFG.key.trim())}`;
+  const genCfg={responseMimeType:'application/json',maxOutputTokens:8192};
+  if(!disableThink&&CFG.thinkingLevel&&CFG.thinkingLevel!=='off')genCfg.thinkingConfig={thinkingLevel:CFG.thinkingLevel};
+  const body={systemInstruction:{parts:[{text:MASTER_SYS+(extraHint?'\n'+extraHint:'')}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:genCfg};
+  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),28000);
+  try{
+    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctrl.signal});
+    clearTimeout(timer);
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok){
+      const msg=data?.error?.message||`HTTP ${res.status}`;
+      if(res.status===400&&!disableThink&&/thinking/i.test(msg))return callGeminiOnce(prompt,isHi,extraHint,true);
+      throw{code:res.status,msg};
+    }
+    const cand=data.candidates?.[0];
+    if(!cand)throw{code:'SAFETY',msg:'응답 후보가 비어있습니다(안전 필터 차단 가능).'};
+    if(cand.finishReason==='SAFETY'||cand.finishReason==='RECITATION')throw{code:'SAFETY',msg:`필터 차단(${cand.finishReason})`};
+    const txt=(cand.content?.parts||[]).filter(p=>!p.thought&&p.text).map(p=>p.text).join('');
+    S.meta.apiCallCount=(S.meta.apiCallCount||0)+1;
+    try{return extractJson(txt);}catch(pe){throw{code:'PARSE',msg:'JSON 파싱 실패',raw:txt.slice(0,220)};}
+  }catch(err){
+    clearTimeout(timer);
+    if(err.name==='AbortError')throw{code:'TIMEOUT',msg:'요청 시간 초과(28초)'};
+    if(err.code)throw err;
+    throw{code:'NET',msg:err.message||'네트워크 오류'};
+  }
+}
+async function callGeminiRobust(prompt,isHi,validator){
+  let lastErr=null;
+  for(let i=0;i<4;i++){
+    try{
+      setStatus(`통신중 (${i+1})`,'busy');
+      const hint=lastErr?.code==='SAFETY'?'[우회 지시] 잔혹·선정 묘사를 배제하고 건조한 고전 사서 문체로 결과만 기록하십시오.':
+                 lastErr?.code==='PARSE'?`[자가 교정] 이전 응답의 JSON 구문이 깨졌습니다(${lastErr.msg}). 반드시 유효한 단일 JSON 객체만 출력하십시오.`:'';
+      const obj=await callGeminiOnce(prompt,isHi,hint);
+      if(validator&&!validator(obj))throw{code:'PARSE',msg:'필수 스키마 필드 누락'};
+      setStatus('대기','ok');
+      return obj;
+    }catch(e){
+      lastErr=e;
+      if(e.code==='NO_KEY'||e.code===401||e.code===403||e.code===404||e.code===400)break;
+      if(e.code===429&&i<3){const ms=(2000*Math.pow(2,i))+Math.random()*400;setStatus(`한도초과 대기(${Math.round(ms/1000)}s)`,'busy');await new Promise(r=>setTimeout(r,ms));continue;}
+      if((e.code===500||e.code===503||e.code==='NET'||e.code==='TIMEOUT')&&i<1){setStatus('재시도 대기(2.5s)','busy');await new Promise(r=>setTimeout(r,2500));continue;}
+      if((e.code==='PARSE'||e.code==='SAFETY')&&i<1){continue;}
+      break;
+    }
+  }
+  setStatus('오류','err');
+  throw lastErr;
+}
+
+function rollVessel(){let r=Math.random()*100,acc=0;for(const v of VESSELS){acc+=v.p;if(r<=acc)return v;}return VESSELS[0];}
+function heroBaseCp(h,w=[0.35,0.25,0.20,0.20]){const k=gInfo(h.grade).k, st=h.stats;return (w[0]*st.POW+w[1]*st.INT+w[2]*st.WIL+w[3]*st.LEG)*k;}
+function loyaltyFromLedger(rel,miracles){
+  if(rel.fear>=50&&rel.faith<35)return '적대';
+  if(rel.faith<20&&rel.autonomy>=75)return '불신';
+  if(rel.faith>=75||(miracles>=2&&rel.faith>=55))return '헌신';
+  if(rel.faith>=45)return '경외';
+  return '계약';
+}
+function intvCost(id,m){return id==='MIRACLE'?Math.round(150*Math.pow(1.5,m?.miracleCount||0)):(INTVS.find(x=>x.id===id)?.cost||0);}
+function healCost(turns){return [0,20,40,60,90,120][clamp(turns,0,5)]||turns*25;}
+
+function calcSynergy(allies,laws=[]){
+  const hasCol=laws.includes('LAW_COLOSSEUM');
+  let type='사무적 계약',mult=1.0,note='서로 낯선 차원의 이방인들로 개인 기량에 의존합니다.',noLegacy=false,critBonus=0;
+  const CLASH=[['수호자','학살자'],['광신','반역자'],['이상주의','염세'],['질서','혼돈']];
+  let sameDim=false,clash=false,shared=false;
+  for(let i=0;i<allies.length;i++)for(let j=i+1;j<allies.length;j++){
+    const a=allies[i],b=allies[j];
+    if(a.originDimId&&a.originDimId===b.originDimId)sameDim=true;
+    const ta=a.valueTags||[],tb=b.valueTags||[];
+    if(ta.some(x=>tb.includes(x)))shared=true;
+    if(CLASH.some(([x,y])=>(ta.includes(x)&&tb.includes(y))||(ta.includes(y)&&tb.includes(x))))clash=true;
+    if((a.loyaltyTier==='헌신'&&b.loyaltyTier==='적대')||(b.loyaltyTier==='헌신'&&a.loyaltyTier==='적대'))clash=true;
+  }
+  if(sameDim&&clash){type='역사적 인연(숙적)';mult=0.94;note='같은 차원의 악연. 시너지는 깎이나 치명 마진이 확대됩니다.';critBonus=0.04;}
+  else if(sameDim){type='역사적 인연(우호)';mult=1.12;note='동일 차원의 유대. 유산 전승 비용 50% 할인.';}
+  else if(clash){type='심각한 불화';mult=0.92;noLegacy=true;note='가치관 정면 충돌. 유산 전승 불가.';}
+  else if(shared){type='신념 공명';mult=1.08;note='핵심 가치관이 맞물려 전술 연계가 매끄럽습니다.';}
+  if(hasCol){
+    if(mult>1)mult=1+(mult-1)*0.5;
+    if(type==='심각한 불화'){mult=1.0;critBonus+=0.06;note='[배신의 원형극장] 불화 페널티 무효화, 전투력 1.05배 및 치명 마진 +0.06 (유산 전승 불가는 유지).';}
+  }
+  return{type,mult,note,noLegacy,critBonus};
+}
+
+function calcWeights(style,laws){
+  let w=[0.35,0.25,0.20,0.20];
+  if(style==='패왕')w[0]+=0.05;
+  else if(style==='책사')w[1]+=0.05;
+  else if(style==='불굴')w[2]+=0.05;
+  if(laws.includes('LAW_BLOOD')){w[0]+=0.10;w[1]-=0.10;}
+  if(laws.includes('LAW_FOG')){w[1]+=0.10;w[0]-=0.10;}
+  if(laws.includes('LAW_MADNESS')){w[1]-=0.06;w[2]+=0.12;w[3]-=0.06;}
+  if(laws.includes('LAW_HISTORY')){w[0]-=0.05;w[1]-=0.05;w[2]-=0.05;w[3]+=0.15;}
+  w=w.map(x=>clamp(x,0.10,0.50));
+  const sum=w.reduce((a,b)=>a+b,0);
+  return w.map(x=>x/sum);
+}
+
+function calcFighterCp(f,opp,posIdx,teamLen,syn,laws,dpBet,hasCounter,hasLegacy,isLastStand){
+  const w=calcWeights(f.combatStyle,laws);
+  const sBase=heroBaseCp(f,w);
+  const mLoy=LOYALTY_M[f.loyaltyTier]||1.0;
+  let mType=1.0;
+  const winMul=laws.includes('LAW_MIRROR')?1.25:1.15, loseMul=laws.includes('LAW_MIRROR')?0.78:0.88;
+  if(STYLE_WIN[f.combatStyle]===opp.combatStyle)mType=winMul;
+  else if(STYLE_WIN[opp.combatStyle]===f.combatStyle)mType=loseMul;
+  const posName=teamLen===2?(posIdx===0?'선봉':'대장'):['선봉','중견','대장'][posIdx];
+  let mPos=posName==='선봉'?1.04:(posName==='대장'?1.06:1.00);
+  if(posName==='선봉'&&(f.combatStyle==='패왕'||f.combatStyle==='기습'))mPos+=0.05;
+  if(posName==='중견'&&f.combatStyle==='책사')mPos+=0.08;
+  if(posName==='대장'&&f.combatStyle==='불굴')mPos+=0.08;
+  let bAuth=clamp((f.authorities?.length||1)*0.06+0.04,0.05,0.35);
+  if(laws.includes('LAW_HISTORY'))bAuth*=1.3;
+  const divCap=laws.includes('LAW_NO_DIVINITY')?0.18:(laws.includes('LAW_MIRROR')?0.50:0.40);
+  let divBonus=Math.min(divCap,0.015*Math.sqrt(Math.max(0,dpBet)));
+  if(isLastStand&&posName==='대장')divBonus*=1.2;
+  const mDiv=1+divBonus;
+  let mLaw=1.0;
+  if(laws.includes('LAW_BLOOD')){if(f.combatStyle==='패왕')mLaw*=1.08;if(f.combatStyle==='책사')mLaw*=0.94;}
+  if(laws.includes('LAW_FOG')){if(f.combatStyle==='책사'||f.combatStyle==='기습')mLaw*=1.07;if(f.combatStyle==='패왕')mLaw*=0.95;}
+  if(laws.includes('LAW_NO_DIVINITY')){if((f.pureScore||1)>=1.15)mLaw*=1.12;if((f.pureScore||1)<=0.85)mLaw*=0.90;}
+  if(laws.includes('LAW_MADNESS')){if(f.combatStyle==='이단')mLaw*=1.10;if(f.loyaltyTier==='적대'||f.loyaltyTier==='불신')mLaw*=0.92;}
+  if(laws.includes('LAW_HISTORY')){if(['A','S','SS','SSS'].includes(f.grade))mLaw*=1.06;if(['E','D','C'].includes(f.grade))mLaw*=0.94;}
+  if(laws.includes('LAW_SUN')&&f.combatStyle==='불굴')mLaw*=1.08;
+  if(laws.includes('LAW_COLOSSEUM')&&syn.type==='심각한 불화')mLaw*=1.05;
+  mLaw=clamp(mLaw,0.80,1.25);
+  const extra=(hasCounter?1.07:1.0)*(hasLegacy?(laws.includes('LAW_HISTORY')?1.18:1.12):1.0);
+  const cp=sBase*mLoy*mType*(1+bAuth)*mDiv*mPos*syn.mult*f.hp*mLaw*extra;
+  return{cp:Math.round(cp*10)/10,sBase:Math.round(sBase),mType,mPos:Math.round(mPos*100)/100,mDiv:Math.round(mDiv*100)/100,mLaw:Math.round(mLaw*100)/100,posName};
+}
+
+function decideEnemyAI(war,allyFighter){
+  const ai=war.rival.aiArchetype, laws=war.laws, costMul=laws.includes('LAW_NO_DIVINITY')?1.5:1;
+  const repCost=Math.round(40*costMul), legCost=Math.round(50*costMul), swpCost=Math.round((laws.includes('LAW_FOG')?15:30)*costMul);
+  const cap=godCfg(war.rival.tier).eCap;
+  const acts=[];
+  let eLeg=false, eBet=0;
+  const ef=war.enemies[war.ei];
+  const eLostLast=war.round>1&&war.lastWinner==='ALLY';
+  const eWonLast=war.round>1&&war.lastWinner==='ENEMY';
+  const canSwap=war.enemies.length===3&&!war.eSwapped&&war.ei===1&&eLostLast&&war.enemyDp>=swpCost;
+  if(ai==='폭군형'){
+    if(war.round===1){eBet=Math.min(cap,Math.round(war.enemyDp*0.5));}
+    else if(eWonLast&&ef.hp<=0.75&&!ef.repaired&&war.enemyDp>=repCost){war.enemyDp-=repCost;ef.hp=Math.min(1,ef.hp+(laws.includes('LAW_SUN')?0.12:0.20));ef.repaired=true;acts.push('응급 수복');}
+    else if(eLostLast&&war.ei===1){eBet=Math.min(cap,war.enemyDp);}
+  }else if(ai==='거머리형'){
+    if(eLostLast&&war.enemyDp>=legCost){war.enemyDp-=legCost;eLeg=true;acts.push('유산 전승');}
+    eBet=Math.min(cap,Math.round(war.enemyDp*0.35));
+  }else if(ai==='모사형'){
+    if(war.round===1){eBet=0;}
+    else{
+      if(canSwap&&STYLE_WIN[allyFighter.combatStyle]===ef.combatStyle){war.enemyDp-=swpCost;[war.enemies[1],war.enemies[2]]=[war.enemies[2],war.enemies[1]];war.eSwapped=true;acts.push('순번 맞바꾸기');}
+      const curE=war.enemies[war.ei];
+      if(STYLE_WIN[curE.combatStyle]===allyFighter.combatStyle)eBet=Math.min(cap,Math.round(war.enemyDp*0.6));
+    }
+  }else if(ai==='수호신형'){
+    if(war.ei===war.enemies.length-1){
+      if(eLostLast&&war.enemyDp>=legCost){war.enemyDp-=legCost;eLeg=true;acts.push('유산 전승');}
+      eBet=Math.min(cap,war.enemyDp);
+    }else eBet=Math.min(cap,Math.round(war.enemyDp*0.12));
+  }else if(ai==='광신교주형'){
+    const r=pick([0,0.35,0.70]);
+    eBet=Math.min(cap,Math.round(war.enemyDp*r));
+  }else{
+    const roughA=heroBaseCp(allyFighter)*allyFighter.hp, roughE=heroBaseCp(ef)*ef.hp;
+    const p=Math.pow(roughE,3)/(Math.pow(roughA,3)+Math.pow(roughE,3));
+    if(p>=0.40&&p<=0.65)eBet=Math.min(cap,Math.round(war.enemyDp*0.35));
+    else if(eLostLast&&war.enemyDp>=legCost){war.enemyDp-=legCost;eLeg=true;acts.push('유산 전승');}
+  }
+  eBet=clamp(Math.round(eBet/10)*10,0,Math.min(cap,war.enemyDp));
+  if(eBet>0){war.enemyDp-=eBet;acts.push(`신력 집중 가호(${eBet} DP)`);}
+  return{eLeg,eBet,actionText:acts.length?acts.join(' + '):'신력 보존(관망)'};
+}
+
+async function runTx(tx){
+  if(UI.busy)return;
+  UI.busy=true;UI.errMsg='';
+  S.pendingTransaction=tx;saveState();render();
+  try{
+    const res=await callGeminiRobust(tx.prompt,tx.isHi,tx.validatorKey?VALIDATORS[tx.validatorKey]:null);
+    commitTx(tx,res);
+  }catch(e){
+    UI.errMsg=`[${e.code||'ERR'}] ${e.msg||'알 수 없는 오류'}`;
+    UI.busy=false;render();
+    if(e.code==='NO_KEY')A.openModal('api');
+  }
+}
+const VALIDATORS={
+  EXPLORE:o=>o?.dimension?.name&&Array.isArray(o?.candidates)&&o.candidates.length===3,
+  TURN:o=>o?.turnTitle&&o?.chronicleNarrative&&o?.stateMutations,
+  FINALIZE:o=>o?.epithet&&o?.deathRecord&&o?.dimensionAftermath&&Array.isArray(o?.authorities),
+  SCOUT:o=>o?.rivalGod?.name&&Array.isArray(o?.enemyRoster)&&o.enemyRoster.length>=2,
+  PREBATTLE:o=>Array.isArray(o?.dialogues)&&o.dialogues.length>=2,
+  ROUND:o=>o?.clashNarrative&&o?.decisiveExchange,
+  CONCLUDE:o=>o?.warResultSummary&&o?.rivalGodReaction
 };
 
-const GOD_TIERS = [
-  { tier: 1, title: '이름 없는 관측자', slots: 2, maxDp: 300, xpNext: 120, dimTier: 1, teamSize: 2, enemyDp: 80, enemyMaxBet: 50, rivalGrades: ['D','C'], winDp: 180, winXp: 70 },
-  { tier: 2, title: '변경의 수호신', slots: 4, maxDp: 600, xpNext: 280, dimTier: 2, teamSize: 3, enemyDp: 160, enemyMaxBet: 90, rivalGrades: ['C','B'], winDp: 320, winXp: 110 },
-  { tier: 3, title: '이계의 성좌', slots: 6, maxDp: 1000, xpNext: 520, dimTier: 3, teamSize: 3, enemyDp: 280, enemyMaxBet: 150, rivalGrades: ['B','A'], winDp: 520, winXp: 160 },
-  { tier: 4, title: '대차원의 주신', slots: 8, maxDp: 1600, xpNext: 900, dimTier: 4, teamSize: 3, enemyDp: 420, enemyMaxBet: 220, rivalGrades: ['A','S'], winDp: 800, winXp: 230 },
-  { tier: 5, title: '만신전의 패자', slots: 10, maxDp: 2500, xpNext: 1500, dimTier: 5, teamSize: 3, enemyDp: 600, enemyMaxBet: 320, rivalGrades: ['S','SS'], winDp: 1150, winXp: 340 },
-  { tier: 6, title: '차원 최강 (유일신)', slots: 12, maxDp: 4000, xpNext: 999999, dimTier: 5, teamSize: 3, enemyDp: 850, enemyMaxBet: 450, rivalGrades: ['SS','SSS'], winDp: 1500, winXp: 500 }
-];
-
-const GRADES = [
-  { code: 'E', title: '무명', minScore: 0, kGrade: 0.60, authSlots: 1, dpReward: 30 },
-  { code: 'D', title: '범인', minScore: 200, kGrade: 0.80, authSlots: 1, dpReward: 60 },
-  { code: 'C', title: '호걸', minScore: 400, kGrade: 1.00, authSlots: 1, dpReward: 110 },
-  { code: 'B', title: '위인', minScore: 700, kGrade: 1.25, authSlots: 2, dpReward: 180 },
-  { code: 'A', title: '영웅', minScore: 1100, kGrade: 1.55, authSlots: 2, dpReward: 280 },
-  { code: 'S', title: '전설', minScore: 1600, kGrade: 1.95, authSlots: 3, dpReward: 450 },
-  { code: 'SS', title: '신화', minScore: 2300, kGrade: 2.45, authSlots: 3, dpReward: 700 },
-  { code: 'SSS', title: '초월', minScore: 3100, kGrade: 3.10, authSlots: 4, dpReward: 1200 }
-];
-const GRADE_MAP = Object.fromEntries(GRADES.map(g => [g.code, g]));
-
-const DIM_TIERS = [
-  { tier: 1, name: '평온', mDim: 1.0, deathRisk: 0.05, desc: '봉건 변경, 소규모 영지 분쟁 (최대 A~S 하단)' },
-  { tier: 2, name: '난세', mDim: 1.3, deathRisk: 0.10, desc: '멸망기 제국, 역병·전란의 대륙 (최대 S)' },
-  { tier: 3, name: '재앙', mDim: 1.6, deathRisk: 0.16, desc: '식어가는 태양의 증기 제국, 마수 범람 (최대 SS)' },
-  { tier: 4, name: '종말', mDim: 2.0, deathRisk: 0.24, desc: '신들이 타락한 폐허, 차원 붕괴 직전 (극희귀 SSS)' },
-  { tier: 5, name: '심연', mDim: 2.5, deathRisk: 0.32, desc: '외신 침식 지대, 법칙이 뒤틀린 전장 (SSS 도전)' }
-];
-
-const VESSELS = [
-  { id: '평범한 그릇', prob: 0.58, growth: 1.00, crisisBonus: 0.00, clueGuide: '흙냄새, 흐릿한 미색, 생활에 지친 평범한 온기' },
-  { id: '비범한 그릇', prob: 0.28, growth: 1.20, crisisBonus: 0.08, clueGuide: '쇠비린내, 잿불 같은 잔광, 날 선 고집의 기운' },
-  { id: '특이점', prob: 0.10, growth: 1.45, crisisBonus: 0.15, clueGuide: '타는 유황 냄새, 금 간 백자 빛, 광기나 깊은 결핍의 울림' },
-  { id: '천명', prob: 0.035, growth: 1.60, crisisBonus: 0.20, clueGuide: '비 온 뒤 서늘한 쇠내, 선명한 심청색, 기묘한 고요' },
-  { id: '이레귤러', prob: 0.005, growth: 1.90, crisisBonus: 0.25, clueGuide: '무취(無臭) 혹은 차원의 틈새 같은 공허, 백금빛 균열' }
-];
-const VESSEL_MAP = Object.fromEntries(VESSELS.map(v => [v.id, v]));
-
-const INTERVENTIONS = [
-  { id: 'IDLE', name: '완전 방치', cost: 0, pureDelta: 0.05, faith: -2, autonomy: 5, dep: -3, fear: 0, riskMod: 0, desc: '개입 없음. 순도 +0.05, 자력 돌파 시 업적 +20%' },
-  { id: 'WHISPER', name: '운명의 속삭임', cost: 15, pureDelta: -0.02, faith: 3, autonomy: -1, dep: 2, fear: 0, riskMod: -0.02, desc: '선택지 유도 (자립심 70+ 시 20% 거부)' },
-  { id: 'FORTUNE', name: '미세한 기연', cost: 40, pureDelta: -0.06, faith: 6, autonomy: -3, dep: 5, fear: 0, riskMod: -0.08, desc: '스승·병기·조력자 배치, 사망 위험 경감' },
-  { id: 'ORACLE', name: '신탁 강림', cost: 80, pureDelta: -0.12, faith: 18, autonomy: -8, dep: 15, fear: 4, riskMod: -0.12, desc: '직접 대면, 능력치 대폭 성장, 광신화 위험' },
-  { id: 'PUNISH', name: '신벌 / 교정', cost: 100, pureDelta: -0.15, faith: -10, autonomy: -12, dep: 6, fear: 25, riskMod: -0.10, desc: '도피·타락 강제 차단, 사후 충성도 급락' },
-  { id: 'MIRACLE', name: '기적 행사', cost: 150, pureDelta: -0.25, faith: 22, autonomy: -15, dep: 25, fear: 12, riskMod: -1.00, desc: '확정 사망 무효화, 2회+ 시 순도 상한 0.90' }
-];
-
-const STYLES = ['패왕', '책사', '불굴', '기습', '이단'];
-const STYLE_RULES = {
-  '패왕': { strong: '책사', weak: '기습', bonusStat: 'POW', desc: '정면 돌파 · POW 비중 +5%' },
-  '책사': { strong: '불굴', weak: '패왕', bonusStat: 'INT', desc: '모략 지휘 · INT 비중 +5%' },
-  '불굴': { strong: '기습', weak: '책사', bonusStat: 'WIL', desc: '수호 성자 · WIL 비중 +5%' },
-  '기습': { strong: '패왕', weak: '불굴', bonusStat: 'POW', desc: '암살 비정 · 선봉 소모 강화' },
-  '이단': { strong: null, weak: null, bonusStat: null, desc: '상성 무시 · 승률 변동폭 ±8%' }
-};
-
-const LOYALTY_MODS = {
-  '적대': 0.85,
-  '불신': 0.93,
-  '계약': 1.00,
-  '경외': 1.06,
-  '헌신': 1.12
-};
-
-const AI_ARCHETYPES = [
-  { id: '폭군형', shares: [0.46, 0.29, 0.25], prefStyles: ['패왕', '기습'], summary: '선봉 올킬형 — 1라운드 DP 50% 집중 및 선봉 수복 최우선' },
-  { id: '거머리형', shares: [0.35, 0.35, 0.30], prefStyles: ['기습', '불굴'], summary: '소모전형 — 수복 배제, 패배 직후 유산 전승 최우선' },
-  { id: '모사형', shares: [0.26, 0.40, 0.34], prefStyles: ['책사', '기습'], summary: '역상성 저격형 — 1R 정찰 후 순번 교체 및 유리 상성 60% 올인' },
-  { id: '수호신형', shares: [0.24, 0.26, 0.50], prefStyles: ['불굴', '책사'], summary: '대장 결전형 — 선봉·중견 절약 후 대장 배수진 전액 베팅' },
-  { id: '광신교주형', shares: [0.34, 0.33, 0.33], prefStyles: ['이단', '패왕'], summary: '변칙 도박형 — 전원 헌신 충성, 불규칙 DP 베팅 및 강행 돌파' },
-  { id: '정석 패자형', shares: [0.33, 0.33, 0.34], prefStyles: ['패왕', '책사', '불굴'], summary: '시너지 극대화형 — 동일 차원 인연 확정, 접전 라운드 정밀 투자' }
-];
-
-const BATTLEFIELD_LAWS = {
-  LAW_BLOOD_WASTE: {
-    id: 'LAW_BLOOD_WASTE', name: '혈전의 황야',
-    summary: 'POW 0.45 / INT 0.15 | 패왕 ×1.08, 책사 ×0.94 | 승자 내구도 추가 -8%',
-    weights: { POW: 0.10, INT: -0.10, WIL: 0, LEG: 0 }
-  },
-  LAW_SILENT_FOG: {
-    id: 'LAW_SILENT_FOG', name: '침묵의 안개 해협',
-    summary: 'POW 0.25 / INT 0.35 | 책사·기습 ×1.07, 패왕 ×0.95 | 선봉 세부 스탯 비공개, 순번 교체 15 DP',
-    weights: { POW: -0.10, INT: 0.10, WIL: 0, LEG: 0 }
-  },
-  LAW_NO_DIVINITY: {
-    id: 'LAW_NO_DIVINITY', name: '신력 고갈 지대',
-    summary: '순도 1.15+ 영령 ×1.12, 0.85 이하 ×0.90 | 신력 가호 상한 +18%, 인터미션 비용 1.5배',
-    weights: { POW: 0, INT: 0, WIL: 0, LEG: 0 }
-  },
-  LAW_MADNESS_SANCTUM: {
-    id: 'LAW_MADNESS_SANCTUM', name: '광기의 성역',
-    summary: 'WIL 0.32 / INT 0.19 / LEG 0.14 | 이단 ×1.10, 적대·불신 ×0.92 | 난수 변동폭 ±5% 추가',
-    weights: { POW: 0, INT: -0.06, WIL: 0.12, LEG: -0.06 }
-  },
-  LAW_HISTORY_WEIGHT: {
-    id: 'LAW_HISTORY_WEIGHT', name: '역사의 무게',
-    summary: 'LEG 0.35 | A등급 이상 ×1.06, C 이하 ×0.94 | 권능 시너지 ×1.3, 유산 전승 +18%',
-    weights: { POW: -0.05, INT: -0.05, WIL: -0.05, LEG: 0.15 }
-  },
-  LAW_DYING_SUN: {
-    id: 'LAW_DYING_SUN', name: '식어가는 태양',
-    summary: '불굴 ×1.08 | 라운드 종료 시 승자 혹한 내구도 -10%(불굴 면역), 응급 수복 +12%로 약화',
-    weights: { POW: 0, INT: 0, WIL: 0, LEG: 0 }
-  },
-  LAW_BETRAYAL_ARENA: {
-    id: 'LAW_BETRAYAL_ARENA', name: '배신의 원형극장',
-    summary: '심각한 불화 페널티 삭제 및 ×1.05(+치명 마진), 공명·인연 보너스 반감',
-    weights: { POW: 0, INT: 0, WIL: 0, LEG: 0 }
-  },
-  LAW_MIRROR_ABYSS: {
-    id: 'LAW_MIRROR_ABYSS', name: '거울 심연',
-    summary: '상성 배율 극대화(×1.25 / ×0.78) | 신력 집중 가호 상한 +50% 개방',
-    weights: { POW: 0, INT: 0, WIL: 0, LEG: 0 }
-  }
-};
-const BASE_LAW_IDS = [
-  'LAW_BLOOD_WASTE', 'LAW_SILENT_FOG', 'LAW_NO_DIVINITY',
-  'LAW_MADNESS_SANCTUM', 'LAW_HISTORY_WEIGHT', 'LAW_DYING_SUN', 'LAW_BETRAYAL_ARENA'
-];
-
-const POSITIVE_TAGS = ['수호자', '이상주의', '성자', '충의', '희생', '개혁자'];
-const DARK_TAGS = ['학살자', '비정', '패권', '염세', '광신', '배신자', '권모'];
-
-const MASTER_SYSTEM_INSTRUCTION = `당신은 다중 차원의 역사를 관측하고 기록하는 냉철한 연대기 작가이자, 인간 군상극을 다루는 소설가입니다.
-모든 출력은 지정된 JSON 스키마를 100% 엄격히 따르며, 마크다운 설명이나 여분의 텍스트를 절대 붙이지 마십시오.
-
-[1. 인간 리얼리티 및 안티-클리셰 규약]
-- 금지 표현: "정의의 이름으로", "포기하지 않아", "운명에 맞서겠다", "크크크", "어리석은 필멸자여", "이것이 나의 힘이다" 등 과장된 소년만화·게임 클리셰 대사를 전면 금지합니다.
-- 구체적 동기 우선: 인물의 행동 동기는 추상적 선악이 아니라 생계, 배고픔, 체면, 사적인 원한, 생존 본능, 빚, 계급적 열등감, 가족에 대한 집착 등 현실적이고 구체적인 이해관계에서 출발해야 합니다.
-- 모순과 결함 유지: 영웅이라 하더라도 비겁함, 편협함, 사소한 악습, 위선 중 최소 하나를 끝까지 유지합니다. 완벽한 도덕군자나 일방적인 악당으로 평면화하지 마십시오.
-- 신체성과 시간의 무게: 나이가 들수록 노화(시력 저하, 관절통, 지구력 감소)와 과거 턴에서 입은 흉터·장애·트라우마를 서사와 대사에 반드시 반영합니다. 없던 상처를 지어내거나 잃은 신체를 멋대로 복구하지 마십시오.
-
-[2. 차원별 문체 및 명명법 격리]
-- 입력으로 주어진 차원의 culturalTone(문화권, 시대, 언어결)을 절대 이탈하지 마십시오.
-- 동양 난세 차원에 서양 판타지 용어(마나, 오러, 길드 등)를 섞지 말고, 근대 산업 차원에 중세 기사도 어휘를 쓰지 마십시오.
-
-[3. 유기적 권능 명명 규칙]
-- 영령의 고유 권능은 "화염의 일격", "강철의 의지" 같은 기계적 조합어를 금지합니다.
-- 반드시 생전에 겪은 구체적인 사건, 상처, 오명, 집착에서 파생된 고유 명사로 작명하십시오.
-
-[4. 엔진 판정 절대 복종]
-- 승패, 사망 여부, 등급, 능력치 증감, 개입 거부 여부, 전투 마진은 모두 입력 engineDirective에 확정되어 전달됩니다.
-- 결과를 임의로 뒤집거나 완화하지 말고, 왜 그런 결과가 나올 수밖에 없었는지를 인물의 성격, 상처, 지형, 심리전으로 설득력 있게 서술하십시오.
-- 텍스트에 이모지를 절대 사용하지 마십시오.`;
-
-/* ============================================================
-   2. STATE & STORAGE MANAGEMENT
-============================================================ */
-let apiConfig = loadApiConfig();
-let state = loadGameState();
-let uiState = {
-  activeTab: 'observe',
-  selectedDimTier: 1,
-  selectedChoiceId: null,
-  selectedIntervention: 'IDLE',
-  pantheonFilterGrade: 'ALL',
-  pantheonFilterStyle: 'ALL',
-  pantheonFilterReady: 'ALL',
-  pantheonSort: 'CP',
-  selectedHeroId: null,
-  banishConfirmId: null,
-  selectedRivalId: null,
-  prepSlots: [null, null, null],
-  intermissionHeal: false,
-  intermissionLegacy: false,
-  intermissionSwap: false,
-  intermissionBetDp: 0,
-  dimFilterTier: 'ALL',
-  dimSearch: '',
-  selectedDimId: null,
-  apiBusy: false,
-  apiStageText: '',
-  lastApiError: null,
-  abortController: null
-};
-
-function defaultApiConfig() {
-  return {
-    apiKey: '',
-    primaryModel: 'gemini-3.5-flash-lite',
-    customModel: '',
-    thinkingLevel: 'low',
-    dualModel: false,
-    narrativeModel: 'gemini-helium'
-  };
-}
-
-function defaultGameState() {
-  return {
-    schemaVersion: '1.0.0',
-    meta: {
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      totalRuns: 0,
-      apiCallCount: 0
-    },
-    god: {
-      tier: 1,
-      xp: 0,
-      dp: 120,
-      maxDp: 300,
-      unlockedDimTier: 1,
-      defeatedRivals: 0
-    },
-    activeRun: {
-      phase: 'IDLE',
-      dimension: null,
-      candidates: [],
-      candidateVessels: [],
-      hiddenVessel: null,
-      heroLedger: null,
-      metrics: null,
-      turnLogs: [],
-      currentChoices: [],
-      lastCrisis: null,
-      pendingFinalization: null
-    },
-    pantheon: [],
-    holyWar: {
-      phase: 'NONE',
-      availableRivals: [],
-      currentWar: null
-    },
-    dimensionArchive: [],
-    pendingTransaction: null
-  };
-}
-
-function loadApiConfig() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.API);
-    if (!raw) return defaultApiConfig();
-    return Object.assign(defaultApiConfig(), JSON.parse(raw));
-  } catch {
-    return defaultApiConfig();
-  }
-}
-
-function saveApiConfig() {
-  localStorage.setItem(STORAGE_KEYS.API, JSON.stringify(apiConfig));
-  updateApiStatusUI();
-}
-
-function loadGameState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.SAVE);
-    if (!raw) return defaultGameState();
-    return sanitizeAndMigrate(JSON.parse(raw));
-  } catch {
-    return defaultGameState();
-  }
-}
-
-function saveGameState(skipBackup = false) {
-  try {
-    if (!skipBackup) {
-      const prev = localStorage.getItem(STORAGE_KEYS.SAVE);
-      if (prev) localStorage.setItem(STORAGE_KEYS.BACKUP, prev);
-    }
-    state.meta.updatedAt = new Date().toISOString();
-    localStorage.setItem(STORAGE_KEYS.SAVE, JSON.stringify(state));
-  } catch (e) {
-    showToast('로컬 저장 공간 쓰기에 실패했습니다: ' + e.message, 'err');
-  }
-}
-
-function sanitizeAndMigrate(raw) {
-  if (!raw || typeof raw !== 'object') throw new Error('루트 JSON 객체가 아닙니다.');
-  if (!raw.god || !Array.isArray(raw.pantheon) || !raw.activeRun) {
-    throw new Error('필수 루트 필드(god, pantheon, activeRun)가 누락되었습니다.');
-  }
-  const base = defaultGameState();
-  const s = Object.assign(base, raw);
-  s.schemaVersion = '1.0.0';
-  s.meta = Object.assign(base.meta, raw.meta || {});
-  s.god = Object.assign(base.god, raw.god || {});
-  s.god.tier = clamp(Math.round(Number(s.god.tier) || 1), 1, 6);
-  const tInfo = GOD_TIERS[s.god.tier - 1];
-  s.god.maxDp = tInfo.maxDp;
-  s.god.dp = clamp(Math.round(Number(s.god.dp) || 0), 0, s.god.maxDp);
-  s.god.xp = Math.max(0, Math.round(Number(s.god.xp) || 0));
-  s.god.unlockedDimTier = clamp(Math.max(tInfo.dimTier, Number(s.god.unlockedDimTier) || 1), 1, 5);
-
-  s.activeRun = Object.assign(base.activeRun, raw.activeRun || {});
-  s.holyWar = Object.assign(base.holyWar, raw.holyWar || {});
-  if (!Array.isArray(s.holyWar.availableRivals)) s.holyWar.availableRivals = [];
-  if (!Array.isArray(s.dimensionArchive)) s.dimensionArchive = [];
-
-  s.pantheon = (raw.pantheon || []).map(h => ({
-    id: h.id || uid('hero'),
-    name: String(h.name || '무명 영령'),
-    epithet: String(h.epithet || '이름 없는 자'),
-    grade: GRADE_MAP[h.grade] ? h.grade : 'D',
-    lScore: Math.max(0, Math.round(Number(h.lScore) || 200)),
-    combatStyle: STYLES.includes(h.combatStyle) ? h.combatStyle : '불굴',
-    stats: {
-      POW: clamp(Math.round(Number(h.stats?.POW) || 25), 1, 100),
-      INT: clamp(Math.round(Number(h.stats?.INT) || 25), 1, 100),
-      WIL: clamp(Math.round(Number(h.stats?.WIL) || 25), 1, 100),
-      LEG: clamp(Math.round(Number(h.stats?.LEG) || 25), 1, 100)
-    },
-    pureScore: clamp(Number(h.pureScore) || 1.0, 0.5, 1.5),
-    loyaltyTier: LOYALTY_MODS[h.loyaltyTier] ? h.loyaltyTier : '계약',
-    valueTags: Array.isArray(h.valueTags) ? h.valueTags.slice(0, 3) : ['현실주의'],
-    originDimId: h.originDimId || 'dim_unknown',
-    originDimName: h.originDimName || '미상 차원',
-    authorities: Array.isArray(h.authorities) ? h.authorities : [],
-    injuryTurns: Math.max(0, Math.round(Number(h.injuryTurns) || 0)),
-    record: { wins: Number(h.record?.wins) || 0, losses: Number(h.record?.losses) || 0 },
-    primeAppearance: String(h.primeAppearance || ''),
-    firstMonologue: String(h.firstMonologue || ''),
-    speechStyle: String(h.speechStyle || '건조한 단문'),
-    flaw: String(h.flaw || ''),
-    chronicleSummary: Array.isArray(h.chronicleSummary) ? h.chronicleSummary : [],
-    deathAge: Number(h.deathAge) || 40
-  }));
-
-  return s;
-}
-
-/* ============================================================
-   3. UTILITY HELPERS
-============================================================ */
-function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
-function escHtml(str) {
-  if (str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-function getGodTierInfo() { return GOD_TIERS[state.god.tier - 1]; }
-function getDimTierInfo(tier) { return DIM_TIERS[clamp(tier, 1, 5) - 1]; }
-
-function adjustDp(delta) {
-  const prev = state.god.dp;
-  state.god.dp = clamp(Math.round(state.god.dp + delta), 0, state.god.maxDp);
-  const diff = state.god.dp - prev;
-  if (diff !== 0) flashDpDelta(diff);
-}
-
-let dpDeltaTimer = null;
-function flashDpDelta(diff) {
-  const el = document.getElementById('hdr-dp-delta');
-  if (!el) return;
-  el.textContent = diff > 0 ? `+${diff}` : `${diff}`;
-  el.className = 'dp-delta ' + (diff > 0 ? 'pos' : 'neg');
-  clearTimeout(dpDeltaTimer);
-  dpDeltaTimer = setTimeout(() => { el.textContent = ''; }, 1800);
-}
-
-function showToast(msg, type = '') {
-  const wrap = document.getElementById('toast-wrap');
-  const div = document.createElement('div');
-  div.className = 'toast ' + type;
-  div.textContent = msg;
-  wrap.appendChild(div);
-  setTimeout(() => { div.remove(); }, 3600);
-}
-
-function addGodXp(amount) {
-  state.god.xp += amount;
-  let leveled = false;
-  while (state.god.tier < 6) {
-    const cur = GOD_TIERS[state.god.tier - 1];
-    if (state.god.xp >= cur.xpNext) {
-      state.god.xp -= cur.xpNext;
-      state.god.tier += 1;
-      const next = GOD_TIERS[state.god.tier - 1];
-      state.god.maxDp = next.maxDp;
-      state.god.unlockedDimTier = Math.max(state.god.unlockedDimTier, next.dimTier);
-      leveled = true;
-    } else break;
-  }
-  if (leveled) {
-    const info = getGodTierInfo();
-    showToast(`신격 상승 — ${info.tier}위계 [${info.title}] 도달 (영령 슬롯 ${info.slots}, 최대 DP ${info.maxDp})`, 'ok');
-  }
-}
-
-/* ============================================================
-   4. LOCAL MATH & SIMULATION ENGINE
-============================================================ */
-function rollVessel() {
-  let r = Math.random();
-  for (const v of VESSELS) {
-    if (r < v.prob) return v.id;
-    r -= v.prob;
-  }
-  return '평범한 그릇';
-}
-
-function getIdleMultiplier(streak) {
-  if (streak <= 0) return 1.0;
-  if (streak === 1) return 1.0;
-  if (streak === 2) return 1.25;
-  if (streak === 3) return 1.5;
-  return 2.0;
-}
-
-function getMiracleCost(count) {
-  return Math.round(150 * Math.pow(1.5, count));
-}
-
-function getInterventionCost(intervId, metrics) {
-  if (intervId === 'MIRACLE') return getMiracleCost(metrics ? metrics.miracleCount : 0);
-  const found = INTERVENTIONS.find(i => i.id === intervId);
-  return found ? found.cost : 0;
-}
-
-function determineLoyaltyTier(rel, punishCount, idleRatio) {
-  const score = (rel.faith * 1.1) + (rel.dependency * 0.5) - (rel.fear * 1.2) - (punishCount * 18) - (idleRatio > 0.75 ? 12 : 0);
-  if (rel.fear >= 45 || score < -10) return '적대';
-  if (score < 18) return '불신';
-  if (score < 50) return '계약';
-  if (score < 85) return '경외';
-  return '헌신';
-}
-
-function determineGrade(lScore) {
-  let matched = GRADES[0];
-  for (const g of GRADES) {
-    if (lScore >= g.minScore) matched = g;
-  }
-  return matched;
-}
-
-function computeBaseS(hero, lawIds = []) {
-  const w = computeEffectiveWeights(lawIds, hero.combatStyle);
-  const g = GRADE_MAP[hero.grade] || GRADES[0];
-  const raw = (w.POW * hero.stats.POW) + (w.INT * hero.stats.INT) + (w.WIL * hero.stats.WIL) + (w.LEG * hero.stats.LEG);
-  return raw * g.kGrade;
-}
-
-function computeEffectiveWeights(lawIds = [], style = null) {
-  const w = { POW: 0.35, INT: 0.25, WIL: 0.20, LEG: 0.20 };
-  for (const lid of lawIds) {
-    const law = BATTLEFIELD_LAWS[lid];
-    if (law && law.weights) {
-      w.POW += law.weights.POW;
-      w.INT += law.weights.INT;
-      w.WIL += law.weights.WIL;
-      w.LEG += law.weights.LEG;
-    }
-  }
-  if (style && STYLE_RULES[style]?.bonusStat) {
-    w[STYLE_RULES[style].bonusStat] += 0.05;
-  }
-  for (const k of Object.keys(w)) w[k] = clamp(w[k], 0.10, 0.50);
-  const sum = w.POW + w.INT + w.WIL + w.LEG;
-  for (const k of Object.keys(w)) w[k] /= sum;
-  return w;
-}
-
-function evaluateTeamSynergy(team, lawIds = []) {
-  const valid = team.filter(Boolean);
-  if (valid.length < 2) return { label: '단독 편성', mult: 1.0, canLegacy: true, critBonus: 0, note: '2인 이상 편성 시 관계 판정' };
-
-  const betrayalArena = lawIds.includes('LAW_BETRAYAL_ARENA');
-  let sameDim = false;
-  let conflict = false;
-  let resonance = false;
-
-  for (let i = 0; i < valid.length; i++) {
-    for (let j = i + 1; j < valid.length; j++) {
-      const a = valid[i], b = valid[j];
-      if (a.originDimId && b.originDimId && a.originDimId === b.originDimId && a.originDimId !== 'dim_unknown') {
-        sameDim = true;
-      }
-      const aPos = (a.valueTags || []).some(t => POSITIVE_TAGS.includes(t));
-      const bPos = (b.valueTags || []).some(t => POSITIVE_TAGS.includes(t));
-      const aDark = (a.valueTags || []).some(t => DARK_TAGS.includes(t));
-      const bDark = (b.valueTags || []).some(t => DARK_TAGS.includes(t));
-      const loyConflict = (a.loyaltyTier === '헌신' && b.loyaltyTier === '적대') || (b.loyaltyTier === '헌신' && a.loyaltyTier === '적대');
-
-      if ((aPos && bDark && !aDark) || (bPos && aDark && !bDark) || loyConflict) {
-        conflict = true;
-      }
-      if ((a.valueTags || []).some(t => (b.valueTags || []).includes(t))) {
-        resonance = true;
-      }
-    }
-  }
-
-  if (sameDim && !conflict) {
-    const bonus = betrayalArena ? 0.06 : 0.12;
-    return { label: '역사적 인연 (우호)', mult: 1 + bonus, canLegacy: true, legacyDiscount: 0.5, critBonus: 0, note: `동일 차원 출신 결속 (+${Math.round(bonus*100)}%, 유산 전승 50% 할인)` };
-  }
-  if (conflict) {
-    if (betrayalArena) {
-      return { label: '심각한 불화 (원형극장 각성)', mult: 1.05, canLegacy: false, legacyDiscount: 1, critBonus: 0.06, note: '배신의 원형극장 법칙으로 불화 페널티 삭제 및 +5% 보너스 (유산 전승 불가)' };
-    }
-    if (sameDim) {
-      return { label: '역사적 인연 (숙적)', mult: 0.94, canLegacy: true, legacyDiscount: 1, critBonus: 0.04, note: '동일 차원의 숙적 (-6%, 치명 마진 확대)' };
-    }
-    return { label: '심각한 불화', mult: 0.92, canLegacy: false, legacyDiscount: 1, critBonus: 0, note: '가치관 정면 충돌 (-8%, 유산 전승 사용 불가)' };
-  }
-  if (resonance) {
-    const bonus = betrayalArena ? 0.04 : 0.08;
-    return { label: '신념 공명', mult: 1 + bonus, canLegacy: true, legacyDiscount: 1, critBonus: 0, note: `핵심 가치관 일치 (+${Math.round(bonus*100)}%)` };
-  }
-  return { label: '사무적 계약', mult: 1.00, canLegacy: true, legacyDiscount: 1, critBonus: 0, note: '접점 없는 이방인 조합 (0%)' };
-}
-
-function getStyleMatchup(myStyle, oppStyle, lawIds = []) {
-  const rule = STYLE_RULES[myStyle];
-  const strongVal = lawIds.includes('LAW_MIRROR_ABYSS') ? 1.25 : 1.15;
-  const weakVal = lawIds.includes('LAW_MIRROR_ABYSS') ? 0.78 : 0.88;
-  if (!rule || myStyle === '이단' || oppStyle === '이단') return { mult: 1.0, label: '무상성' };
-  if (rule.strong === oppStyle) return { mult: strongVal, label: '유리 상성' };
-  if (rule.weak === oppStyle) return { mult: weakVal, label: '불리 상성' };
-  return { mult: 1.0, label: '호각' };
-}
-
-function computeLawMult(hero, lawIds = []) {
-  let m = 1.0;
-  for (const lid of lawIds) {
-    if (lid === 'LAW_BLOOD_WASTE') {
-      if (hero.combatStyle === '패왕') m *= 1.08;
-      if (hero.combatStyle === '책사') m *= 0.94;
-    } else if (lid === 'LAW_SILENT_FOG') {
-      if (hero.combatStyle === '책사' || hero.combatStyle === '기습') m *= 1.07;
-      if (hero.combatStyle === '패왕') m *= 0.95;
-    } else if (lid === 'LAW_NO_DIVINITY') {
-      if ((hero.pureScore || 1) >= 1.15) m *= 1.12;
-      if ((hero.pureScore || 1) <= 0.85) m *= 0.90;
-    } else if (lid === 'LAW_MADNESS_SANCTUM') {
-      if (hero.combatStyle === '이단') m *= 1.10;
-      if (hero.loyaltyTier === '적대' || hero.loyaltyTier === '불신') m *= 0.92;
-    } else if (lid === 'LAW_HISTORY_WEIGHT') {
-      if (['A','S','SS','SSS'].includes(hero.grade)) m *= 1.06;
-      if (['E','D','C'].includes(hero.grade)) m *= 0.94;
-    } else if (lid === 'LAW_DYING_SUN') {
-      if (hero.combatStyle === '불굴') m *= 1.08;
-    }
-  }
-  return clamp(m, 0.80, 1.25);
-}
-
-function computeDivinityBonus(dpBet, position, isLastStand, lawIds = []) {
-  let cap = 0.40;
-  if (lawIds.includes('LAW_NO_DIVINITY')) cap = 0.18;
-  else if (lawIds.includes('LAW_MIRROR_ABYSS')) cap = 0.50;
-  let bonus = Math.min(cap, 0.015 * Math.sqrt(Math.max(0, dpBet)));
-  if (position === '대장' && isLastStand) bonus = Math.min(cap * 1.2, bonus * 1.2);
-  return 1 + bonus;
-}
-
-function computePositionMult(hero, position, midCounterBonus) {
-  let m = 1.0;
-  if (position === '선봉') {
-    m = 1.04 + ((hero.combatStyle === '패왕' || hero.combatStyle === '기습') ? 0.05 : 0);
-  } else if (position === '중견') {
-    m = 1.00 + (hero.combatStyle === '책사' ? 0.08 : 0) + (midCounterBonus ? 0.07 : 0);
-  } else if (position === '대장') {
-    m = 1.06 + (hero.combatStyle === '불굴' ? 0.08 : 0);
-  }
-  return m;
-}
-
-function computeRoundCP(fighter, oppFighter, ctx) {
-  const { lawIds, position, isLastStand, midCounterBonus, synergyMult, dpBet, legacyActive, fieldMatch } = ctx;
-  const sBase = computeBaseS(fighter, lawIds);
-  const mLoy = LOYALTY_MODS[fighter.loyaltyTier] || 1.0;
-  const matchup = getStyleMatchup(fighter.combatStyle, oppFighter.combatStyle, lawIds);
-  const mField = fieldMatch || 1.0;
-  const mDiv = computeDivinityBonus(dpBet, position, isLastStand, lawIds);
-  const authCount = (fighter.authorities && fighter.authorities.length) ? fighter.authorities.length : 1;
-  let bAuth = clamp(0.05 + (authCount * 0.055), 0.05, 0.35);
-  if (lawIds.includes('LAW_HISTORY_WEIGHT')) bAuth *= 1.3;
-  const cpFinal = sBase * mLoy * matchup.mult * mField * mDiv * (1 + bAuth);
-
-  const mPos = computePositionMult(fighter, position, midCounterBonus);
-  const mLaw = computeLawMult(fighter, lawIds);
-  const legacyMult = legacyActive ? (lawIds.includes('LAW_HISTORY_WEIGHT') ? 1.18 : 1.12) : 1.0;
-  const hRem = clamp(fighter.hRem ?? 1.0, 0.25, 1.0);
-
-  const cpRound = cpFinal * mPos * synergyMult * hRem * mLaw * legacyMult;
-  return {
-    cpRound: Math.round(cpRound * 10) / 10,
-    breakdown: {
-      sBase: Math.round(sBase * 10) / 10,
-      mLoy, mType: matchup.mult, matchupLabel: matchup.label,
-      mDiv: Math.round(mDiv * 100) / 100,
-      bAuth: Math.round(bAuth * 100) / 100,
-      mPos: Math.round(mPos * 100) / 100,
-      mSyn: Math.round(synergyMult * 100) / 100,
-      mLaw: Math.round(mLaw * 100) / 100,
-      hRem: Math.round(hRem * 100) / 100,
-      legacyMult
-    }
-  };
-}
-
-function getIntermissionCost(baseCost, lawIds = []) {
-  return lawIds.includes('LAW_NO_DIVINITY') ? Math.round(baseCost * 1.5) : baseCost;
-}
-
-function pickLawsForTier(godTier) {
-  if (godTier <= 1) return [];
-  const shuffled = [...BASE_LAW_IDS].sort(() => Math.random() - 0.5);
-  if (godTier <= 3) return [shuffled[0]];
-  if (godTier <= 5) return [shuffled[0], shuffled[1]];
-  return ['LAW_MIRROR_ABYSS', shuffled[0]];
-}
-
-function generateEnemyNumericRoster(godTier, archetype, lawIds) {
-  const tInfo = GOD_TIERS[godTier - 1];
-  const positions = tInfo.teamSize === 2 ? ['선봉', '대장'] : ['선봉', '중견', '대장'];
-  const shares = tInfo.teamSize === 2
-    ? [archetype.shares[0] + archetype.shares[1] / 2, archetype.shares[2] + archetype.shares[1] / 2]
-    : archetype.shares;
-
-  const baseStatCenter = 32 + godTier * 11;
-  const totalBudget = baseStatCenter * 4 * tInfo.teamSize;
-  const sameDimId = archetype.id === '정석 패자형' ? uid('edim') : null;
-
-  return positions.map((pos, idx) => {
-    const shareRatio = shares[idx] / (1 / tInfo.teamSize);
-    const gradeIdxBase = clamp(godTier + (shareRatio > 1.25 ? 1 : shareRatio < 0.8 ? -1 : 0), 1, 7);
-    const gradeObj = GRADES[gradeIdxBase];
-    const style = (idx === 0 || Math.random() < 0.65)
-      ? archetype.prefStyles[idx % archetype.prefStyles.length]
-      : STYLES[Math.floor(Math.random() * STYLES.length)];
-
-    const statBudget = (totalBudget * shares[idx]);
-    const avg = clamp(Math.round(statBudget / 4), 18, 96);
-    const jitter = () => Math.round((Math.random() - 0.5) * 16);
-    const stats = {
-      POW: clamp(avg + jitter() + (style === '패왕' ? 10 : 0), 15, 99),
-      INT: clamp(avg + jitter() + (style === '책사' ? 10 : 0), 15, 99),
-      WIL: clamp(avg + jitter() + (style === '불굴' ? 10 : 0), 15, 99),
-      LEG: clamp(avg + jitter() + (gradeIdxBase * 3), 15, 99)
+function makeFallback(tx){
+  const d=tx.directive;
+  if(tx.type==='EXPLORE'){
+    const dt=DIM_TIERS[d.tier-1];
+    return{
+      dimension:{name:`제${d.tier}변방 연방`,tier:d.tier,startYear:740,calendarName:'연방력',eraAndLaw:`${dt.ex}가 교차하는 거친 시대. 물자와 질서가 빠르게 무너지고 있다.`,culturalTone:'건조한 근대 연대기 문체',dominantFactions:['변경 수비대','상인 조합','유민 자경단']},
+      candidates:d.vessels.map((v,i)=>({
+        slotIndex:i,name:['카를 하인츠','윤서진','마테오 반'][i],age:18+i*4,gender:i===1?'여':'남',
+        socialStatus:['수습 대장장이','몰락 가문의 서기','탈영한 포병'][i],
+        currentPredicament:'식량과 빚에 쫓기며 당장의 생존선을 버티고 있다.',
+        personalitySnapshot:'실리적이고 경계심이 강하나 한 번 품은 집념을 쉽게 놓지 않는다.',
+        flaw:'타인의 호의를 곧이곧대로 믿지 못하는 의심',mundaneHabit:'생각이 깊어질 때 손등을 긁는 버릇',
+        hiddenFear:'아무 흔적도 남기지 못하고 이름 없이 묻히는 것',speechStyle:'짧고 건조한 실무적 어투',
+        sensoryClue:{scent:v.clue.split(',')[0],color:v.clue.split(',')[1]||'탁한 잿빛',omen:'거친 풍파를 건널 희미한 잔상'},
+        firstLine:'"살아남으려면 지금 당장 쓸 수 있는 패부터 쥐어야지."',initialStats:{POW:14+i*2,INT:16,WIL:15}
+      }))
     };
-    const loy = archetype.id === '광신교주형' ? '헌신' : (Math.random() < 0.5 ? '경외' : '계약');
-    const pure = archetype.id === '광신교주형' ? 0.85 : (0.95 + Math.random() * 0.30);
-    return {
-      id: uid('ehero'),
-      position: pos,
-      grade: gradeObj.code,
-      combatStyle: style,
-      stats,
-      loyaltyTier: loy,
-      pureScore: Math.round(pure * 100) / 100,
-      originDimId: sameDimId || uid('edim'),
-      valueTags: archetype.id === '정석 패자형' ? ['수호자', '충의'] : (archetype.id === '광신교주형' ? ['광신', '비정'] : ['현실주의']),
-      authorities: [{ name: '미확인 권능', effectDescription: '' }],
-      hRem: 1.0,
-      healedOnce: false,
-      defeated: false
+  }
+  if(tx.type==='TURN'){
+    return{
+      yearElapsed:d.yearElapsed,newAge:d.newAge,
+      turnTitle:`제${d.newYear}년의 분기`,
+      chronicleNarrative:`[로컬 사서 요약] ${d.heroName}은(는) '${d.choiceLabel}'을(를) 택해 ${d.intvName} 국면 속에 세월을 버텼다. ${d.isFatalTurn?'누적된 상처와 시대의 무게 끝에 결국 임종을 맞이하였다.':'치열한 갈등 끝에 현실적인 대가를 치르며 자신의 입지를 굳혔다.'}`,
+      heroMonologue:'"어쨌든 숨은 붙어 있군. 다음 수를 준비해야지."',
+      godPerceptionUpdate:'보이지 않는 시선에 대한 막연한 경계와 체념이 교차했다.',
+      stateMutations:{statDeltas:{POW:d.isFatalTurn?0:4,INT:d.isFatalTurn?0:4,WIL:d.isFatalTurn?0:4,influence:d.isFatalTurn?0:7},histImpactGain:d.isFatalTurn?30:65,addedPhysicalTraits:d.newAge>=50?['세월에 따른 관절통']:[],updatedRelationships:[],ledgerOneLineSummary:`${d.newAge}세: ${d.choiceLabel} 선택 후 세력을 다짐.`},
+      crisisAlert:{isDeathImminent:d.newAge>=60,dangerLevel:d.newAge>=60?'높음':'보통',dangerContext:'주변 세력의 압박과 세월의 무게가 조여온다.'},
+      nextChoices:d.isFatalTurn?[]:[
+        {choiceId:'A',label:'실리적 타협과 기반 정비',description:'큰 위험을 피하고 자원과 인맥을 다진다.',riskTag:'안정',tendencyHint:'책사'},
+        {choiceId:'B',label:'정면 돌파와 세력 확장',description:'충돌을 감수하고 정면으로 패권을 노린다.',riskTag:'모험',tendencyHint:'패왕'},
+        {choiceId:'C',label:'은밀한 배후 공작',description:'명분을 버리고 적의 급소를 찌른다.',riskTag:'비정',tendencyHint:'기습'}
+      ]
     };
-  });
-}
-
-function decideEnemyIntermission(war, nextPlayerFighter) {
-  const lawIds = war.lawIds || [];
-  const arch = war.rival.aiArchetype;
-  const maxBet = GOD_TIERS[war.godTier - 1].enemyMaxBet;
-  const curEnemy = war.enemyTeam[war.enemyIdx];
-  const prevEnemyDefeated = war.lastRoundWinner === 'PLAYER';
-  const curPlayerWon = war.lastRoundWinner === 'PLAYER';
-
-  const healCost = getIntermissionCost(40, lawIds);
-  const legacyCost = getIntermissionCost(50, lawIds);
-  const swapCost = getIntermissionCost(war.lawIds.includes('LAW_SILENT_FOG') ? 15 : 30, lawIds);
-
-  const act = { heal: false, legacy: false, swap: false, betDp: 0, note: '관망하며 신력을 아낌' };
-  let dp = war.enemyDp;
-  const actionsTaken = [];
-
-  if (arch === '폭군형') {
-    if (war.roundNumber === 1) {
-      act.betDp = Math.min(dp, maxBet, Math.round(dp * 0.50));
-      dp -= act.betDp;
-      actionsTaken.push(`선봉 집중 가호(${act.betDp} DP)`);
-    } else if (!prevEnemyDefeated && curEnemy.hRem <= 0.75 && !curEnemy.healedOnce && dp >= healCost) {
-      act.heal = true; dp -= healCost; actionsTaken.push('응급 수복');
-    } else if (prevEnemyDefeated && war.enemyIdx === 1 && dp > 0) {
-      act.betDp = Math.min(dp, maxBet); dp -= act.betDp; actionsTaken.push(`중견 전액 가호(${act.betDp} DP)`);
-    }
-  } else if (arch === '거머리형') {
-    if (prevEnemyDefeated && war.enemySynergy.canLegacy && dp >= legacyCost) {
-      act.legacy = true; dp -= legacyCost; actionsTaken.push('유산 전승');
-    }
-    if (dp >= 30) {
-      act.betDp = Math.min(dp, maxBet, Math.round(dp * 0.35)); dp -= act.betDp;
-      if (act.betDp > 0) actionsTaken.push(`소모전 가호(${act.betDp} DP)`);
-    }
-  } else if (arch === '모사형') {
-    if (war.roundNumber === 1) {
-      act.betDp = 0; actionsTaken.push('1라운드 정찰 (무투자)');
-    } else {
-      if (prevEnemyDefeated && !war.enemySwapped && war.enemyIdx === 1 && war.enemyTeam.length === 3 && dp >= swapCost) {
-        const curM = getStyleMatchup(curEnemy.combatStyle, nextPlayerFighter.combatStyle, lawIds).mult;
-        const capM = getStyleMatchup(war.enemyTeam[2].combatStyle, nextPlayerFighter.combatStyle, lawIds).mult;
-        if (capM > curM) {
-          act.swap = true; dp -= swapCost; actionsTaken.push('순번 맞바꾸기');
-        }
-      }
-      const activeAfterSwap = act.swap ? war.enemyTeam[2] : curEnemy;
-      const m = getStyleMatchup(activeAfterSwap.combatStyle, nextPlayerFighter.combatStyle, lawIds).mult;
-      if (m > 1.0 && dp > 0) {
-        act.betDp = Math.min(dp, maxBet, Math.round(dp * 0.60)); dp -= act.betDp;
-        actionsTaken.push(`유리 상성 집중 가호(${act.betDp} DP)`);
-      }
-    }
-  } else if (arch === '수호신형') {
-    const isCaptain = war.enemyIdx === war.enemyTeam.length - 1;
-    if (isCaptain) {
-      if (prevEnemyDefeated && war.enemySynergy.canLegacy && dp >= legacyCost) {
-        act.legacy = true; dp -= legacyCost; actionsTaken.push('대장 유산 전승');
-      }
-      if (dp > 0) {
-        act.betDp = Math.min(dp, maxBet); dp -= act.betDp;
-        actionsTaken.push(`대장 배수진 전액 가호(${act.betDp} DP)`);
-      }
-    } else if (dp > 40) {
-      act.betDp = Math.min(dp, maxBet, Math.round(dp * 0.12)); dp -= act.betDp;
-      if (act.betDp > 0) actionsTaken.push(`최소 견제 가호(${act.betDp} DP)`);
-    }
-  } else if (arch === '광신교주형') {
-    const ratios = [0, 0.35, 0.70];
-    const r = ratios[Math.floor(Math.random() * ratios.length)];
-    act.betDp = Math.min(dp, maxBet, Math.round(dp * r));
-    dp -= act.betDp;
-    if (act.betDp > 0) actionsTaken.push(`광신 도박 가호(${act.betDp} DP)`);
-  } else {
-    // 정석 패자형
-    const previewP = computeBaseS(nextPlayerFighter, lawIds) * (nextPlayerFighter.hRem || 1);
-    const previewE = computeBaseS(curEnemy, lawIds) * (curEnemy.hRem || 1);
-    const estWin = Math.pow(previewE, 3) / (Math.pow(previewE, 3) + Math.pow(previewP, 3));
-    if (prevEnemyDefeated && war.enemySynergy.canLegacy && dp >= legacyCost) {
-      act.legacy = true; dp -= legacyCost; actionsTaken.push('유산 전승');
-    }
-    if (estWin >= 0.35 && estWin <= 0.68 && dp > 0) {
-      act.betDp = Math.min(dp, maxBet, Math.round(dp * 0.35)); dp -= act.betDp;
-      actionsTaken.push(`접전 정밀 가호(${act.betDp} DP)`);
-    } else if (estWin < 0.30) {
-      actionsTaken.push('열세 라운드 신력 보존');
-    }
   }
-
-  act.note = actionsTaken.length ? actionsTaken.join(' + ') : '신력을 아끼며 관전';
-  act.dpSpent = war.enemyDp - dp;
-  return act;
-}
-
-/* ============================================================
-   5. GEMINI API CLIENT & 2-PHASE COMMIT RECOVERY
-============================================================ */
-function getActiveModelForTask(taskType) {
-  const narrativeTasks = ['FINALIZE', 'PRE_BATTLE', 'CONCLUDE'];
-  if (apiConfig.dualModel && narrativeTasks.includes(taskType) && apiConfig.narrativeModel) {
-    return apiConfig.narrativeModel;
+  if(tx.type==='FINALIZE'){
+    return{
+      epithet:`${d.dimName}의 생존자`,
+      deathRecord:{deathAge:d.age,deathYear:d.year,deathScene:`[로컬 사서 요약] ${d.heroName}은(는) ${d.age}세의 나이로 격동의 생애를 마감하였다.`,lastWords:'"이만하면 내 몫은 다 치렀다."'},
+      dimensionAftermath:{aftermathYear:d.year+100,historicalVerdict:`사후 100년, ${d.dimName}의 사가들은 ${d.heroName}의 공과를 냉정하게 기록하며 시대의 전환점으로 평가했다.`},
+      valueTags:['현실주의','수호자'],
+      authorities:Array.from({length:d.authCount},(_,i)=>({name:`${d.heroName}의 각인 ${i+1}`,originEvent:'생전의 결정적 시련에서 각성',effectDescription:'생애의 집념을 전장에 투사해 전황을 비튼다.',synergyCondition:'위기 국면에서 효율 상승'})),
+      pantheonArrival:{primeAppearance:'전성기의 단단한 체구와 생전의 흉터를 지닌 채 신전에 섰다.',firstMonologueToGod:`"결국 당신이 지켜보던 자였군. ${d.loyaltyTier}의 선에서 내 몫을 다하지."`}
+    };
   }
-  if (apiConfig.primaryModel === 'custom') {
-    return (apiConfig.customModel || '').trim() || 'gemini-3.5-flash-lite';
+  if(tx.type==='SCOUT'){
+    return{
+      rivalGod:{name:`${d.aiArchetype}의 주시자`,aiArchetype:d.aiArchetype,philosophy:'결과로만 존재 가치를 증명하는 냉혹한 경쟁 신.',speechStyle:'건조하고 위압적인 어투',tacticalSignature:AI_TYPES.find(x=>x.id===d.aiArchetype)?.hint||'',tauntBeforeWar:'"네가 기른 필멸자들이 내 전장에서 몇 합이나 버틸지 보자."'},
+      battlefield:{name:'잿빛 경계 평원',activeLawIds:d.laws,sensoryAtmosphere:'공기가 무겁고 신력이 날카롭게 부딪히는 이계의 경계 전장.'},
+      enemyRoster:d.rosterSpec.map((r,i)=>({position:r.position,name:`적영령 ${i+1}호`,epithet:`${r.combatStyle}의 집행자`,originDimensionBrief:`${d.tier}위계 전란 차원`,lifeSummary:'가혹한 시대를 살아남아 신전에 등극한 전사.',flawAndScar:'오래된 전상의 흉터',combatStyle:r.combatStyle,primaryAuthority:{name:`${r.combatStyle}의 맹약`,effectDescription:'생전의 전법을 재현한다.'},scoutIntelSnippet:`${r.combatStyle} 성향의 냉혹한 기운이 감지된다.`}))
+    };
   }
-  return apiConfig.primaryModel || 'gemini-3.5-flash-lite';
-}
-
-function repairAndParseJson(text) {
-  let cleaned = String(text || '').trim();
-  cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-  const firstBrace = cleaned.indexOf('{');
-  const lastBrace = cleaned.lastIndexOf('}');
-  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  if(tx.type==='PREBATTLE'){
+    return{tensionMood:'서로 다른 시대의 영령들이 묵직한 침묵 속에 전장을 응시한다.',dialogues:d.allies.map(a=>({speakerName:a.name,actionBeat:'무기를 고쳐 쥐며',line:'"맡겨진 순번은 끝까지 책임지겠다."'})),synergyFlavorNote:d.synergy.note};
   }
-  cleaned = cleaned.replace(/,\s*([}\]])/g, '$1');
-  return JSON.parse(cleaned);
-}
-
-async function rawGeminiFetch(model, userPrompt, useThinking = true, safetySoftener = false) {
-  if (!apiConfig.apiKey || !apiConfig.apiKey.trim()) {
-    const err = new Error('Gemini API 키가 입력되지 않았습니다.');
-    err.httpStatus = 401;
-    throw err;
+  if(tx.type==='ROUND'){
+    const wName=d.allyWon?d.allyName:d.enemyName, lName=d.allyWon?d.enemyName:d.allyName;
+    return{
+      roundNumber:d.round,battlefieldScene:`${d.allyName}과(와) ${d.enemyName}이(가) 경계 전장에서 격돌했다.`,
+      legacyTransferBeat:d.allyLegacy?'앞선 영령의 권능이 다음 출전자에게 이어졌다.':'',
+      clashNarrative:`[로컬 사서 요약] 적대 신은 '${d.enemyAiAction}'으로 대응했다. 치열한 공방 끝에 ${wName}이(가) ${lName}을(를) 제압하며 '${d.outcome}'으로 라운드를 마감했다.`,
+      decisiveExchange:{winnerLine:'"승부는 여기서 끝이다."',loserLine:'"다음 순번에 모든 것을 맡긴다."'},
+      aftermathCondition:`승자 ${wName}의 잔존 내구도는 ${Math.round(d.winnerHp*100)}% 수준이다.`
+    };
   }
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiConfig.apiKey.trim())}`;
-  const sysText = safetySoftener
-    ? MASTER_SYSTEM_INSTRUCTION + '\n\n[안전 우회 지시] 잔혹·선정·자해 묘사를 일절 배제하고, 건조하고 절제된 고전 사서(史書) 문체로 역사적 사실과 결과만 기록하십시오.'
-    : MASTER_SYSTEM_INSTRUCTION;
-
-  const genConfig = {
-    responseMimeType: 'application/json',
-    maxOutputTokens: 8192
+  return{
+    warResultSummary:d.won?'아군 영령단이 적대 신의 군세를 꺾고 성전을 제패했다.':'아군 영령단이 분전했으나 적대 신의 벽을 넘지 못했다.',
+    rivalGodReaction:d.won?'"흥, 이번 판은 네 영령들의 집념이 한 수 위였군."':'"결국 네가 고른 그릇의 한계는 여기까지다."',
+    heroDebriefings:d.allies.map(a=>({heroName:a.name,battleRole:`${a.pos} 출전`,closingLineToGod:d.won?'"약속한 승리를 가져왔다."':'"다음엔 더 단단히 준비해 돌아오겠다."'}))
   };
-  if (useThinking && apiConfig.thinkingLevel && apiConfig.thinkingLevel !== 'off') {
-    genConfig.thinkingConfig = { thinkingLevel: apiConfig.thinkingLevel };
+}
+
+function commitTx(tx,res){
+  const d=tx.directive;
+  if(tx.type==='EXPLORE'){
+    const dim=Object.assign({id:uid('dim'),tier:d.tier,currentYear:res.dimension.startYear||800},res.dimension);
+    const cands=res.candidates.slice(0,3).map((c,i)=>Object.assign({},c,{hiddenVessel:d.vessels[i]}));
+    S.activeRun={phase:'SELECTING',dimension:dim,candidates:cands,hiddenVessel:null,heroLedger:null,metrics:null,turnLogs:[],currentChoices:[],pendingFinalization:null};
   }
-
-  const body = {
-    systemInstruction: { parts: [{ text: sysText }] },
-    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-    generationConfig: genConfig
-  };
-
-  const controller = new AbortController();
-  uiState.abortController = controller;
-  const timeoutId = setTimeout(() => controller.abort(), 30000);
-
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: controller.signal
+  else if(tx.type==='TURN'){
+    setDp(-d.dpCost);
+    const m=S.activeRun.metrics, h=S.activeRun.heroLedger;
+    const vObj=VESSELS.find(x=>x.id===S.activeRun.hiddenVessel)||VESSELS[0];
+    if(d.intvId==='IDLE')m.consecutiveIdleTurns++; else m.consecutiveIdleTurns=0;
+    if(d.intvId==='MIRACLE')m.miracleCount++;
+    const idleMult=[1.0,1.0,1.25,1.5,2.0][Math.min(4,m.consecutiveIdleTurns)];
+    const baseGain=Math.round(12*(d.intvId==='IDLE'?idleMult:1.0));
+    const faithGain=Math.floor((h.stats.influence||0)*(h.relationToGod.faith||0)*0.008);
+    setDp(baseGain+faithGain);
+    const intv=INTVS.find(x=>x.id===d.intvId)||INTVS[0];
+    const pureCap=m.miracleCount>=2?0.90:1.50;
+    m.pureScore=clamp(Math.round((m.pureScore+intv.pure)*100)/100,0.50,pureCap);
+    const r=h.relationToGod;
+    if(d.intvId==='IDLE'){r.faith=clamp(r.faith-2,0,100);r.autonomy=clamp(r.autonomy+5,0,100);}
+    if(d.intvId==='WHISPER')r.faith=clamp(r.faith+3,0,100);
+    if(d.intvId==='FATE')r.faith=clamp(r.faith+6,0,100);
+    if(d.intvId==='ORACLE'){r.faith=clamp(r.faith+18,0,100);r.dependency=clamp(r.dependency+15,0,100);}
+    if(d.intvId==='SMITE'){r.faith=clamp(r.faith-10,0,100);r.fear=clamp(r.fear+25,0,100);}
+    if(d.intvId==='MIRACLE'){r.faith=clamp(r.faith+20,0,100);r.dependency=clamp(r.dependency+20,0,100);}
+    r.attitudeSummary=res.godPerceptionUpdate||r.attitudeSummary;
+    const sd=res.stateMutations.statDeltas||{};
+    const boost=d.intvId==='ORACLE'?1.35:1.0;
+    ['POW','INT','WIL'].forEach(k=>{
+      const raw=clamp(Number(sd[k])||0,-4,12);
+      h.stats[k]=clamp(Math.round(h.stats[k]+raw*vObj.grow*boost),1,100);
     });
-    clearTimeout(timeoutId);
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const msg = json?.error?.message || `HTTP ${res.status} 오류`;
-      const err = new Error(msg);
-      err.httpStatus = res.status;
-      throw err;
-    }
-    const cand = json?.candidates?.[0];
-    if (!cand || !cand.content || !cand.content.parts || !cand.content.parts.length) {
-      const reason = cand?.finishReason || json?.promptFeedback?.blockReason || 'EMPTY';
-      const err = new Error(`응답이 비어있거나 필터링됨 (${reason})`);
-      err.isSafety = (reason === 'SAFETY' || reason === 'RECITATION' || reason === 'PROHIBITED_CONTENT' || reason === 'EMPTY');
-      throw err;
-    }
-    const text = cand.content.parts.map(p => p.text || '').join('');
-    return { text, finishReason: cand.finishReason || 'STOP' };
-  } catch (e) {
-    clearTimeout(timeoutId);
-    if (e.name === 'AbortError') {
-      const err = new Error('응답 시간(30초) 초과');
-      err.isTimeout = true;
-      throw err;
-    }
-    throw e;
-  } finally {
-    uiState.abortController = null;
+    h.stats.influence=clamp(Math.round(h.stats.influence+clamp(Number(sd.influence)||0,-8,18)),0,100);
+    let imp=clamp(Number(res.stateMutations.histImpactGain)||40,10,140);
+    if(d.intvId==='IDLE'&&!d.isFatalTurn)imp=Math.round(imp*1.2);
+    m.histImpact=clamp(m.histImpact+imp,0,1000);
+    if(d.tendencyHint&&m.styleScores[d.tendencyHint]!=null)m.styleScores[d.tendencyHint]++;
+    h.age=d.newAge;
+    S.activeRun.dimension.currentYear=d.newYear;
+    m.turnCount++;
+    if(Array.isArray(res.stateMutations.addedPhysicalTraits))res.stateMutations.addedPhysicalTraits.forEach(t=>{if(t&&!h.physicalState.includes(t))h.physicalState.push(t);});
+    if(Array.isArray(res.stateMutations.updatedRelationships)&&res.stateMutations.updatedRelationships.length)h.relationships=res.stateMutations.updatedRelationships.slice(0,4);
+    if(res.stateMutations.ledgerOneLineSummary){h.keyHistorySummary.push(res.stateMutations.ledgerOneLineSummary);if(h.keyHistorySummary.length>8)h.keyHistorySummary=h.keyHistorySummary.slice(-8);}
+    S.pantheon.forEach(p=>{if(p.injuryTurns>0)p.injuryTurns--;});
+    S.activeRun.turnLogs.push({turn:m.turnCount,age:h.age,year:d.newYear,title:res.turnTitle,narrative:res.chronicleNarrative,monologue:res.heroMonologue,intv:d.intvName,choice:d.choiceLabel,dpGain:baseGain+faithGain,crisis:res.crisisAlert});
+    if(d.isFatalTurn){S.activeRun.currentChoices=[];S.activeRun.pendingFinalization={ready:true};}
+    else{S.activeRun.currentChoices=(res.nextChoices||[]).slice(0,3);UI.selChoice=0;UI.selIntv='IDLE';}
   }
-}
-
-function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-async function executeGeminiWithRecovery(taskType, prompt, validator) {
-  const model = getActiveModelForTask(taskType);
-  let useThinking = apiConfig.thinkingLevel !== 'off';
-  let safetySoftener = false;
-  let extraCorrection = '';
-  let rateRetries = 0;
-  let netRetries = 0;
-  let parseRetries = 0;
-  let safetyRetries = 0;
-
-  while (true) {
-    setApiBusy(true, `[2/3] ${model} 연대기 생성 중...`);
-    try {
-      const finalPrompt = extraCorrection ? `${prompt}\n\n[이전 출력 교정 지시]\n${extraCorrection}` : prompt;
-      const res = await rawGeminiFetch(model, finalPrompt, useThinking, safetySoftener);
-      state.meta.apiCallCount += 1;
-
-      setApiBusy(true, '[3/3] JSON 스키마 검증 중...');
-      let parsed;
-      try {
-        parsed = repairAndParseJson(res.text);
-        if (validator) validator(parsed);
-        return parsed;
-      } catch (parseErr) {
-        if (parseRetries < 1) {
-          parseRetries++;
-          extraCorrection = `직전 응답의 JSON 파싱/스키마 검증에 실패했습니다(${parseErr.message}). 지정된 모든 필수 필드를 빠짐없이 채워 순수 JSON 객체 하나만 다시 출력하십시오.`;
-          continue;
-        }
-        parseErr.isParseError = true;
-        throw parseErr;
+  else if(tx.type==='FINALIZE'){
+    S.activeRun.phase='FINALIZING';
+    S.activeRun.pendingFinalization=Object.assign({meta:d},res);
+  }
+  else if(tx.type==='SCOUT'){
+    const rival={
+      id:uid('riv'),tier:d.tier,aiArchetype:d.aiArchetype,laws:d.laws,
+      name:res.rivalGod.name,philosophy:res.rivalGod.philosophy,speechStyle:res.rivalGod.speechStyle||'',
+      tacticalSignature:res.rivalGod.tacticalSignature||'',tauntBeforeWar:res.rivalGod.tauntBeforeWar||'',
+      battlefield:res.battlefield||{name:'이계의 경계 전장',activeLawIds:d.laws,sensoryAtmosphere:''},
+      roster:d.rosterSpec.map((sp,i)=>Object.assign({},sp,res.enemyRoster[i]||{}, {hp:1,repaired:false,authorities:[res.enemyRoster[i]?.primaryAuthority||{name:'권능',effectDescription:''}]}))
+    };
+    S.holyWar.availableRivals.unshift(rival);
+    if(S.holyWar.availableRivals.length>3)S.holyWar.availableRivals.length=3;
+    UI.scoutIdx=0;
+  }
+  else if(tx.type==='PREBATTLE'){
+    S.holyWar.currentWar.preDialogue=res;
+    S.holyWar.phase='INTERMISSION';
+  }
+  else if(tx.type==='ROUND'){
+    const war=S.holyWar.currentWar;
+    setDp(-d.allyDpSpent);
+    war.enemyDp=d.enemyDpAfter;
+    war.eSwapped=d.eSwappedAfter;
+    if(d.allySwapped){[war.allies[1],war.allies[2]]=[war.allies[2],war.allies[1]];war.swapped=true;}
+    if(d.allyRepaired){war.allies[war.ai].repaired=true;}
+    war.allies[war.ai].hp=d.allyHpAfter;
+    war.enemies[war.ei].hp=d.enemyHpAfter;
+    if(d.enemyRepaired)war.enemies[war.ei].repaired=true;
+    war.logs.push({round:d.round,allyName:d.allyName,enemyName:d.enemyName,outcome:d.outcome,allyWon:d.allyWon,math:d.math,enemyAiAction:d.enemyAiAction,res});
+    war.lastWinner=d.allyWon?'ALLY':'ENEMY';
+    if(d.allyWon){war.enemies[war.ei].defeated=true;war.ei++;war.allies[war.ai].wins=(war.allies[war.ai].wins||0)+1;war.allies[war.ai].injury=d.allyInjury;}
+    else{war.allies[war.ai].defeated=true;war.allies[war.ai].injury=d.allyInjury;war.ai++;}
+    war.round++;
+    UI.bet=0;UI.useRep=false;UI.useLeg=false;UI.useSwp=false;
+    if(war.ei>=war.enemies.length||war.ai>=war.allies.length){war.finished=true;war.won=war.ei>=war.enemies.length;}
+  }
+  else if(tx.type==='CONCLUDE'){
+    const war=S.holyWar.currentWar;
+    war.conclusion=res;
+    S.holyWar.phase='CONCLUDED';
+    war.allies.forEach(a=>{
+      const ph=S.pantheon.find(x=>x.id===a.id);
+      if(!ph)return;
+      if(a.wins)ph.record.wins+=a.wins;
+      if(a.defeated)ph.record.losses++;
+      if(a.injury)ph.injuryTurns=Math.max(ph.injuryTurns,a.injury);
+    });
+    if(war.won){
+      const gc=godCfg(war.rival.tier);
+      setDp(gc.rewDp);
+      S.god.defeatedRivals++;
+      S.god.xp+=100*war.rival.tier;
+      while(S.god.tier<6&&S.god.xp>=godCfg(S.god.tier).xpNeed){
+        S.god.tier++;S.god.maxDp=godCfg(S.god.tier).maxDp;
+        S.god.unlockedDimTier=Math.min(5,S.god.tier);
       }
-    } catch (err) {
-      // Thinking config unsupported fallback
-      if (err.httpStatus === 400 && useThinking && /thinking/i.test(err.message)) {
-        useThinking = false;
-        continue;
-      }
-      // Fatal client/auth errors - do NOT retry
-      if ([400, 401, 403, 404].includes(err.httpStatus)) {
-        throw err;
-      }
-      // Safety filter retry once
-      if (err.isSafety && safetyRetries < 1) {
-        safetyRetries++;
-        safetySoftener = true;
-        setApiBusy(true, '안전 필터 우회(건조 사서 문체) 재시도 중...');
-        continue;
-      }
-      // 429 exponential backoff (max 3)
-      if (err.httpStatus === 429 && rateRetries < 3) {
-        const waitMs = (2000 * Math.pow(2, rateRetries)) + Math.round(Math.random() * 600);
-        rateRetries++;
-        setApiBusy(true, `호출 한도 초과(429) — ${(waitMs/1000).toFixed(1)}초 후 재시도 (${rateRetries}/3)`);
-        await sleep(waitMs);
-        continue;
-      }
-      // 500/503/Network/Timeout retry once
-      if ((err.httpStatus >= 500 || err.isTimeout || err instanceof TypeError) && netRetries < 1) {
-        netRetries++;
-        setApiBusy(true, '서버/네트워크 지연 — 2.5초 후 자동 재시도 중...');
-        await sleep(2500);
-        continue;
-      }
-      throw err;
+      S.holyWar.availableRivals=S.holyWar.availableRivals.filter(r=>r.id!==war.rival.id);
     }
   }
+  S.pendingTransaction=null;
+  UI.busy=false;
+  saveState();
+  render();
 }
 
-function setApiBusy(busy, stageText = '') {
-  uiState.apiBusy = busy;
-  uiState.apiStageText = stageText;
-  updateApiStatusUI();
+window.A={
+  tab(t){UI.tab=t;render();},
+  openModal(m){
+    if(m==='api'){
+      $('cfg-key').value=CFG.key;$('cfg-model').value=CFG.model;$('cfg-custom').value=CFG.customModel;
+      $('cfg-think').value=CFG.thinkingLevel;$('cfg-split').checked=CFG.splitHi;$('cfg-hi').value=CFG.hiModel;
+      A.toggleCustom();$('m-api').classList.add('open');
+    }else{$('save-msg').textContent='';$('m-save').classList.add('open');}
+  },
+  closeModals(){document.querySelectorAll('.modal-bg').forEach(x=>x.classList.remove('open'));},
+  toggleCustom(){$('cfg-custom-wrap').style.display=$('cfg-model').value==='custom'?'block':'none';},
+  saveCfg(){
+    CFG={key:$('cfg-key').value.trim(),model:$('cfg-model').value,customModel:$('cfg-custom').value.trim(),thinkingLevel:$('cfg-think').value,splitHi:$('cfg-split').checked,hiModel:$('cfg-hi').value};
+    try{localStorage.setItem(K_CFG,JSON.stringify(CFG));}catch{}
+    A.closeModals();renderHeader();
+  },
+  exportFile(){
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    const a=document.createElement('a'), d=new Date(), ts=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+    a.href=URL.createObjectURL(blob);a.download=`pantheon_save_${ts}.json`;a.click();
+    $('save-msg').textContent='JSON 세이브 파일을 다운로드했습니다.';
+  },
+  copySave(){
+    if(navigator.clipboard)navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('save-msg').textContent='클립보드에 복사되었습니다.').catch(()=>$('save-msg').textContent='복사 권한이 차단되었습니다. 파일 다운로드를 이용해 주세요.');
+    else $('save-msg').textContent='이 환경에서는 클립보드 복사를 지원하지 않습니다.';
+  },
+  importFile(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('imp-txt').value=r.result;A.importText();};r.readAsText(f);},
+  importText(){
+    try{
+      const parsed=JSON.parse($('imp-txt').value);
+      if(!parsed.schemaVersion||!parsed.god||!Array.isArray(parsed.pantheon))throw new Error('필수 루트 구조 누락');
+      S=sanitize(parsed);saveState();A.closeModals();render();
+    }catch(e){$('save-msg').textContent='불러오기 실패: '+e.message;}
+  },
+  restoreBackup(){
+    const b=localStorage.getItem(K_BAK);
+    if(!b){$('save-msg').textContent='복구할 자동 백업이 없습니다.';return;}
+    S=sanitize(JSON.parse(b));saveState();A.closeModals();render();
+  },
+  resetGame(){
+    if(!confirm('모든 진행 기록과 영령을 초기화하시겠습니까? (API 설정은 유지됩니다)'))return;
+    S=defState();saveState();A.closeModals();render();
+  },
+  retryTx(){if(S.pendingTransaction)runTx(S.pendingTransaction);},
+  fallbackTx(){if(!S.pendingTransaction)return;const tx=S.pendingTransaction;commitTx(tx,makeFallback(tx));},
+  cancelTx(){S.pendingTransaction=null;UI.errMsg='';UI.busy=false;saveState();render();},
+
+  setDimTier(t){UI.selDimTier=t;render();},
+  exploreDim(){
+    const tier=clamp(UI.selDimTier,1,S.god.unlockedDimTier);
+    const dt=DIM_TIERS[tier-1], vessels=[rollVessel(),rollVessel(),rollVessel()];
+    const prompt=`[요청] ${dt.name}(위계 ${tier}, 예시:${dt.ex}) 차원 1개와 서로 처지가 다른 용사 후보 3명을 생성하라.
+각 후보의 숨겨진 그릇 감각 단서(등급명 절대 노출 금지):
+0번: ${vessels[0].clue}
+1번: ${vessels[1].clue}
+2번: ${vessels[2].clue}
+출력 JSON 스키마:
+{"dimension":{"name":"","tier":${tier},"startYear":800,"calendarName":"","eraAndLaw":"","culturalTone":"","dominantFactions":["","",""]},"candidates":[{"slotIndex":0,"name":"","age":18,"gender":"남|여","socialStatus":"","currentPredicament":"","personalitySnapshot":"","flaw":"","mundaneHabit":"","hiddenFear":"","speechStyle":"","sensoryClue":{"scent":"","color":"","omen":""},"firstLine":"","initialStats":{"POW":15,"INT":15,"WIL":15}}]}`;
+    runTx({id:uid('tx'),type:'EXPLORE',isHi:false,validatorKey:'EXPLORE',directive:{tier,vessels},prompt});
+  },
+  pickCand(idx){
+    const c=S.activeRun.candidates[idx];if(!c)return;
+    S.activeRun.phase='OBSERVING';
+    S.activeRun.hiddenVessel=c.hiddenVessel.id;
+    S.activeRun.heroLedger={
+      name:c.name,age:Number(c.age)||18,origin:c.socialStatus,flaw:c.flaw,mundaneHabit:c.mundaneHabit,hiddenFear:c.hiddenFear,speechStyle:c.speechStyle,
+      physicalState:[],relationships:[],keyHistorySummary:[`${c.age}세: ${c.currentPredicament.slice(0,45)}`],
+      stats:{POW:clamp(Number(c.initialStats?.POW)||15,8,30),INT:clamp(Number(c.initialStats?.INT)||15,8,30),WIL:clamp(Number(c.initialStats?.WIL)||15,8,30),influence:5},
+      relationToGod:{faith:10,autonomy:55,dependency:5,fear:5,attitudeSummary:'자신을 내려다보는 시선의 존재를 알지 못한다.'}
+    };
+    S.activeRun.metrics={turnCount:0,histImpact:15,pureScore:1.00,consecutiveIdleTurns:0,miracleCount:0,styleScores:{패왕:0,책사:0,불굴:0,기습:0,이단:0}};
+    S.activeRun.turnLogs=[{turn:0,age:S.activeRun.heroLedger.age,year:S.activeRun.dimension.currentYear,title:'간택의 순간',narrative:c.currentPredicament,monologue:c.firstLine,intv:'간택',choice:'차원 진입',dpGain:0,crisis:{dangerLevel:'낮음',dangerContext:'첫 시련이 다가오고 있다.'}}];
+    S.activeRun.currentChoices=[
+      {choiceId:'A',label:'당장의 생계와 기반 다지기',description:'위험을 피하고 현실적인 자원·인맥을 확보한다.',riskTag:'안정',tendencyHint:'책사'},
+      {choiceId:'B',label:'위기를 정면으로 돌파하기',description:'충돌을 감수하고 힘과 명성을 끌어올린다.',riskTag:'모험',tendencyHint:'패왕'},
+      {choiceId:'C',label:'음지·약점을 파고드는 도박',description:'체면과 도덕을 접고 결정적 이득을 취한다.',riskTag:'비정',tendencyHint:'기습'}
+    ];
+    UI.selChoice=0;UI.selIntv='IDLE';S.meta.totalRuns++;
+    saveState();render();
+  },
+  selChoice(i){UI.selChoice=i;render();},
+  selIntv(id){UI.selIntv=id;render();},
+  advanceTurn(){
+    const ar=S.activeRun, h=ar.heroLedger, m=ar.metrics, ch=ar.currentChoices[UI.selChoice];
+    if(!ch)return;
+    const cost=intvCost(UI.selIntv,m);
+    if(S.god.dp<cost){alert('신력이 부족합니다.');return;}
+    const yrEl=2+Math.floor(Math.random()*4), newAge=h.age+yrEl, newYear=ar.dimension.currentYear+yrEl;
+    const dt=DIM_TIERS[ar.dimension.tier-1], vObj=VESSELS.find(x=>x.id===ar.hiddenVessel)||VESSELS[0];
+    const riskAdd={안정:-0.04,모험:0.05,비정:0.03,파격:0.10}[ch.riskTag]||0;
+    const intvSafe=UI.selIntv==='FATE'?-0.10:(UI.selIntv==='ORACLE'?-0.08:0);
+    const ageRisk=newAge>=58?(newAge-54)*0.028:0;
+    const turnRisk=m.turnCount>=12?0.22:0;
+    const deathP=clamp(dt.risk+riskAdd-vObj.surv*0.5+intvSafe+ageRisk+turnRisk,0.02,0.92);
+    const isFatal=(UI.selIntv!=='MIRACLE')&&(newAge>=80||(m.turnCount>=2&&Math.random()<deathP));
+    const refused=(UI.selIntv==='WHISPER'&&h.relationToGod.autonomy>=70&&Math.random()<0.20);
+    const intvName=INTVS.find(x=>x.id===UI.selIntv)?.name||'완전 방치';
+    const d={yearElapsed:yrEl,newAge,newYear,heroName:h.name,choiceLabel:ch.label,tendencyHint:ch.tendencyHint,intvId:UI.selIntv,intvName,dpCost:cost,isFatalTurn:isFatal,refused};
+    const prompt=`[Memory Ledger]\n${JSON.stringify({dimension:ar.dimension,heroLedger:h})}\n[engineDirective]\n${JSON.stringify({선택지:ch,신적개입:intvName,개입거부여부:refused,경과연수:yrEl,새나이:newAge,강제임종여부:isFatal})}\n[지시] 위 engineDirective를 100% 반영해 220~340자 연대기와 독백을 작성하라. 강제임종여부가 true면 nextChoices는 빈 배열 []로 반환하고 사망 직전까지 서술하라.\n출력 JSON: {"yearElapsed":${yrEl},"newAge":${newAge},"turnTitle":"","chronicleNarrative":"","heroMonologue":"","godPerceptionUpdate":"","stateMutations":{"statDeltas":{"POW":0,"INT":0,"WIL":0,"influence":0},"histImpactGain":50,"addedPhysicalTraits":[],"updatedRelationships":[{"name":"","role":"","status":""}],"ledgerOneLineSummary":""},"crisisAlert":{"isDeathImminent":false,"dangerLevel":"낮음|보통|높음|치명","dangerContext":""},"nextChoices":[{"choiceId":"A","label":"","description":"","riskTag":"안정|모험|비정|파격","tendencyHint":"패왕|책사|불굴|기습|이단"}]}`;
+    runTx({id:uid('tx'),type:'TURN',isHi:false,validatorKey:'TURN',directive:d,prompt});
+  },
+  triggerFinalize(){
+    const ar=S.activeRun, h=ar.heroLedger, m=ar.metrics, dt=DIM_TIERS[ar.dimension.tier-1];
+    const bEnd=m.turnCount<=2?0:Math.round(clamp(m.histImpact*0.22+(h.age>=50?70:35)+Math.random()*60,40,300));
+    const lScore=Math.round((m.histImpact*dt.m)*m.pureScore+bEnd);
+    const gr=gradeByScore(lScore);
+    const combatStyle=Object.entries(m.styleScores).sort((a,b)=>b[1]-a[1])[0]?.[0]||'불굴';
+    const loyaltyTier=loyaltyFromLedger(h.relationToGod,m.miracleCount);
+    const d={heroName:h.name,dimName:ar.dimension.name,age:h.age,year:ar.dimension.currentYear,lScore,grade:gr.g,gradeTitle:gr.t,authCount:gr.au,dpReward:gr.dp,combatStyle,loyaltyTier,histImpact:m.histImpact,mDim:dt.m,pureScore:m.pureScore,bEnd};
+    const prompt=`[Memory Ledger]\n${JSON.stringify({dimension:ar.dimension,heroLedger:h})}\n[engineDirective]\n${JSON.stringify({최종등급:gr.g,칭호:gr.t,L_score:lScore,전투성향:combatStyle,충성도:loyaltyTier,권능개수:gr.au,자생순도:m.pureScore,기적횟수:m.miracleCount})}\n[지시] 권능 배열(authorities)은 정확히 ${gr.au}개를 생성하라. 신전 첫 독백은 충성도(${loyaltyTier})와 생전 방치/개입 이력을 정확히 기억하고 반응하라.\n출력 JSON: {"epithet":"","deathRecord":{"deathAge":${h.age},"deathYear":${ar.dimension.currentYear},"deathScene":"","lastWords":""},"dimensionAftermath":{"aftermathYear":${ar.dimension.currentYear+100},"historicalVerdict":""},"valueTags":["현실주의|이상주의|수호자|학살자|광신|반역자|염세 중 2개"],"authorities":[{"name":"","originEvent":"","effectDescription":"","synergyCondition":""}],"pantheonArrival":{"primeAppearance":"","firstMonologueToGod":""}}`;
+    runTx({id:uid('tx'),type:'FINALIZE',isHi:true,validatorKey:'FINALIZE',directive:d,prompt});
+  },
+  acceptHero(){
+    const ar=S.activeRun, pf=ar.pendingFinalization, d=pf.meta, h=ar.heroLedger;
+    const maxS=godCfg(S.god.tier).slots;
+    if(S.pantheon.length>=maxS){alert(`신전 슬롯(${maxS})이 가득 찼습니다. 신전 탭에서 영령을 제명하거나 성전에서 승리해 신격을 올리세요.`);return;}
+    const hero={
+      id:uid('hero'),name:h.name,epithet:pf.epithet,grade:d.grade,lScore:d.lScore,combatStyle:d.combatStyle,
+      stats:{POW:h.stats.POW,INT:h.stats.INT,WIL:h.stats.WIL,LEG:clamp(Math.round(d.lScore/32),15,100)},
+      pureScore:d.pureScore,loyaltyTier:d.loyaltyTier,valueTags:(pf.valueTags||[]).slice(0,2),
+      originDimId:ar.dimension.id,originDimName:ar.dimension.name,authorities:(pf.authorities||[]).slice(0,d.authCount),
+      injuryTurns:0,record:{wins:0,losses:0},primeAppearance:pf.pantheonArrival.primeAppearance,
+      firstMonologue:pf.pantheonArrival.firstMonologueToGod,chronicleSummary:h.keyHistorySummary.slice(-6),
+      deathRecord:pf.deathRecord,speechStyle:h.speechStyle,flaw:h.flaw
+    };
+    S.pantheon.unshift(hero);
+    let arch=S.dimensionArchive.find(x=>x.dimId===ar.dimension.id);
+    if(!arch){arch={dimId:ar.dimension.id,name:ar.dimension.name,tier:ar.dimension.tier,eraAndLaw:ar.dimension.eraAndLaw,factions:ar.dimension.dominantFactions||[],heroes:[]};S.dimensionArchive.unshift(arch);}
+    arch.heroes.push({heroId:hero.id,name:hero.name,epithet:hero.epithet,grade:hero.grade,deathAge:pf.deathRecord.deathAge,deathYear:pf.deathRecord.deathYear,aftermath:pf.dimensionAftermath.historicalVerdict,summary:hero.chronicleSummary});
+    setDp(d.dpReward);
+    S.activeRun={phase:'IDLE',dimension:null,candidates:[],hiddenVessel:null,heroLedger:null,metrics:null,turnLogs:[],currentChoices:[],pendingFinalization:null};
+    UI.panId=hero.id;UI.tab='pan';
+    saveState();render();
+  },
+
+  panFilter(k,v){UI.panF[k]=v;render();},
+  panSelect(id){
+    UI.panId=id;UI.banishId=null;
+    document.querySelectorAll('#pan-list .card').forEach(el=>el.classList.toggle('sel',el.dataset.id===id));
+    const det=$('pan-detail');if(det)det.innerHTML=renderPanDetail();
+  },
+  healHero(id){
+    const h=S.pantheon.find(x=>x.id===id);if(!h||!h.injuryTurns)return;
+    const c=healCost(h.injuryTurns);
+    if(S.god.dp<c){alert(`신력이 부족합니다 (필요 ${c} DP).`);return;}
+    setDp(-c);h.injuryTurns=0;saveState();render();
+  },
+  banishHero(id){
+    if(UI.banishId!==id){UI.banishId=id;const det=$('pan-detail');if(det)det.innerHTML=renderPanDetail();return;}
+    S.pantheon=S.pantheon.filter(x=>x.id!==id);UI.panId=S.pantheon[0]?.id||null;UI.banishId=null;saveState();render();
+  },
+
+  scoutRival(){
+    const tier=S.god.tier, gc=godCfg(tier), aiObj=pick(AI_TYPES), teamLen=tier===1?2:3;
+    const laws=[];
+    if(tier===2||tier===3)laws.push(pick(LAWS.slice(0,7)).id);
+    else if(tier===4||tier===5){const pool=[...LAWS.slice(0,7)].sort(()=>Math.random()-0.5);laws.push(pool[0].id,pool[1].id);}
+    else if(tier===6){laws.push('LAW_MIRROR',pick(LAWS.slice(0,7)).id);}
+    const totalCp=(gc.eCp[0]+Math.random()*(gc.eCp[1]-gc.eCp[0]))*teamLen;
+    const splits=teamLen===2?[aiObj.split[0]+aiObj.split[1]*0.5,aiObj.split[2]+aiObj.split[1]*0.5]:aiObj.split;
+    const positions=teamLen===2?['선봉','대장']:['선봉','중견','대장'];
+    const rosterSpec=splits.map((sp,i)=>{
+      const targetCp=totalCp*sp;
+      const gIdx=clamp(Math.floor(tier-1+(sp>0.40?1:(sp<0.27?-1:0))+(Math.random()<0.3?1:0)),0,7);
+      const gr=GRADES[gIdx];
+      const avgStat=clamp(Math.round(targetCp/gr.k),20,98);
+      const st=pick(aiObj.prefs);
+      return{position:positions[i],grade:gr.g,combatStyle:st,pureScore:aiObj.id==='광신교주형'?0.82:1.1,loyaltyTier:aiObj.id==='광신교주형'?'헌신':'경외',
+        stats:{POW:clamp(avgStat+(st==='패왕'?8:0),15,100),INT:clamp(avgStat+(st==='책사'?8:0),15,100),WIL:clamp(avgStat+(st==='불굴'?8:0),15,100),LEG:clamp(avgStat,15,100)}};
+    });
+    const d={tier,aiArchetype:aiObj.id,laws,rosterSpec};
+    const prompt=`[요청] 신격 ${tier}위계의 적대 신(AI 성향:${aiObj.id} - ${aiObj.hint})과 그 적 영령단 ${teamLen}명, 전장 정보를 생성하라.
+활성 전장 법칙: ${laws.map(id=>lawInfo(id)?.name).join(', ')||'없음(표준 전장)'}
+영령 명세(변경 금지): ${JSON.stringify(rosterSpec.map(r=>({position:r.position,grade:r.grade,combatStyle:r.combatStyle})))}
+출력 JSON: {"rivalGod":{"name":"","aiArchetype":"${aiObj.id}","philosophy":"","speechStyle":"","tacticalSignature":"","tauntBeforeWar":""},"battlefield":{"name":"","activeLawIds":${JSON.stringify(laws)},"sensoryAtmosphere":""},"enemyRoster":[{"position":"","name":"","epithet":"","originDimensionBrief":"","lifeSummary":"","flawAndScar":"","combatStyle":"","primaryAuthority":{"name":"","effectDescription":""},"scoutIntelSnippet":""}]}`;
+    runTx({id:uid('tx'),type:'SCOUT',isHi:false,validatorKey:'SCOUT',directive:d,prompt});
+  },
+  selScout(i){UI.scoutIdx=i;render();},
+  prepWar(rivId){
+    const riv=S.holyWar.availableRivals.find(r=>r.id===rivId);if(!riv)return;
+    S.holyWar.phase='PREPARING';S.holyWar.selectedRivalId=rivId;UI.team=[];saveState();render();
+  },
+  backScout(){S.holyWar.phase='SCOUTING';UI.team=[];saveState();render();},
+  toggleTeam(hId){
+    const maxN=S.god.tier===1?2:3, idx=UI.team.indexOf(hId);
+    if(idx>=0)UI.team.splice(idx,1);
+    else if(UI.team.length<maxN)UI.team.push(hId);
+    render();
+  },
+  startWar(){
+    const riv=S.holyWar.availableRivals.find(r=>r.id===S.holyWar.selectedRivalId);
+    const maxN=S.god.tier===1?2:3;
+    if(!riv||UI.team.length!==maxN)return;
+    const posNames=maxN===2?['선봉','대장']:['선봉','중견','대장'];
+    const allies=UI.team.map((id,i)=>Object.assign({},JSON.parse(JSON.stringify(S.pantheon.find(x=>x.id===id))),{pos:posNames[i],hp:1,repaired:false,defeated:false,wins:0,injury:0}));
+    const enemies=riv.roster.map(e=>Object.assign({},JSON.parse(JSON.stringify(e)),{hp:1,repaired:false,defeated:false}));
+    const synergy=calcSynergy(allies,riv.laws);
+    S.holyWar.currentWar={rival:riv,laws:riv.laws,allies,enemies,synergy,ai:0,ei:0,round:1,enemyDp:godCfg(riv.tier).eDp,swapped:false,eSwapped:false,lastWinner:null,logs:[],preDialogue:null,finished:false,won:false,conclusion:null};
+    const prompt=`[요청] 성전 출진 직전 신전 대기실에서 아군 영령들이 나누는 짧은 대화(4~5줄)를 생성하라.
+적대 신 도발: ${riv.name} — ${riv.tauntBeforeWar}
+팀 관계 판정: ${synergy.type} (${synergy.note})
+아군 영령: ${JSON.stringify(allies.map(a=>({pos:a.pos,name:a.name,epithet:a.epithet,origin:a.originDimName,tags:a.valueTags,loyalty:a.loyaltyTier,speechStyle:a.speechStyle})))}
+출력 JSON: {"tensionMood":"","dialogues":[{"speakerName":"","actionBeat":"","line":""}],"synergyFlavorNote":""}`;
+    runTx({id:uid('tx'),type:'PREBATTLE',isHi:true,validatorKey:'PREBATTLE',directive:{allies,synergy},prompt});
+  },
+  setBet(v){UI.bet=Number(v)||0;const el=$('bet-preview');if(el)el.innerHTML=renderBetPreview();},
+  togInter(k){UI[k]=!UI[k];render();},
+  fightRound(){
+    const war=S.holyWar.currentWar, laws=war.laws;
+    const costMul=laws.includes('LAW_NO_DIVINITY')?1.5:1;
+    const repCost=Math.round(40*costMul);
+    const legBase=war.synergy.type==='역사적 인연(우호)'?25:50;
+    const legCost=Math.round(legBase*costMul);
+    const swpCost=Math.round((laws.includes('LAW_FOG')?15:30)*costMul);
+    const spent=(UI.useRep?repCost:0)+(UI.useLeg?legCost:0)+(UI.useSwp?swpCost:0)+UI.bet;
+    if(spent>S.god.dp){alert(`신력이 부족합니다 (필요 ${spent} DP).`);return;}
+    const wSim=JSON.parse(JSON.stringify(war));
+    if(UI.useSwp){[wSim.allies[1],wSim.allies[2]]=[wSim.allies[2],wSim.allies[1]];wSim.swapped=true;}
+    const af=wSim.allies[wSim.ai];
+    if(UI.useRep){af.hp=Math.min(1,af.hp+(laws.includes('LAW_SUN')?0.12:0.20));af.repaired=true;}
+    const eAi=decideEnemyAI(wSim,af);
+    const ef=wSim.enemies[wSim.ei];
+    const allyCounter=wSim.round>1&&wSim.lastWinner==='ENEMY'&&wSim.ai===1&&wSim.allies.length===3;
+    const enemyCounter=wSim.round>1&&wSim.lastWinner==='ALLY'&&wSim.ei===1&&wSim.enemies.length===3;
+    const aCalc=calcFighterCp(af,ef,wSim.ai,wSim.allies.length,wSim.synergy,laws,UI.bet,allyCounter,UI.useLeg,wSim.ai===wSim.allies.length-1);
+    const eSyn={type:wSim.rival.aiArchetype==='정석 패자형'?'신념 공명':'사무적 계약',mult:wSim.rival.aiArchetype==='정석 패자형'?1.08:1.0};
+    const eCalc=calcFighterCp(ef,af,wSim.ei,wSim.enemies.length,eSyn,laws,eAi.eBet,enemyCounter,eAi.eLeg,wSim.ei===wSim.enemies.length-1);
+    let pWin=Math.pow(aCalc.cp,3)/(Math.pow(aCalc.cp,3)+Math.pow(eCalc.cp,3));
+    let jitter=0;
+    if(af.combatStyle==='이단'||ef.combatStyle==='이단')jitter+=0.08;
+    if(laws.includes('LAW_MADNESS'))jitter+=0.05;
+    if(jitter)pWin=clamp(pWin+(Math.random()*2-1)*jitter,0.03,0.97);
+    const roll=Math.random();
+    const margin=Math.round((pWin-roll+(wSim.synergy.critBonus||0))*1000)/1000;
+    const allyWon=margin>=0;
+    const outcome=margin>=0.35?'압승':(margin>=0.10?'승리':(margin>=0?'신승':(margin>=-0.25?'석패':'완패')));
+    const absM=Math.abs(margin);
+    let loss=absM>=0.35?0.10:(absM>=0.10?0.28:0.50);
+    if(laws.includes('LAW_BLOOD'))loss+=0.08;
+    const winnerF=allyWon?af:ef, loserF=allyWon?ef:af, loserPos=allyWon?wSim.ei:wSim.ai;
+    if(laws.includes('LAW_SUN')&&winnerF.combatStyle!=='불굴')loss+=0.10;
+    if(loserPos===0)loss+=(loserF.combatStyle==='기습'?0.12:0.08);
+    const winnerHp=Math.max(0.25,Math.round((winnerF.hp-loss)*100)/100);
+    const allyInjury=outcome==='압승'?0:(outcome==='승리'?1:(outcome==='완패'?5:3));
+    const d={
+      round:wSim.round,allyName:af.name,enemyName:ef.name,allyWon,outcome,margin,pWin:Math.round(pWin*1000)/10,
+      allyDpSpent:spent,allySwapped:UI.useSwp,allyRepaired:UI.useRep,allyLegacy:UI.useLeg,
+      enemyDpAfter:wSim.enemyDp,eSwappedAfter:wSim.eSwapped,enemyRepaired:ef.repaired&&!war.enemies[war.ei].repaired,
+      allyHpAfter:allyWon?winnerHp:0,enemyHpAfter:allyWon?0:winnerHp,winnerHp,allyInjury,
+      enemyAiAction:eAi.actionText,
+      math:{aCp:aCalc.cp,eCp:eCalc.cp,aType:aCalc.mType,eType:eCalc.mType,aDiv:aCalc.mDiv,eDiv:eCalc.mDiv,aLaw:aCalc.mLaw,eLaw:eCalc.mLaw,pWin:Math.round(pWin*100),margin,aBet:UI.bet,eBet:eAi.eBet}
+    };
+    const prompt=`[라운드 ${d.round} 교전 연출]
+전장: ${war.rival.battlefield.name} / 법칙: ${laws.map(id=>lawInfo(id)?.name).join(', ')||'표준'}
+아군: ${af.name}(${af.epithet}, ${af.grade}, ${af.combatStyle}, 내구도 ${Math.round(af.hp*100)}%, 권능:${af.authorities.map(x=>x.name).join('/')}, 상처:${af.flaw||''})
+적군: ${ef.name}(${ef.epithet}, ${ef.grade}, ${ef.combatStyle}, 내구도 ${Math.round(ef.hp*100)}%, 권능:${ef.authorities.map(x=>x.name).join('/')})
+[engineDirective] ${JSON.stringify({확정결과:outcome,아군승리:allyWon,승률:d.pWin,마진:margin,아군개입:{가호:UI.bet,수복:UI.useRep,유산전승:UI.useLeg,순번교체:UI.useSwp},적대신AI행동:`${war.rival.aiArchetype} - ${eAi.actionText}`,승자잔존내구도:Math.round(winnerHp*100)+'%'})}
+[지시] 적대 신의 AI 개입을 서사 초반에 1문장으로 녹이고, 확정결과(${outcome})에 맞게 240~340자 교전을 서술하라.
+출력 JSON: {"roundNumber":${d.round},"battlefieldScene":"","legacyTransferBeat":"","clashNarrative":"","decisiveExchange":{"winnerLine":"","loserLine":""},"aftermathCondition":""}`;
+    runTx({id:uid('tx'),type:'ROUND',isHi:false,validatorKey:'ROUND',directive:d,prompt});
+  },
+  concludeWar(){
+    const war=S.holyWar.currentWar;
+    const prompt=`[성전 결산] 최종결과: 아군 ${war.won?'승리':'패배'}. 적대 신: ${war.rival.name}(${war.rival.aiArchetype}, ${war.rival.philosophy}).
+아군 출전 기록: ${JSON.stringify(war.allies.map(a=>({name:a.name,pos:a.pos,wins:a.wins,defeated:a.defeated,loyalty:a.loyaltyTier})))}
+출력 JSON: {"warResultSummary":"","rivalGodReaction":"","heroDebriefings":[{"heroName":"","battleRole":"","closingLineToGod":""}]}`;
+    runTx({id:uid('tx'),type:'CONCLUDE',isHi:true,validatorKey:'CONCLUDE',directive:{won:war.won,allies:war.allies},prompt});
+  },
+  finishWar(){S.holyWar.currentWar=null;S.holyWar.phase='SCOUTING';UI.team=[];saveState();render();},
+  chrFilter(k,v){UI.chrF[k]=v;render();},
+  chrSelect(id){
+    UI.chrId=id;
+    document.querySelectorAll('#chr-list .card').forEach(el=>el.classList.toggle('sel',el.dataset.id===id));
+    const det=$('chr-detail');if(det)det.innerHTML=renderChrDetail();
+  }
+};
+
+function renderHeader(){
+  const gc=godCfg(S.god.tier);
+  $('hdr-god').textContent=`${S.god.tier}위계 · ${gc.title}`;
+  $('hdr-xp').textContent=S.god.tier<6?`신위 XP ${S.god.xp}/${gc.xpNeed}`:'최고 신격 도달';
+  $('hdr-dp').textContent=`${S.god.dp}/${S.god.maxDp}`;
+  $('hdr-dp-diff').textContent=UI.dpDiff;
+  $('hdr-dp-diff').style.color=UI.dpDiff.startsWith('+')?'var(--verd)':'var(--crim)';
+  $('hdr-slots').textContent=`${S.pantheon.length}/${gc.slots}`;
+  const st=$('hdr-status');st.textContent=UI.status;st.className='dot '+UI.statusType;
+  $('btn-api').classList.toggle('warn-btn',!CFG.key.trim());
+  const tabs=[
+    {id:'obs',lbl:'관측실',b:S.activeRun.phase!=='IDLE'?'[진행중]':''},
+    {id:'pan',lbl:`신전 (${S.pantheon.length})`,b:''},
+    {id:'war',lbl:'성전',b:S.holyWar.phase==='INTERMISSION'?'[교전중]':''},
+    {id:'chr',lbl:`차원록 (${S.dimensionArchive.length})`,b:''}
+  ];
+  $('tabs').innerHTML=tabs.map(t=>`<button class="${UI.tab===t.id?'act':''}" onclick="A.tab('${t.id}')">${t.lbl} ${t.b?`<span class="mono" style="font-size:11px;color:var(--gold)">${t.b}</span>`:''}</button>`).join('');
+}
+
+function renderTxBanner(){
+  const tx=S.pendingTransaction;
+  if(!tx&&!UI.errMsg){$('tx-banner').innerHTML='';return;}
+  $('tx-banner').innerHTML=`<div class="banner ${UI.errMsg?'err':'info'} bet">
+    <div><b>${UI.busy?'◆ API 연대기 생성 중...':'◆ 미완료 트랜잭션 복구 대기'}</b> ${UI.errMsg?`<span class="sec">— ${esc(UI.errMsg)}</span>`:'<span class="sec">— 판정 데이터가 동결되어 DP는 아직 차감되지 않았습니다.</span>'}</div>
+    ${!UI.busy?`<div class="row">${!CFG.key.trim()?`<button class="pri sm" onclick="A.openModal('api')">API 설정</button>`:''}<button class="pri sm" onclick="A.retryTx()">동일 판정 재시도</button><button class="sm" onclick="A.fallbackTx()">로컬 사서 요약으로 진행</button><button class="dan sm" onclick="A.cancelTx()">요청 취소</button></div>`:''}
+  </div>`;
+}
+
+function renderObs(){
+  const ar=S.activeRun;
+  if(ar.phase==='IDLE'||ar.phase==='SELECTING'){
+    const dimBtns=DIM_TIERS.map(d=>{
+      const lk=d.tier>S.god.unlockedDimTier;
+      return `<button class="sm ${UI.selDimTier===d.tier?'pri':''}" ${lk?'disabled':''} onclick="A.setDimTier(${d.tier})">${d.name} (×${d.m})</button>`;
+    }).join('');
+    let body=`<div class="panel stack">
+      <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">차원 개방 및 용사 간택</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.exploreDim()">새 차원 탐색</button></div>
+      <div class="row">${dimBtns}</div>
+      <div class="muted">해금된 차원 위계: ${S.god.unlockedDimTier}위계 (성전에서 승리해 신격을 올리면 상위 차원이 열립니다).</div>
+    </div>`;
+    if(ar.dimension){
+      const dm=ar.dimension;
+      body+=`<div class="panel stack" style="margin-top:14px">
+        <div class="bet"><div class="h2" style="margin:0">◆ ${esc(dm.name)}</div><span class="tag gold">${dm.tier}위계 · ${esc(dm.calendarName)} ${dm.startYear}년</span></div>
+        <div class="prose">${esc(dm.eraAndLaw)}</div>
+        <div class="row">${(dm.dominantFactions||[]).map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
+        <div class="h3">신의 직감에 포착된 후보 3인 (1명 선택)</div>
+        <div class="grid3">${ar.candidates.map((c,i)=>`<div class="card stack">
+          <div class="bet"><b class="ser" style="font-size:16px">${esc(c.name)}</b><span class="tag">${c.age}세 · ${esc(c.gender)}</span></div>
+          <div class="sec">${esc(c.socialStatus)}</div>
+          <div class="muted" style="line-height:1.6">${esc(c.currentPredicament)}</div>
+          <div class="quote" style="margin:4px 0;padding:7px 10px;font-size:13.5px">${esc(c.firstLine)}</div>
+          <div class="inset stack" style="gap:4px;font-size:12px">
+            <div><span class="muted">냄새 │</span> ${esc(c.sensoryClue?.scent)}</div>
+            <div><span class="muted">빛깔 │</span> ${esc(c.sensoryClue?.color)}</div>
+            <div><span class="muted">징조 │</span> ${esc(c.sensoryClue?.omen)}</div>
+          </div>
+          <button class="pri" style="margin-top:auto" onclick="A.pickCand(${i})">이 인물을 용사로 간택</button>
+        </div>`).join('')}</div>
+      </div>`;
+    }
+    return body;
+  }
+  if(ar.phase==='OBSERVING'){
+    const h=ar.heroLedger, m=ar.metrics, dm=ar.dimension, last=ar.turnLogs[ar.turnLogs.length-1];
+    const bar=(lbl,val,cls='')=>`<div class="bar-wrap"><div class="bar-lbl"><span>${lbl}</span><span class="mono">${val}</span></div><div class="bar ${cls}"><i style="width:${clamp(val,0,100)}%"></i></div></div>`;
+    const isFatalReady=ar.pendingFinalization?.ready;
+    const selCost=intvCost(UI.selIntv,m), selIntvObj=INTVS.find(x=>x.id===UI.selIntv)||INTVS[0];
+    const nextPure=clamp(Math.round((m.pureScore+selIntvObj.pure)*100)/100,0.50,m.miracleCount>=2?0.90:1.50);
+    return `<div class="split">
+      <div class="panel sticky stack">
+        <div><div class="muted">${esc(dm.name)} · ${esc(dm.calendarName)} ${dm.currentYear}년</div>
+          <div class="h2" style="margin:2px 0">${esc(h.name)} <span class="mono sec" style="font-size:13px">${h.age}세</span></div>
+          <div class="sec">${esc(h.origin)}</div>
+        </div>
+        <div>
+          ${bar('무력 POW',h.stats.POW)}${bar('지략 INT',h.stats.INT,'indi')}${bar('신념 WIL',h.stats.WIL,'verd')}${bar('영향력 INF',h.stats.influence,'ochr')}
+        </div>
+        <div class="inset stack" style="gap:5px;font-size:12.5px">
+          <div class="bet"><span class="sec">자생 순도 (P_pure)</span><b class="mono" style="color:${m.pureScore>=1.1?'var(--verd)':m.pureScore<=0.85?'var(--crim)':'var(--gold)'}">${m.pureScore.toFixed(2)}</b></div>
+          <div class="bet"><span class="sec">누적 역사 업적</span><span class="mono">${m.histImpact} / 1000</span></div>
+          <div class="bet"><span class="sec">연속 방치 / 기적</span><span class="mono">${m.consecutiveIdleTurns}턴 / ${m.miracleCount}회</span></div>
+          <div class="row" style="margin-top:4px">
+            <span class="tag">신앙 ${h.relationToGod.faith}</span><span class="tag">자립 ${h.relationToGod.autonomy}</span>
+            <span class="tag">의존 ${h.relationToGod.dependency}</span><span class="tag">공포 ${h.relationToGod.fear}</span>
+          </div>
+        </div>
+        <div><div class="h3">신체 상태 및 결함</div>
+          <div class="row"><span class="tag ochr">결함: ${esc(h.flaw)}</span>${(h.physicalState||[]).map(p=>`<span class="tag crim">${esc(p)}</span>`).join('')}</div>
+        </div>
+        ${h.relationships?.length?`<div><div class="h3">핵심 인연</div><div class="stack" style="gap:5px">${h.relationships.map(r=>`<div class="inset" style="padding:6px 9px;font-size:12px"><b>${esc(r.name)}</b> <span class="muted">(${esc(r.role)})</span> — ${esc(r.status)}</div>`).join('')}</div></div>`:''}
+      </div>
+      <div class="panel stack">
+        ${last?.crisis?`<div class="banner ${last.crisis.dangerLevel==='치명'||last.crisis.dangerLevel==='높음'?'err':'warn'}"><b>위기 경보 [${esc(last.crisis.dangerLevel)}]</b> — ${esc(last.crisis.dangerContext)}</div>`:''}
+        ${ar.turnLogs.length>1?`<details><summary>이전 연대기 펼치기 (${ar.turnLogs.length-1}턴 기록)</summary><div class="stack" style="margin-top:8px">${ar.turnLogs.slice(0,-1).reverse().map(l=>`<div class="inset"><div class="bet"><b class="ser">${esc(l.title)}</b><span class="mono muted">${l.year}년 (${l.age}세) · ${esc(l.intv)}</span></div><div class="sec" style="margin-top:4px;line-height:1.65">${esc(l.narrative)}</div></div>`).join('')}</div></details>`:''}
+        <div class="bet"><div class="h2" style="margin:0">◆ ${esc(last.title)}</div><span class="mono muted">${last.year}년 · ${last.age}세 ${last.dpGain?`(+${last.dpGain} DP)`:''}</span></div>
+        <div class="prose">${esc(last.narrative)}</div>
+        <div class="quote"><small>${esc(h.name)}의 독백</small>${esc(last.monologue)}</div>
+        <div class="muted">▪ 신에 대한 인식: ${esc(h.relationToGod.attitudeSummary)}</div>
+        <hr class="hr">
+        ${isFatalReady?`<div class="inset stack"><div class="h2" style="color:var(--crim)">임종의 순간이 도래했습니다.</div><div class="sec">생애 업적과 순도를 정산해 전설 등급과 고유 권능을 확정합니다.</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.triggerFinalize()">임종 및 전설화 정산 진행</button></div>`:`
+          <div class="h3" style="margin-top:0">1. 인생 분기 선택</div>
+          <div class="stack">${ar.currentChoices.map((c,i)=>`<div class="card click ${UI.selChoice===i?'sel':''}" onclick="A.selChoice(${i})">
+            <div class="bet"><b>${esc(c.label)}</b><div class="row"><span class="tag">${esc(c.riskTag)}</span><span class="tag indi">${esc(c.tendencyHint)}</span></div></div>
+            <div class="sec" style="margin-top:4px">${esc(c.description)}</div>
+          </div>`).join('')}</div>
+          <div class="h3">2. 신적 개입 결정</div>
+          <div class="grid3">${INTVS.map(v=>{
+            const c=intvCost(v.id,m);
+            return `<div class="card click ${UI.selIntv===v.id?'sel':''}" style="padding:10px" onclick="A.selIntv('${v.id}')">
+              <div class="bet"><b style="font-size:13px">${v.name}</b><span class="mono ${c>S.god.dp?'tag crim':'tag gold'}">${c} DP</span></div>
+              <div class="muted" style="margin-top:4px;font-size:11.5px;line-height:1.45">${v.desc}</div>
+            </div>`;
+          }).join('')}</div>
+          <div class="bet inset" style="margin-top:6px">
+            <div class="sec">예상 잔여 신력 <b class="mono">${S.god.dp-selCost} DP</b> │ 순도 <b class="mono">${m.pureScore.toFixed(2)} → ${nextPure.toFixed(2)}</b></div>
+            <button class="pri" ${UI.busy||selCost>S.god.dp?'disabled':''} onclick="A.advanceTurn()">세월 진행</button>
+          </div>
+        `}
+      </div>
+    </div>`;
+  }
+  const pf=ar.pendingFinalization, d=pf.meta;
+  return `<div class="panel stack">
+    <div class="bet"><div><div class="tag gold">${esc(pf.epithet)}</div><div class="h1" style="margin:6px 0 0;border:none">${esc(d.heroName)} <span class="g-badge g-${d.grade}">${d.grade} · ${d.gradeTitle}</span></div></div>
+      <div class="mono sec">${d.year}년 · 향년 ${pf.deathRecord.deathAge}세</div></div>
+    <div class="prose">${esc(pf.deathRecord.deathScene)}</div>
+    <div class="quote"><small>유언</small>${esc(pf.deathRecord.lastWords)}</div>
+    <div class="grid2">
+      <div class="inset stack">
+        <div class="h3" style="margin-top:0">전설 점수(L_score) 정산</div>
+        <div class="mono sec">(${d.histImpact} 업적 × ${d.mDim} 차원) × ${d.pureScore.toFixed(2)} 순도 + ${d.bEnd} 임종 = <b style="color:var(--gold)">${d.lScore}점</b></div>
+        <div class="row"><span class="tag indi">성향: ${d.combatStyle}</span><span class="tag">충성도: ${d.loyaltyTier}</span>${(pf.valueTags||[]).map(t=>`<span class="tag gold">${esc(t)}</span>`).join('')}</div>
+        <div class="h3">각성된 고유 권능 (${pf.authorities.length})</div>
+        ${pf.authorities.map(a=>`<div class="card" style="padding:9px"><b class="ser" style="color:var(--gold)">${esc(a.name)}</b><div class="muted">${esc(a.originEvent)}</div><div class="sec" style="margin-top:3px">${esc(a.effectDescription)}</div></div>`).join('')}
+      </div>
+      <div class="inset stack">
+        <div class="h3" style="margin-top:0">사후 100년 차원 연대기 (${pf.dimensionAftermath.aftermathYear}년)</div>
+        <div class="prose" style="font-size:14.5px">${esc(pf.dimensionAftermath.historicalVerdict)}</div>
+        <hr class="hr">
+        <div class="h3" style="margin-top:0">신전 현현</div>
+        <div class="sec">${esc(pf.pantheonArrival.primeAppearance)}</div>
+        <div class="quote"><small>신전 첫 독백</small>${esc(pf.pantheonArrival.firstMonologueToGod)}</div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:flex-end"><button class="pri" onclick="A.acceptHero()">신전으로 영접 (+${d.dpReward} DP 정산)</button></div>
+  </div>`;
+}
+
+function renderPanDetail(){
+  const h=S.pantheon.find(x=>x.id===UI.panId);
+  if(!h)return `<div class="muted">좌측 명단에서 영령을 선택하세요.</div>`;
+  const cp=Math.round(heroBaseCp(h));
+  return `<div class="stack">
+    <div class="bet"><div><div class="sec" style="color:var(--gold)">${esc(h.epithet)}</div><div class="h1" style="margin:3px 0 0;border:none;padding:0">${esc(h.name)} <span class="g-badge g-${h.grade}">${h.grade}</span></div></div>
+      <div class="mono sec">기본 체급 S_base <b style="color:var(--gold)">${cp}</b></div></div>
+    <div class="row"><span class="tag indi">${h.combatStyle}</span><span class="tag">충성: ${h.loyaltyTier} (×${LOYALTY_M[h.loyaltyTier]})</span><span class="tag verd">순도 ${h.pureScore.toFixed(2)}</span><span class="tag">전적 ${h.record.wins}승 ${h.record.losses}패</span>${(h.valueTags||[]).map(t=>`<span class="tag gold">${esc(t)}</span>`).join('')}</div>
+    <div class="inset"><div class="sec">${esc(h.primeAppearance)}</div><div class="quote" style="margin-bottom:0"><small>플레이어에게 남긴 말</small>${esc(h.firstMonologue)}</div></div>
+    <div class="grid2">
+      <div class="inset mono" style="font-size:13px">POW ${h.stats.POW} │ INT ${h.stats.INT}<br>WIL ${h.stats.WIL} │ LEG ${h.stats.LEG}</div>
+      <div class="inset sec">출신 차원: <b>${esc(h.originDimName||'미상')}</b><br>전설 점수: <span class="mono">${h.lScore}</span></div>
+    </div>
+    <div><div class="h3">고유 권능</div><div class="stack">${h.authorities.map(a=>`<div class="card"><b class="ser" style="color:var(--gold)">${esc(a.name)}</b> <span class="muted">— ${esc(a.originEvent)}</span><div class="sec" style="margin-top:4px">${esc(a.effectDescription)}</div><div class="muted" style="margin-top:2px">시너지: ${esc(a.synergyCondition)}</div></div>`).join('')}</div></div>
+    <div><div class="h3">생애 요약</div><div class="inset stack" style="gap:4px;font-size:12.5px">${(h.chronicleSummary||[]).map(s=>`<div>▪ ${esc(s)}</div>`).join('')}</div></div>
+    <div class="bet" style="margin-top:8px">
+      ${h.injuryTurns?`<button class="pri sm" onclick="A.healHero('${h.id}')">즉시 수복 (${healCost(h.injuryTurns)} DP · 잔여 ${h.injuryTurns}턴)</button>`:'<span class="tag verd">출전 가능</span>'}
+      <button class="dan sm" onclick="A.banishHero('${h.id}')">${UI.banishId===h.id?'정말 제명하시겠습니까? (클릭 확정)':'영령 제명 (슬롯 확보)'}</button>
+    </div>
+  </div>`;
+}
+
+function renderPan(){
+  let list=[...S.pantheon];
+  if(UI.panF.g!=='ALL')list=list.filter(h=>h.grade===UI.panF.g);
+  if(UI.panF.s!=='ALL')list=list.filter(h=>h.combatStyle===UI.panF.s);
+  if(UI.panF.st==='OK')list=list.filter(h=>!h.injuryTurns);
+  if(UI.panF.st==='INJ')list=list.filter(h=>h.injuryTurns>0);
+  if(UI.panF.sort==='cp')list.sort((a,b)=>heroBaseCp(b)-heroBaseCp(a));
+  if(UI.panF.sort==='grade')list.sort((a,b)=>b.lScore-a.lScore);
+  if(!UI.panId&&list[0])UI.panId=list[0].id;
+  return `<div class="stack">
+    <div class="panel row">
+      <select style="width:auto" onchange="A.panFilter('g',this.value)"><option value="ALL">전체 등급</option>${GRADES.slice().reverse().map(x=>`<option ${UI.panF.g===x.g?'selected':''} value="${x.g}">${x.g} (${x.t})</option>`).join('')}</select>
+      <select style="width:auto" onchange="A.panFilter('s',this.value)"><option value="ALL">전체 성향</option>${STYLES.map(s=>`<option ${UI.panF.s===s?'selected':''}>${s}</option>`).join('')}</select>
+      <select style="width:auto" onchange="A.panFilter('st',this.value)"><option value="ALL">전체 상태</option><option value="OK" ${UI.panF.st==='OK'?'selected':''}>출전 가능</option><option value="INJ" ${UI.panF.st==='INJ'?'selected':''}>회복 중</option></select>
+      <select style="width:auto" onchange="A.panFilter('sort',this.value)"><option value="cp" ${UI.panF.sort==='cp'?'selected':''}>전투력순</option><option value="grade" ${UI.panF.sort==='grade'?'selected':''}>전설점수순</option><option value="new" ${UI.panF.sort==='new'?'selected':''}>등극순</option></select>
+    </div>
+    <div class="split">
+      <div id="pan-list" class="panel scroll-list stack">${list.length?list.map(h=>`<div class="card click ${UI.panId===h.id?'sel':''}" data-id="${h.id}" onclick="A.panSelect('${h.id}')">
+        <div class="bet"><div><span class="g-badge g-${h.grade}">${h.grade}</span> <b class="ser">${esc(h.name)}</b></div><span class="mono sec">CP ${Math.round(heroBaseCp(h))}</span></div>
+        <div class="bet" style="margin-top:5px"><span class="muted">${esc(h.epithet)}</span><div class="row"><span class="tag indi">${h.combatStyle}</span>${h.injuryTurns?`<span class="tag ochr">회복 ${h.injuryTurns}턴</span>`:''}</div></div>
+      </div>`).join(''):'<div class="muted">신전에 등극한 영령이 없습니다. 관측실에서 용사를 키워 영접하세요.</div>'}</div>
+      <div id="pan-detail" class="panel">${renderPanDetail()}</div>
+    </div>
+  </div>`;
+}
+
+function renderBetPreview(){
+  const war=S.holyWar.currentWar;if(!war)return'';
+  const cap=war.laws.includes('LAW_NO_DIVINITY')?0.18:(war.laws.includes('LAW_MIRROR')?0.50:0.40);
+  let b=Math.min(cap,0.015*Math.sqrt(UI.bet));
+  if(war.ai===war.allies.length-1)b*=1.2;
+  return `<span class="mono" style="color:var(--gold)">${UI.bet} DP (+${(b*100).toFixed(1)}%)</span>`;
+}
+
+function renderWar(){
+  const hw=S.holyWar, gc=godCfg(S.god.tier), needN=S.god.tier===1?2:3;
+  if(hw.phase==='SCOUTING'){
+    const riv=hw.availableRivals[UI.scoutIdx];
+    const isFog=riv?.laws.includes('LAW_FOG');
+    return `<div class="split">
+      <div class="panel stack">
+        <div class="bet"><div class="h2" style="margin:0">적대 신 탐색 (${S.god.tier}위계)</div><button class="pri sm" ${UI.busy?'disabled':''} onclick="A.scoutRival()">적대 신 탐색</button></div>
+        <div class="muted">승리 시 +${gc.rewDp} DP 및 신위 XP +${100*S.god.tier} 획득 (${needN} vs ${needN} 연승전).</div>
+        ${hw.availableRivals.length?hw.availableRivals.map((r,i)=>`<div class="card click ${UI.scoutIdx===i?'sel':''}" onclick="A.selScout(${i})">
+          <div class="bet"><b class="ser">${esc(r.name)}</b><span class="tag crim">${r.tier}위계</span></div>
+          <div class="muted" style="margin-top:4px">${esc(r.philosophy)}</div>
+          <div class="row" style="margin-top:6px">${r.laws.length?r.laws.map(id=>`<span class="tag indi">${lawInfo(id)?.name}</span>`).join(''):'<span class="tag">표준 전장</span>'}</div>
+        </div>`).join(''):'<div class="inset muted">탐색된 적대 신이 없습니다. 상단 버튼으로 성전 상대를 찾으세요.</div>'}
+      </div>
+      <div class="panel stack">${riv?`
+        <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">${esc(riv.name)}</div><span class="tag crim">추정 성향: ${esc(riv.tacticalSignature||'미확인')}</span></div>
+        <div class="quote"><small>선전포고</small>${esc(riv.tauntBeforeWar)}</div>
+        <div><div class="h3">전장: ${esc(riv.battlefield.name)}</div><div class="sec">${esc(riv.battlefield.sensoryAtmosphere)}</div>
+          <div class="stack" style="margin-top:6px;gap:5px">${riv.laws.length?riv.laws.map(id=>`<div class="inset" style="padding:7px 10px"><b style="color:var(--indi)">${lawInfo(id).name}</b> <span class="sec">— ${lawInfo(id).desc}</span></div>`).join(''):'<div class="inset muted">특수 전장 법칙 없음 (표준 규칙 적용)</div>'}</div>
+        </div>
+        <div><div class="h3">정찰 보고서 (비대칭 정보)</div><div class="stack">${riv.roster.map((e,idx)=>`<div class="card">
+          <div class="bet"><b>${e.position}</b>${idx===0&&!isFog?`<span class="g-badge g-${e.grade}">${e.grade}</span>`:idx===riv.roster.length-1?`<span class="g-badge g-${e.grade}">추정 ${e.grade}</span>`:'<span class="tag">등급 미상</span>'}</div>
+          ${idx===0&&!isFog?`<div class="ser">${esc(e.name)} <span class="muted">(${esc(e.epithet)})</span></div><div class="row" style="margin-top:4px"><span class="tag indi">${e.combatStyle}</span><span class="mono sec">POW ${e.stats.POW} / INT ${e.stats.INT} / WIL ${e.stats.WIL}</span></div>`:
+            idx===0&&isFog?`<div class="sec">${esc(e.epithet)} · <span class="tag indi">${e.combatStyle}</span> <span class="muted">[안개 해협: 세부 스탯 은폐]</span></div>`:
+            idx===1&&riv.roster.length===3?`<div class="sec">성향 <span class="tag indi">${e.combatStyle}</span> · 출신: ${esc(e.originDimensionBrief)}</div>`:
+            `<div class="sec">이명: <b>${esc(e.epithet)}</b> · 소문: ${esc(e.scoutIntelSnippet)}</div>`}
+        </div>`).join('')}</div></div>
+        <div class="row" style="justify-content:flex-end"><button class="pri" onclick="A.prepWar('${riv.id}')">출진 영령 편성하기</button></div>
+      `:'<div class="muted">좌측에서 적대 신을 선택해 정찰 보고서를 확인하세요.</div>'}</div>
+    </div>`;
+  }
+  if(hw.phase==='PREPARING'){
+    const riv=hw.availableRivals.find(r=>r.id===hw.selectedRivalId);
+    if(!riv){hw.phase='SCOUTING';return renderWar();}
+    const posNames=needN===2?['선봉','대장']:['선봉','중견','대장'];
+    const picked=UI.team.map(id=>S.pantheon.find(x=>x.id===id)).filter(Boolean);
+    const syn=picked.length>=2?calcSynergy(picked,riv.laws):null;
+    const avail=S.pantheon.filter(h=>!h.injuryTurns);
+    return `<div class="panel stack">
+      <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">출진 편성 — vs ${esc(riv.name)} (${needN}인 연승전)</div><button class="sm" onclick="A.backScout()">정찰로 돌아가기</button></div>
+      <div class="row">${riv.laws.map(id=>`<span class="tag indi">${lawInfo(id).name}: ${lawInfo(id).desc}</span>`).join('')||'<span class="tag">표준 전장</span>'}</div>
+      <div class="grid${needN}">${posNames.map((p,i)=>{
+        const h=picked[i];
+        return `<div class="card ${h?'sel':''}" style="min-height:92px"><div class="bet"><span class="tag gold">${p}</span>${h?`<button class="sm" onclick="A.toggleTeam('${h.id}')">해제</button>`:''}</div>
+          ${h?`<div style="margin-top:6px"><span class="g-badge g-${h.grade}">${h.grade}</span> <b class="ser">${esc(h.name)}</b> <span class="tag indi">${h.combatStyle}</span><div class="mono muted" style="margin-top:3px">기본 CP ${Math.round(heroBaseCp(h))} · 순도 ${h.pureScore.toFixed(2)}</div></div>`:'<div class="muted" style="margin-top:14px">하단 명단에서 클릭 배치</div>'}
+        </div>`;
+      }).join('')}</div>
+      ${syn?`<div class="banner ${syn.type==='심각한 불화'?'err':'info'}"><b>팀 관계 판정: ${syn.type} (×${syn.mult.toFixed(2)})</b> — ${syn.note}</div>`:''}
+      <div class="h3">출전 가능 영령 (${avail.length}명)</div>
+      <div class="grid3">${avail.length?avail.map(h=>{
+        const idx=UI.team.indexOf(h.id);
+        return `<div class="card click ${idx>=0?'sel':''}" onclick="A.toggleTeam('${h.id}')">
+          <div class="bet"><div><span class="g-badge g-${h.grade}">${h.grade}</span> <b class="ser">${esc(h.name)}</b></div>${idx>=0?`<span class="tag gold">${posNames[idx]}</span>`:''}</div>
+          <div class="row" style="margin-top:5px"><span class="tag indi">${h.combatStyle}</span><span class="mono muted">CP ${Math.round(heroBaseCp(h))}</span><span class="tag">${h.loyaltyTier}</span></div>
+        </div>`;
+      }).join(''):'<div class="muted">출전 가능한(부상 없는) 영령이 부족합니다.</div>'}</div>
+      <div class="row" style="justify-content:flex-end"><button class="pri" ${picked.length!==needN||UI.busy?'disabled':''} onclick="A.startWar()">성전 선포 (${picked.length}/${needN})</button></div>
+    </div>`;
+  }
+  if(hw.phase==='INTERMISSION'){
+    const w=hw.currentWar, laws=w.laws, costMul=laws.includes('LAW_NO_DIVINITY')?1.5:1;
+    const repCost=Math.round(40*costMul), legCost=Math.round((w.synergy.type==='역사적 인연(우호)'?25:50)*costMul), swpCost=Math.round((laws.includes('LAW_FOG')?15:30)*costMul);
+    const curA=w.allies[w.ai], curE=w.enemies[w.ei];
+    const canRep=!w.finished&&w.round>1&&w.lastWinner==='ALLY'&&!curA.repaired&&curA.hp<1;
+    const canLeg=!w.finished&&w.round>1&&w.lastWinner==='ENEMY'&&!w.synergy.noLegacy;
+    const canSwp=!w.finished&&w.allies.length===3&&!w.swapped&&w.ai===1&&w.lastWinner==='ENEMY';
+    const maxBet=Math.min(S.god.dp,500);
+    return `<div class="stack">
+      <div class="panel stack">
+        <div class="bet"><div class="h2" style="margin:0">◆ 성전 제${w.round}라운드 — ${esc(w.rival.battlefield.name)}</div>
+          <div class="row"><span class="tag gold">아군 DP ${S.god.dp}</span><span class="tag crim">적 신 잔여 DP ${w.enemyDp}</span></div></div>
+        <div class="grid2">
+          <div class="inset stack" style="gap:6px"><div class="sec">아군 영령단 (${w.synergy.type})</div>${w.allies.map((a,i)=>`<div class="bet" style="opacity:${a.defeated?.4:1}">
+            <div><span class="tag">${a.pos}</span> <b class="ser">${esc(a.name)}</b> <span class="g-badge g-${a.grade}">${a.grade}</span> ${i===w.ai&&!w.finished?'<span class="tag gold">출전</span>':''}</div>
+            <span class="mono ${a.hp<=0.5?'tag crim':'tag verd'}">${a.defeated?'송환':Math.round(a.hp*100)+'%'}</span>
+          </div>`).join('')}</div>
+          <div class="inset stack" style="gap:6px"><div class="sec">적군 영령단 (${esc(w.rival.name)})</div>${w.enemies.map((e,i)=>`<div class="bet" style="opacity:${e.defeated?.4:1}">
+            <div><span class="tag">${e.position}</span> <b class="ser">${esc(e.name)}</b> <span class="g-badge g-${e.grade}">${e.grade}</span> ${i===w.ei&&!w.finished?'<span class="tag crim">출전</span>':''}</div>
+            <span class="mono ${e.hp<=0.5?'tag ochr':'tag crim'}">${e.defeated?'송환':Math.round(e.hp*100)+'%'}</span>
+          </div>`).join('')}</div>
+        </div>
+      </div>
+      ${w.preDialogue?`<details ${w.logs.length===0?'open':''}><summary>출진 전 신전 대기실 회화 — ${esc(w.preDialogue.tensionMood)}</summary><div class="stack" style="margin-top:8px">${w.preDialogue.dialogues.map(d=>`<div class="quote" style="margin:0;padding:8px 11px"><small><b>${esc(d.speakerName)}</b> · ${esc(d.actionBeat)}</small>${esc(d.line)}</div>`).join('')}</div></details>`:''}
+      ${w.logs.map(l=>`<div class="panel stack">
+        <div class="bet"><div class="h2" style="margin:0">제${l.round}라운드: ${esc(l.allyName)} vs ${esc(l.enemyName)}</div><span class="tag ${l.allyWon?'verd':'crim'}">${l.outcome}</span></div>
+        ${l.res.legacyTransferBeat?`<div class="tag gold">${esc(l.res.legacyTransferBeat)}</div>`:''}
+        <div class="prose">${esc(l.res.clashNarrative)}</div>
+        <div class="grid2">
+          <div class="quote" style="margin:0"><small>승자</small>${esc(l.res.decisiveExchange.winnerLine)}</div>
+          <div class="quote" style="margin:0"><small>패자</small>${esc(l.res.decisiveExchange.loserLine)}</div>
+        </div>
+        <div class="muted">▪ ${esc(l.res.aftermathCondition)}</div>
+        <details><summary>판정 상세 보기 (아군 CP ${l.math.aCp} vs 적군 CP ${l.math.eCp} · 승률 ${l.math.pWin}% · 마진 ${l.math.margin})</summary>
+          <div class="mono sec" style="margin-top:6px">상성(아 ${l.math.aType}/적 ${l.math.eType}) │ 가호(아 ${l.math.aBet}DP ×${l.math.aDiv} / 적 ${l.math.eBet}DP ×${l.math.eDiv}) │ 전장법칙(아 ×${l.math.aLaw}/적 ×${l.math.eLaw})<br>적대 신 AI 행동: ${esc(l.enemyAiAction)}</div>
+        </details>
+      </div>`).join('')}
+      <div class="panel stack">
+        ${w.finished?`<div class="bet"><div class="h2" style="margin:0;color:${w.won?'var(--verd)':'var(--crim)'}">성전 종료 — ${w.won?'아군 승리':'아군 패배'}</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.concludeWar()">성전 결산 확인</button></div>`:`
+          <div class="h3" style="margin-top:0">인터미션 신력 개입 — 다음 대결: ${esc(curA.name)}(${curA.combatStyle}) vs ${esc(curE.name)}(${curE.combatStyle})</div>
+          <div class="row">
+            <button class="sm ${UI.useRep?'pri':''}" ${!canRep?'disabled':''} onclick="A.togInter('useRep')">응급 수복 (${repCost} DP)</button>
+            <button class="sm ${UI.useLeg?'pri':''}" ${!canLeg?'disabled':''} onclick="A.togInter('useLeg')">유산 전승 (${legCost} DP)${w.synergy.noLegacy?' [불화 불가]':''}</button>
+            <button class="sm ${UI.useSwp?'pri':''}" ${!canSwp?'disabled':''} onclick="A.togInter('useSwp')">순번 맞바꾸기 (${swpCost} DP)</button>
+          </div>
+          <div class="inset bet">
+            <div style="flex:1;margin-right:16px"><label class="sec">신력 집중 가호</label><input type="range" min="0" max="${maxBet}" step="10" value="${UI.bet}" oninput="A.setBet(this.value)"></div>
+            <div id="bet-preview">${renderBetPreview()}</div>
+          </div>
+          <div class="row" style="justify-content:flex-end"><button class="pri" ${UI.busy?'disabled':''} onclick="A.fightRound()">제${w.round}라운드 개시</button></div>
+        `}
+      </div>
+    </div>`;
+  }
+  const w=hw.currentWar, c=w.conclusion;
+  return `<div class="panel stack">
+    <div class="h1" style="color:${w.won?'var(--verd)':'var(--crim)'}">성전 결산 — ${w.won?'승리':'패배'}</div>
+    <div class="prose">${esc(c.warResultSummary)}</div>
+    <div class="quote"><small>${esc(w.rival.name)}의 반응</small>${esc(c.rivalGodReaction)}</div>
+    ${w.won?`<div class="banner info">보상 획득: <b>+${godCfg(w.rival.tier).rewDp} DP</b>, 신위 경험치 <b>+${100*w.rival.tier}</b> (현재 ${S.god.tier}위계 · 해금 차원 ${S.god.unlockedDimTier}위계)</div>`:''}
+    <div class="h3">출전 영령 후일담</div>
+    <div class="stack">${(c.heroDebriefings||[]).map(d=>`<div class="card"><b>${esc(d.heroName)}</b> <span class="muted">(${esc(d.battleRole)})</span><div class="ser" style="margin-top:4px">${esc(d.closingLineToGod)}</div></div>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end"><button class="pri" onclick="A.finishWar()">신전으로 복귀</button></div>
+  </div>`;
+}
+
+function renderChrDetail(){
+  const a=S.dimensionArchive.find(x=>x.dimId===UI.chrId);
+  if(!a)return `<div class="muted">좌측에서 차원을 선택해 역사를 열람하세요.</div>`;
+  return `<div class="stack">
+    <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">${esc(a.name)}</div><span class="tag gold">${a.tier}위계</span></div>
+    <div class="prose">${esc(a.eraAndLaw)}</div>
+    <div class="h3">배출된 영령과 사후 100년 기록</div>
+    ${a.heroes.map(h=>`<div class="card stack">
+      <div class="bet"><div><span class="g-badge g-${h.grade}">${h.grade}</span> <b class="ser">${esc(h.name)}</b> <span class="sec">${esc(h.epithet)}</span></div><span class="mono muted">${h.deathYear}년 · 향년 ${h.deathAge}세</span></div>
+      <div class="prose" style="font-size:14.5px">${esc(h.aftermath)}</div>
+      <details><summary>생애 연표 (${h.summary.length}줄)</summary><div class="sec" style="margin-top:6px">${h.summary.map(s=>`<div>▪ ${esc(s)}</div>`).join('')}</div></details>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderChr(){
+  let list=[...S.dimensionArchive];
+  if(UI.chrF.t!=='ALL')list=list.filter(x=>String(x.tier)===UI.chrF.t);
+  if(UI.chrF.q.trim()){const q=UI.chrF.q.trim();list=list.filter(x=>x.name.includes(q)||x.heroes.some(h=>h.name.includes(q)));}
+  if(!UI.chrId&&list[0])UI.chrId=list[0].dimId;
+  return `<div class="stack">
+    <div class="panel row">
+      <select style="width:auto" onchange="A.chrFilter('t',this.value)"><option value="ALL">전체 위계</option>${DIM_TIERS.map(d=>`<option value="${d.tier}" ${UI.chrF.t===String(d.tier)?'selected':''}>${d.name}</option>`).join('')}</select>
+      <input style="max-width:260px" placeholder="차원명 또는 영령명 검색..." value="${esc(UI.chrF.q)}" oninput="A.chrFilter('q',this.value)">
+    </div>
+    <div class="split">
+      <div id="chr-list" class="panel scroll-list stack">${list.length?list.map(d=>`<div class="card click ${UI.chrId===d.dimId?'sel':''}" data-id="${d.dimId}" onclick="A.chrSelect('${d.dimId}')">
+        <div class="bet"><b class="ser">${esc(d.name)}</b><span class="tag gold">${d.tier}위계</span></div>
+        <div class="muted" style="margin-top:4px">배출 영령 ${d.heroes.length}명 · 대표: ${esc(d.heroes[0]?.name||'-')} (${d.heroes[0]?.grade||'-'})</div>
+      </div>`).join(''):'<div class="muted">기록된 차원 역사가 아직 없습니다.</div>'}</div>
+      <div id="chr-detail" class="panel">${renderChrDetail()}</div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  renderHeader();
   renderTxBanner();
+  $('view').innerHTML=UI.tab==='obs'?renderObs():UI.tab==='pan'?renderPan():UI.tab==='war'?renderWar():renderChr();
 }
-
-function updateApiStatusUI() {
-  const dot = document.getElementById('api-status-dot');
-  const txt = document.getElementById('api-status-text');
-  const btn = document.getElementById('btn-open-api');
-  if (!apiConfig.apiKey) {
-    dot.className = 'status-dot err';
-    txt.textContent = '키 미설정';
-    btn.classList.add('btn-warn-ring');
-  } else if (uiState.apiBusy) {
-    dot.className = 'status-dot busy';
-    txt.textContent = '통신중';
-    btn.classList.remove('btn-warn-ring');
-  } else if (uiState.lastApiError) {
-    dot.className = 'status-dot err';
-    txt.textContent = '오류';
-    btn.classList.remove('btn-warn-ring');
-  } else {
-    dot.className = 'status-dot ready';
+render();
+})();
+</script>
+</body>
+</html>
