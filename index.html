@@ -17,6 +17,7 @@ button:disabled{opacity:.42;cursor:not-allowed}
 button.pri{border-color:var(--gold);background:rgba(198,164,103,.12);color:var(--t-pri)}
 button.pri:hover:not(:disabled){background:rgba(198,164,103,.22)}
 button.verd{border-color:var(--verd);background:rgba(94,148,129,.14);color:#CFE8DE}
+button.indi{border-color:var(--indi);background:rgba(108,127,166,.14);color:#D5E0F5}
 button.dan{border-color:var(--crim);background:rgba(184,74,74,.12);color:#E5B4B4}
 button.sm{min-height:32px;padding:5px 10px;font-size:12px}
 input,select,textarea{background:var(--bg-inset);border:1px solid var(--b-sub);border-radius:3px;padding:8px 10px;font-size:14px;width:100%}
@@ -48,6 +49,8 @@ main{max-width:1280px;margin:0 auto;padding:16px 14px 48px}
 .card.click{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .card.click:hover{border-color:var(--b-gold)}
 .inset{background:var(--bg-inset);border:1px solid var(--b-sub);border-radius:2px;padding:12px}
+.intv-box{background:rgba(198,164,103,.07);border:1px solid var(--b-gold);border-left:3px solid var(--gold);border-radius:2px;padding:11px 13px}
+.leg-box{background:rgba(108,127,166,.10);border:1px solid var(--indi);border-left:3px solid var(--indi);border-radius:2px;padding:11px 13px}
 .quote{background:var(--bg-inset);border-left:2px solid var(--gold-d);padding:10px 14px;font-family:var(--f-ser);font-size:14.5px;line-height:1.75;margin:10px 0}
 .quote small{display:block;font-family:var(--f-san);font-size:11.5px;color:var(--t-sec);margin-bottom:4px}
 .h1{font-family:var(--f-ser);font-size:20px;font-weight:700;border-bottom:1px solid var(--b-gold);padding-bottom:8px;margin-bottom:12px}
@@ -204,13 +207,29 @@ const GRADES=[
   {g:'SS',t:'신화',min:2300,k:2.45,au:3,dp:700},
   {g:'SSS',t:'초월',min:3100,k:3.10,au:4,dp:1200}
 ];
+
+// 거대 세계관(Dimension) 위계 및 장르 풀
 const DIM_TIERS=[
-  {tier:1,name:'1위계 · 평온',m:1.0,risk:0.05,maxG:'A',ex:'변경 개척지, 영지 분쟁, 잊힌 유적'},
-  {tier:2,name:'2위계 · 난세',m:1.3,risk:0.10,maxG:'S',ex:'전란 대륙, 괴수 출몰, 무림·군웅할거'},
-  {tier:3,name:'3위계 · 재앙',m:1.6,risk:0.16,maxG:'SS',ex:'식어가는 태양의 증기 제국, 마수 대범람'},
-  {tier:4,name:'4위계 · 종말',m:2.0,risk:0.24,maxG:'SSS',ex:'타락한 신들의 폐허, 차원 붕괴 직전'},
-  {tier:5,name:'5위계 · 심연',m:2.5,risk:0.32,maxG:'SSS',ex:'외신 침식 지대, 법칙이 뒤틀린 전장'}
+  {tier:1,name:'1위계 · 저위험 세계',m:1.0,risk:0.05,maxG:'A',ex:'로우 판타지 대륙, 초기 무림 강호, 근대 스팀펑크, 대항해·이능 세계'},
+  {tier:2,name:'2위계 · 격동의 세계',m:1.3,risk:0.10,maxG:'S',ex:'정통 검과 마법 판타지, 정사마 무협 세계, 사이버펑크 메가시티, 현대 게이트·헌터 세계, 오컬트 퇴마 세계'},
+  {tier:3,name:'3위계 · 대재앙의 세계',m:1.6,risk:0.16,maxG:'SS',ex:'마왕군 침공 다크 판타지, 혈풍 무림, 포스트 아포칼립스 황무지, 성간 전쟁 SF 세계'},
+  {tier:4,name:'4위계 · 신화·초월 세계',m:2.0,risk:0.24,maxG:'SSS',ex:'고대 신화·반신들의 세계, 선협 수진계, 대붕괴 아포칼립스 헌터 세계'},
+  {tier:5,name:'5위계 · 심연·외신 세계',m:2.5,risk:0.32,maxG:'SSS',ex:'코즈믹 호러 침식 우주, 법칙이 무너진 고차원 전장, 외신이 강림한 종말 세계'}
 ];
+const WORLD_GENRES=[
+  {t:[1,2,3],name:'중세 판타지 세계',power:'마나·서클 마법, 오러 검기, 신성력, 고대 정령술'},
+  {t:[1,2,3],name:'정통 무협 강호 세계',power:'내공 심법, 검강·도강, 경공, 기문둔갑과 독술'},
+  {t:[1,2,3],name:'스팀펑크 마도공학 세계',power:'증기 코어 외골격, 에테르 연금술, 마도 총기'},
+  {t:[2,3],name:'사이버펑크 디스토피아 세계',power:'군용 사이버웨어, 신경 가속기, 넷러너 해킹, 나노 슈트'},
+  {t:[1,2,3,4],name:'현대 게이트·헌터 세계',power:'각성자 고유 스킬, 마정석 장비, 던전 던전브레이크 이능'},
+  {t:[1,2,3],name:'동양 오컬트·퇴마 세계',power:'영력, 부적과 결계, 식신·요괴 계약, 퇴마 무구'},
+  {t:[2,3,4],name:'포스트 아포칼립스 황무지 세계',power:'방사능 변이 이능, 구문명 로스트테크, 생존 개조술'},
+  {t:[2,3,4],name:'고대 신화·영웅 시대 세계',power:'신들의 축복, 신조 무구, 반신의 혈통, 태고의 주술'},
+  {t:[3,4,5],name:'동양 선협·수진계 세계',power:'연기·축기·금단·원영 수련, 비검, 선보와 천겁'},
+  {t:[3,4,5],name:'성간 제국 스페이스 오페라 세계',power:'사이오닉 염동력, 항성 기갑병기, 아공간 도약 기술'},
+  {t:[4,5],name:'코즈믹 호러·외신 침식 세계',power:'금단의 인식, 고대 신격의 파편, 광기와 맞바꾼 이능'}
+];
+
 const VESSELS=[
   {id:'평범한 그릇',p:58.0,grow:1.00,surv:0.00,clue:'흙냄새, 흐릿한 미색, 생활에 지친 온기'},
   {id:'비범한 그릇',p:28.0,grow:1.20,surv:0.08,clue:'쇠비린내, 잿불 같은 잔광, 날 선 고집'},
@@ -219,21 +238,21 @@ const VESSELS=[
   {id:'이레귤러',p:0.5,grow:1.90,surv:0.25,clue:'무취 혹은 차원의 틈새 같은 공허, 백금빛 균열'}
 ];
 const EVENT_THEMES=[
-  {id:'SERENDIPITY',w:22,name:'기연과 비보',hint:'우연히 숨겨진 유적, 몰락한 고수의 유산, 기이한 이물·비급·명검·금서, 혹은 기인 스승을 만나 운명이 크게 요동치는 사건. 반드시 구체적 기연이나 무구/비술 획득을 동반할 것.'},
-  {id:'HUNT',w:19,name:'괴수·강적 사투',hint:'지역을 공포에 몰아넣은 괴수, 악명 높은 현상범, 이형의 존재, 혹은 숙적과의 목숨을 건 현장 혈투와 기발한 돌파.'},
-  {id:'EPIPHANY',w:16,name:'극한 돌파와 깨달음',hint:'생사의 경계나 고독한 방랑·수련 끝에 신체·기술·마법·무공의 벽을 깨부수고 새로운 경지나 독자적 비기를 개안하는 순간.'},
-  {id:'EXPEDITION',w:15,name:'미답지 탐험과 기이한 조우',hint:'금단의 숲, 폐허, 심해, 사막 너머, 금지된 구역으로 발을 들여 미지의 법칙이나 초자연적 존재와 거래·충돌하는 모험.'},
-  {id:'CATACLYSM',w:11,name:'대재앙과 생존',hint:'대지진, 역병, 기근, 차원 균열, 마력 폭풍 같은 거대한 재해 한가운데서 살아남거나 누군가를 구해내는 극적인 장면.'},
-  {id:'BATTLEFIELD',w:10,name:'전장 돌입과 일기토',hint:'수많은 병력이 부딪히는 전장, 공성전, 결사대 돌격, 적장과의 정면 일기토 등 화약과 쇠가 부딪히는 뜨거운 활약.'},
-  {id:'DRAMA',w:10,name:'인연·배신·구원',hint:'전우, 연인, 스승, 혹은 과거에 구해줬던 인물과의 예기치 못한 재회, 치명적인 배신, 혹은 인생을 바꿀 구원의 드라마.'},
-  {id:'INTRIGUE',w:7,name:'이면의 암투',hint:'권력자나 비밀 결사의 음모에 휘말려 쫓기거나, 함정을 역이용해 판을 뒤엎는 사건(지루한 행정·회의 묘사는 금지).'}
+  {id:'SERENDIPITY',w:23,name:'기연과 비보',hint:'우연히 고대 유적, 전설적 고수의 비밀 거처, 숨겨진 비급·명검·금서·로스트테크·기인 스승을 만나 운명이 크게 요동치는 사건. 반드시 구체적 기연이나 무구/비술 획득을 동반할 것.'},
+  {id:'HUNT',w:19,name:'괴수·강적 사투',hint:'세계를 공포에 몰아넣은 괴수, 마수, 요괴, 현상범, 마교 고수, 혹은 숙적과의 목숨을 건 현장 혈투와 기발한 돌파.'},
+  {id:'EPIPHANY',w:17,name:'극한 돌파와 각성',hint:'생사의 경계나 고독한 수련·방랑 끝에 이 세계 힘의 체계(마나/내공/이능 등)의 벽을 깨고 새 경지나 독자적 필살기를 개안하는 순간.'},
+  {id:'EXPEDITION',w:15,name:'미답지 탐험과 기이한 조우',hint:'금단의 던전, 마경, 심해, 폐허, 외우주 구역으로 발을 들여 미지의 법칙이나 초월적 존재와 거래·충돌하는 모험.'},
+  {id:'CATACLYSM',w:11,name:'대재앙과 생존',hint:'던전 브레이크, 마력 폭풍, 대역병, 천겁, 차원 균열 같은 거대한 재해 한가운데서 살아남거나 사람들을 구해내는 극적인 장면.'},
+  {id:'BATTLEFIELD',w:10,name:'전장 돌입과 일기토',hint:'대규모 전장, 공성전, 정사대전, 마왕군 격퇴전 등 쇠와 화약과 이능이 쏟아지는 한복판에서의 일기토와 돌파.'},
+  {id:'DRAMA',w:9,name:'인연·배신·구원',hint:'스승, 동료, 연인, 숙적과의 운명적 재회, 뼈아픈 배신, 혹은 인생을 뒤바꿀 구원의 드라마.'},
+  {id:'INTRIGUE',w:6,name:'이면의 암투',hint:'비밀 결사나 거대 세력의 함정에 빠져 추격전을 벌이고 판을 뒤집는 사건(지루한 행정·회의 묘사는 절대 금지).'}
 ];
 const INTVS=[
   {id:'IDLE',name:'완전 방치',cost:0,pure:0.05,desc:'개입 없음. 용사가 스스로 선택하고 돌파. 순도 +0.05, 자력 돌파 업적 +20%'},
-  {id:'WHISPER',name:'운명의 속삭임',cost:15,pure:-0.02,desc:'다가오는 갈림길 중 플레이어가 원하는 1가지를 직접 지목해 유도. 신앙 +3'},
-  {id:'FATE',name:'미세한 기연',cost:40,pure:-0.06,desc:'뜻밖의 유물·조력자·탈출로를 배치해 사망 위험 경감 및 기연 확률 대폭 상승. 신앙 +6'},
-  {id:'ORACLE',name:'신탁 강림',cost:80,pure:-0.12,desc:'직접 대면해 능력치·각성을 크게 끌어올림. 신앙 +18 / 의존 +15'},
-  {id:'SMITE',name:'신벌/강제교정',cost:100,pure:-0.15,desc:'타락·도피를 강제 차단. 신앙 -10 / 공포 +25 (충성도 하락 위험)'},
+  {id:'WHISPER',name:'운명의 속삭임',cost:15,pure:-0.02,desc:'꿈·직감으로 특정 선택을 속삭여 유도. 신앙 +3'},
+  {id:'FATE',name:'미세한 기연',cost:40,pure:-0.06,desc:'우연한 유물·선대 유산·조력자·탈출로를 배치해 생존 및 기연 확률 대폭 상승. 신앙 +6'},
+  {id:'ORACLE',name:'신탁 강림',cost:80,pure:-0.12,desc:'신의 계시를 직접 내려 능력치와 각성을 크게 끌어올림. 신앙 +18 / 의존 +15'},
+  {id:'SMITE',name:'신벌/강제교정',cost:100,pure:-0.15,desc:'하늘의 징벌로 타락·도피·적을 강제 저지. 신앙 -10 / 공포 +25'},
   {id:'MIRACLE',name:'기적 행사',cost:150,pure:-0.25,desc:'이번 턴 확정 사망 무효화·절체절명 역전. 누적 시 비용 1.5배, 2회+ 순도상한 0.90'}
 ];
 const GOD_TIERS=[
@@ -266,12 +285,12 @@ const LAWS=[
   {id:'LAW_MIRROR',name:'거울 심연',desc:'상성 1.25/0.78 극대화, 신력 가호 상한 50% 개방'}
 ];
 
-const MASTER_SYS=`당신은 다중 차원의 격동적인 영웅담을 써 내려가는 생생한 소설가이자 연대기 작가입니다.
+const MASTER_SYS=`당신은 다중 차원(서로 다른 장르의 독립된 세계들)의 영웅담을 써 내려가는 생생한 소설가이자 연대기 작가입니다.
 모든 출력은 지정된 JSON 스키마를 100% 엄격히 따르며 마크다운이나 여분의 텍스트를 절대 붙이지 마십시오.
-[1. 현장감과 다양성] 지루한 정치 회의, 세금·행정·파벌 다툼만 반복하지 마십시오. 지정된 eventTheme(기연, 괴수 사투, 극한 각성, 미답지 탐험, 대재앙, 전장 일기토, 인연의 드라마 등)에 맞춰 숨 가쁘고 다이나믹한 현장 장면, 뜻밖의 기연과 비보, 강렬한 대결을 구체적으로 그리십시오.
-[2. 인간 리얼리티] "정의의 이름으로", "포기하지 않아", "크크크", "어리석은 필멸자" 같은 뻔한 소년만화 클리셰 대사만 피하고, 결함과 집념, 신체적 상처와 세월의 흔적이 묻어나는 살아있는 인물로 묘사하십시오.
-[3. 차원 격리] 주어진 culturalTone(시대·문화·언어결)을 지키며 그 세계에 어울리는 인명·무구·비술을 창작하십시오.
-[4. 엔진 판정 절대 복종] engineDirective의 사망 여부(mustSurvive / isFatalTurn), 승패, 등급, 개입 여부를 절대 뒤집지 마십시오. mustSurvive가 true이면 아무리 험한 위기라도 용사는 반드시 살아서 다음 턴으로 넘어가야 합니다.`;
+[1. 차원 규모] '차원(Dimension)'은 백작령·변경 영지·단일 도시 같은 좁은 지역이 아니라 '중세 판타지 세계', '무협 강호 세계', '사이버펑크 세계', '선협 세계', '현대 헌터 세계' 같은 독립된 거대 세계 전체입니다. 반드시 고유한 세계명과 힘의 체계(마나, 내공, 사이버웨어 등)를 뚜렷이 살리십시오.
+[2. 현장감과 다양성] 지루한 정치·행정·파벌 회의만 반복하지 마십시오. 지정된 eventTheme(기연, 괴수 사투, 극한 각성, 미답지 탐험, 대재앙, 전장 일기토, 선대 유산 계승 등)에 맞춰 역동적이고 생생한 사건을 그리십시오.
+[3. 신적 개입 명시] 신이 개입한 턴에는 '신이 어떤 현상·방식으로 개입했는지(howGodIntervened)'와 '그로 인해 어떤 직접적 결과와 파장이 벌어졌는지(interventionResult)'를 구체적으로 명시하십시오.
+[4. 인간 리얼리티 & 엔진 복종] 과장된 클리셰 대사("정의의 이름으로", "크크크")를 피하고, 결함과 상처와 세월의 무게를 유지하며, engineDirective의 사망 여부(mustSurvive / isFatalTurn)·승패·등급·계승 유산을 절대 뒤집지 마십시오.`;
 
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -283,8 +302,14 @@ const gradeByScore=sc=>{let r=GRADES[0];for(const x of GRADES)if(sc>=x.min)r=x;r
 const godCfg=t=>GOD_TIERS[clamp((t||1)-1,0,5)];
 const lawInfo=id=>LAWS.find(l=>l.id===id);
 
+function rollGenre(tier){
+  const recent=S.dimensionArchive.slice(0,2).map(a=>a.worldGenre);
+  let pool=WORLD_GENRES.filter(g=>g.t.includes(tier)&&!recent.includes(g.name));
+  if(!pool.length)pool=WORLD_GENRES.filter(g=>g.t.includes(tier));
+  return pick(pool.length?pool:WORLD_GENRES);
+}
 function rollTheme(lastId,intvId){
-  if(intvId==='FATE'&&Math.random()<0.65)return EVENT_THEMES[0];
+  if(intvId==='FATE'&&Math.random()<0.7)return EVENT_THEMES[0];
   const pool=EVENT_THEMES.filter(t=>t.id!==lastId);
   const sum=pool.reduce((a,b)=>a+b.w,0);
   let r=Math.random()*sum;
@@ -295,20 +320,20 @@ function defaultChoices(){
   return[
     {choiceId:'A',label:'미지의 단서와 기연 추적',description:'위험한 소문이나 잊힌 유적의 흔적을 쫓아 돌파구를 찾는다.',riskTag:'모험',tendencyHint:'기습'},
     {choiceId:'B',label:'강적·시련과의 정면 격돌',description:'물러서지 않고 몸으로 부딪쳐 무력과 명성을 끌어올린다.',riskTag:'파격',tendencyHint:'패왕'},
-    {choiceId:'C',label:'수련과 인연으로 저력 다지기',description:'숨을 고르며 기술을 갈고닦거나 조력자와 연대한다.',riskTag:'안정',tendencyHint:'불굴'}
+    {choiceId:'C',label:'수련과 인연으로 저력 다지기',description:'숨을 고르며 이 세계의 기술을 갈고닦거나 조력자와 연대한다.',riskTag:'안정',tendencyHint:'불굴'}
   ];
 }
 
 let CFG=loadCfg(), S=loadState();
-let UI={tab:'obs',selDimTier:1,selChoice:0,selIntv:'IDLE',showIntv:false,autoIdle:false,autoTimer:null,panId:null,panF:{g:'ALL',s:'ALL',st:'ALL',sort:'cp'},chrId:null,chrF:{t:'ALL',q:''},banishId:null,scoutIdx:0,team:[],bet:0,useRep:false,useLeg:false,useSwp:false,busy:false,status:'대기',statusType:'ok',errMsg:'',dpDiff:''};
+let UI={tab:'obs',selDimTier:1,selChoice:0,selIntv:'IDLE',intvNote:'',showIntv:false,autoIdle:false,autoTimer:null,panId:null,panF:{g:'ALL',s:'ALL',st:'ALL',sort:'cp'},chrId:null,chrF:{t:'ALL',q:''},banishId:null,scoutIdx:0,team:[],bet:0,useRep:false,useLeg:false,useSwp:false,busy:false,status:'대기',statusType:'ok',errMsg:'',dpDiff:''};
 
 function defCfg(){return{key:'',model:'gemini-3.5-flash-lite',customModel:'',thinkingLevel:'low',splitHi:false,hiModel:'gemini-helium'};}
 function loadCfg(){try{return Object.assign(defCfg(),JSON.parse(localStorage.getItem(K_CFG)||'{}'));}catch{return defCfg();}}
 function defState(){
   const now=new Date().toISOString();
-  return{schemaVersion:'1.1.0',meta:{createdAt:now,updatedAt:now,totalRuns:0,apiCallCount:0},
+  return{schemaVersion:'1.2.0',meta:{createdAt:now,updatedAt:now,totalRuns:0,apiCallCount:0},
     god:{tier:1,xp:0,dp:120,maxDp:300,unlockedDimTier:1,defeatedRivals:0},
-    activeRun:{phase:'IDLE',dimension:null,candidates:[],hiddenVessel:null,heroLedger:null,metrics:null,turnLogs:[],currentChoices:[],pendingFinalization:null},
+    activeRun:{phase:'IDLE',dimension:null,candidates:[],hiddenVessel:null,heroLedger:null,metrics:null,availableLegacies:[],turnLogs:[],currentChoices:[],pendingFinalization:null},
     pantheon:[],holyWar:{phase:'SCOUTING',availableRivals:[],currentWar:null},dimensionArchive:[],pendingTransaction:null};
 }
 function sanitize(d){
@@ -321,14 +346,17 @@ function sanitize(d){
   o.god.dp=clamp(Math.round(Number(o.god.dp)||0),0,o.god.maxDp);
   o.god.unlockedDimTier=clamp(Number(o.god.unlockedDimTier)||o.god.tier,1,5);
   o.activeRun=Object.assign(b.activeRun,d.activeRun||{});
-  if(o.activeRun.heroLedger&&!Array.isArray(o.activeRun.heroLedger.artifacts))o.activeRun.heroLedger.artifacts=[];
-  // 이전 버그 세이브 자동 복구: OBSERVING인데 선택지가 비어 사망/멈춤 상태인 경우
+  if(!Array.isArray(o.activeRun.availableLegacies))o.activeRun.availableLegacies=[];
+  if(o.activeRun.heroLedger){
+    if(!Array.isArray(o.activeRun.heroLedger.artifacts))o.activeRun.heroLedger.artifacts=[];
+    if(!Array.isArray(o.activeRun.heroLedger.inheritedLegacies))o.activeRun.heroLedger.inheritedLegacies=[];
+  }
   if(o.activeRun.phase==='OBSERVING'&&(!o.activeRun.currentChoices||o.activeRun.currentChoices.length===0)&&!o.activeRun.pendingFinalization){
     o.activeRun.pendingFinalization={ready:true};
   }
-  o.pantheon=Array.isArray(d.pantheon)?d.pantheon.map(h=>Object.assign({injuryTurns:0,valueTags:[],authorities:[],chronicleSummary:[],record:{wins:0,losses:0}},h)):[];
+  o.pantheon=Array.isArray(d.pantheon)?d.pantheon.map(h=>Object.assign({injuryTurns:0,valueTags:[],authorities:[],artifacts:[],inheritedLegacies:[],chronicleSummary:[],record:{wins:0,losses:0}},h)):[];
   o.holyWar=Object.assign(b.holyWar,d.holyWar||{});
-  o.dimensionArchive=Array.isArray(d.dimensionArchive)?d.dimensionArchive:[];
+  o.dimensionArchive=Array.isArray(d.dimensionArchive)?d.dimensionArchive.map(a=>Object.assign({worldGenre:'미상 세계',powerSystem:'고유 법칙',calendarName:'역년',culturalTone:'연대기 문체',latestYear:900,factions:[],heroes:[],legacies:[]},a)):[];
   o.meta=Object.assign(b.meta,d.meta||{});
   return o;
 }
@@ -443,8 +471,8 @@ function calcSynergy(allies,laws=[]){
     if(CLASH.some(([x,y])=>(ta.includes(x)&&tb.includes(y))||(ta.includes(y)&&tb.includes(x))))clash=true;
     if((a.loyaltyTier==='헌신'&&b.loyaltyTier==='적대')||(b.loyaltyTier==='헌신'&&a.loyaltyTier==='적대'))clash=true;
   }
-  if(sameDim&&clash){type='역사적 인연(숙적)';mult=0.94;note='같은 차원의 악연. 시너지는 깎이나 치명 마진이 확대됩니다.';critBonus=0.04;}
-  else if(sameDim){type='역사적 인연(우호)';mult=1.12;note='동일 차원의 유대. 유산 전승 비용 50% 할인.';}
+  if(sameDim&&clash){type='역사적 인연(숙적)';mult=0.94;note='같은 세계 출신의 숙적. 시너지는 깎이나 치명 마진이 확대됩니다.';critBonus=0.04;}
+  else if(sameDim){type='역사적 인연(우호)';mult=1.12;note='같은 세계의 선·후대 유대. 유산 전승 비용 50% 할인.';}
   else if(clash){type='심각한 불화';mult=0.92;noLegacy=true;note='가치관 정면 충돌. 유산 전승 불가.';}
   else if(shared){type='신념 공명';mult=1.08;note='핵심 가치관이 맞물려 전술 연계가 매끄럽습니다.';}
   if(hasCol){
@@ -571,31 +599,39 @@ const VALIDATORS={
 function makeFallback(tx){
   const d=tx.directive;
   if(tx.type==='EXPLORE'){
-    const dt=DIM_TIERS[d.tier-1];
+    const g=d.genreObj||WORLD_GENRES[0], re=d.reenterDim;
     return{
-      dimension:{name:`제${d.tier}변방 개척지`,tier:d.tier,startYear:740,calendarName:'개척력',eraAndLaw:`${dt.ex}가 교차하는 거친 세계. 고대 유적과 야생 괴수가 문명의 경계를 위협한다.`,culturalTone:'생생한 모험·연대기 문체',dominantFactions:['변경 탐사대','유랑 무인단','고대 유적 수호자']},
+      dimension:re?{name:re.name,tier:re.tier,worldGenre:re.worldGenre,powerSystem:re.powerSystem,startYear:d.startYear,calendarName:re.calendarName,eraAndLaw:re.eraAndLaw+' 선대 영웅의 전설이 흐른 뒤 새 시대가 열렸다.',culturalTone:re.culturalTone,dominantFactions:re.factions}:
+        {name:`${g.name.replace(' 세계','')} · 아르카디아`,tier:d.tier,worldGenre:g.name,powerSystem:g.power,startYear:1020,calendarName:'성력',eraAndLaw:`${g.power}이(가) 지배하는 광활한 세계. 고대 유산과 거대 세력, 미지의 위협이 대륙 전역에서 충돌한다.`,culturalTone:`${g.name}에 어울리는 역동적 서사 문체`,dominantFactions:['구대륙 연맹','황야 탐사 길드','심연 교단']},
       candidates:d.vessels.map((v,i)=>({
         slotIndex:i,name:['카를 하인츠','윤서진','마테오 반'][i],age:18+i*4,gender:i===1?'여':'남',
-        socialStatus:['수습 대장장이','몰락 무가의 생존자','변경 괴수 사냥꾼'][i],
-        currentPredicament:'거친 변경의 위협 속에서 살아남을 실마리를 찾아 헤매고 있다.',
+        socialStatus:['몰락 문파의 말단 제자','변경 괴수 사냥꾼','유적 도굴꾼 출신 각성자'][i],
+        currentPredicament:'거친 세계의 소용돌이 속에서 자신의 운명을 바꿀 실마리를 찾고 있다.',
         personalitySnapshot:'거칠고 직관적이며 한 번 정한 목표에는 물불을 가리지 않는다.',
         flaw:'위험을 감수하는 무모한 고집',mundaneHabit:'긴장할 때 무기 자루를 톡톡 두드리는 버릇',
         hiddenFear:'아무 흔적도 남기지 못하고 이름 없이 잊히는 것',speechStyle:'짧고 투박하지만 힘 있는 어투',
         sensoryClue:{scent:v.clue.split(',')[0],color:v.clue.split(',')[1]||'탁한 잿빛',omen:'거친 풍파와 기연을 부를 잔상'},
-        firstLine:'"가만히 앉아 썩느니 저 안개 너머로 들어가 보겠어."',initialStats:{POW:15+i*2,INT:15,WIL:16}
+        firstLine:'"가만히 앉아 썩느니 저 너머의 전설을 내 손으로 확인하겠어."',initialStats:{POW:15+i*2,INT:15,WIL:16}
       }))
     };
   }
   if(tx.type==='TURN'){
+    const didIntv=d.intvId!=='IDLE';
     return{
       yearElapsed:d.yearElapsed,newAge:d.newAge,isHeroDead:d.isFatalTurn,
       heroAutoDecision:d.choiceLabel||'스스로의 직감에 따른 돌파',
       chosenStyle:d.tendencyHint||'불굴',
+      interventionReport:{
+        didIntervene:didIntv,
+        howGodIntervened:didIntv?(d.intvNote?`신은 [${d.intvName}]을 행사하며 "${d.intvNote}"의 의지를 현현시켰다.`:`신은 [${d.intvName}]으로 인과를 미세하게 비틀어 용사의 앞길에 흔적을 남겼다.`):'',
+        interventionResult:didIntv?`개입의 여파로 치명적 변수 일부가 전환되었고, 용사는 보이지 않는 손길을 실감하며 전황을 뒤집었다.`:''
+      },
+      inheritedLegacyStory:d.targetLegacy?`${d.heroName}은(는) 잊힌 유적의 깊은 곳에서 선대 영웅 ${d.targetLegacy.fromHeroName}이(가) 남긴 '${d.targetLegacy.name}'을(를) 발견하고 그 의지를 계승하였다.`:'',
       turnTitle:`[${d.themeName}] 제${d.newYear}년의 격돌`,
       chronicleNarrative:`[로컬 사서 요약] ${d.heroName}은(는) ${d.themeName} 국면 속에서 '${d.choiceLabel||'자율 판단'}'으로 정면 승부를 벌였다. ${d.isFatalTurn?'격렬한 사투와 누적된 상처 끝에 결국 장렬한 최후를 맞이하였다.':'목숨을 건 위기를 뚫고 실전 감각과 명성을 크게 끌어올렸다.'}`,
       heroMonologue:'"죽을 뻔했지만 결국 건져냈군. 몸이 기억하고 있어."',
-      godPerceptionUpdate:'보이지 않는 운명의 흐름 속에서 자신의 힘으로 길을 열었다는 감각이 남았다.',
-      stateMutations:{statDeltas:{POW:d.isFatalTurn?0:5,INT:d.isFatalTurn?0:4,WIL:d.isFatalTurn?0:5,influence:d.isFatalTurn?0:6},histImpactGain:d.isFatalTurn?40:75,addedArtifact:d.themeId==='SERENDIPITY'?'잊힌 유적의 잔재':'',addedPhysicalTraits:d.newAge>=50?['세월의 흉터와 관절통']:[],updatedRelationships:[],ledgerOneLineSummary:`${d.newAge}세: ${d.themeName} 사건을 돌파하며 이름을 떨침.`},
+      godPerceptionUpdate:didIntv?'보이지 않는 초월자의 개입을 뼈저리게 체감했다.':'자신의 두 발로 길을 열었다는 자부심이 깊어졌다.',
+      stateMutations:{statDeltas:{POW:d.isFatalTurn?0:5,INT:d.isFatalTurn?0:4,WIL:d.isFatalTurn?0:5,influence:d.isFatalTurn?0:6},histImpactGain:d.isFatalTurn?40:75,addedArtifact:d.themeId==='SERENDIPITY'?'고대 유적의 비보':'',addedPhysicalTraits:d.newAge>=50?['세월의 흉터와 관절통']:[],updatedRelationships:[],ledgerOneLineSummary:`${d.newAge}세: ${d.themeName} 사건을 돌파하며 이름을 떨침.`},
       crisisAlert:{isDeathImminent:d.newAge>=60,dangerLevel:d.newAge>=60?'높음':'보통',dangerContext:'더 거대한 시련과 강적의 기척이 다가오고 있다.'},
       nextChoices:d.isFatalTurn?[]:defaultChoices()
     };
@@ -614,7 +650,7 @@ function makeFallback(tx){
     return{
       rivalGod:{name:`${d.aiArchetype}의 주시자`,aiArchetype:d.aiArchetype,philosophy:'결과로만 존재 가치를 증명하는 냉혹한 경쟁 신.',speechStyle:'건조하고 위압적인 어투',tacticalSignature:AI_TYPES.find(x=>x.id===d.aiArchetype)?.hint||'',tauntBeforeWar:'"네가 기른 필멸자들이 내 전장에서 몇 합이나 버틸지 보자."'},
       battlefield:{name:'잿빛 경계 평원',activeLawIds:d.laws,sensoryAtmosphere:'공기가 무겁고 신력이 날카롭게 부딪히는 이계의 경계 전장.'},
-      enemyRoster:d.rosterSpec.map((r,i)=>({position:r.position,name:`적영령 ${i+1}호`,epithet:`${r.combatStyle}의 집행자`,originDimensionBrief:`${d.tier}위계 전란 차원`,lifeSummary:'가혹한 시대를 살아남아 신전에 등극한 전사.',flawAndScar:'오래된 전상의 흉터',combatStyle:r.combatStyle,primaryAuthority:{name:`${r.combatStyle}의 맹약`,effectDescription:'생전의 전법을 재현한다.'},scoutIntelSnippet:`${r.combatStyle} 성향의 냉혹한 기운이 감지된다.`}))
+      enemyRoster:d.rosterSpec.map((r,i)=>({position:r.position,name:`적영령 ${i+1}호`,epithet:`${r.combatStyle}의 집행자`,originDimensionBrief:`${d.tier}위계 격동의 세계`,lifeSummary:'가혹한 시대를 살아남아 신전에 등극한 전사.',flawAndScar:'오래된 전상의 흉터',combatStyle:r.combatStyle,primaryAuthority:{name:`${r.combatStyle}의 맹약`,effectDescription:'생전의 전법을 재현한다.'},scoutIntelSnippet:`${r.combatStyle} 성향의 냉혹한 기운이 감지된다.`}))
     };
   }
   if(tx.type==='PREBATTLE'){
@@ -640,9 +676,20 @@ function makeFallback(tx){
 function commitTx(tx,res){
   const d=tx.directive;
   if(tx.type==='EXPLORE'){
-    const dim=Object.assign({id:uid('dim'),tier:d.tier,currentYear:res.dimension.startYear||800},res.dimension);
+    const re=d.reenterDim;
+    const dim=Object.assign({
+      id:re?re.dimId:uid('dim'),
+      tier:d.tier,
+      worldGenre:re?re.worldGenre:(res.dimension.worldGenre||d.genreObj?.name||'판타지 세계'),
+      powerSystem:re?re.powerSystem:(res.dimension.powerSystem||d.genreObj?.power||'고유 이능'),
+      currentYear:re?d.startYear:(Number(res.dimension.startYear)||1000),
+      isRevisit:Boolean(re),
+      predecessors:re?re.heroes.map(x=>`${x.name}(${x.grade}급·${x.epithet})`):[]
+    },res.dimension);
+    if(re){dim.id=re.dimId;dim.currentYear=d.startYear;dim.startYear=d.startYear;}
+    const availLegs=re?(re.legacies||[]).filter(l=>!l.claimedBy).map(l=>Object.assign({},l)):[];
     const cands=res.candidates.slice(0,3).map((c,i)=>Object.assign({},c,{hiddenVessel:d.vessels[i]}));
-    S.activeRun={phase:'SELECTING',dimension:dim,candidates:cands,hiddenVessel:null,heroLedger:null,metrics:null,turnLogs:[],currentChoices:[],pendingFinalization:null};
+    S.activeRun={phase:'SELECTING',dimension:dim,candidates:cands,hiddenVessel:null,heroLedger:null,metrics:null,availableLegacies:availLegs,turnLogs:[],currentChoices:[],pendingFinalization:null};
   }
   else if(tx.type==='TURN'){
     setDp(-d.dpCost);
@@ -656,15 +703,16 @@ function commitTx(tx,res){
     const faithGain=Math.floor((h.stats.influence||0)*(h.relationToGod.faith||0)*0.008);
     setDp(baseGain+faithGain);
     const intv=INTVS.find(x=>x.id===d.intvId)||INTVS[0];
+    const pureBefore=m.pureScore;
     const pureCap=m.miracleCount>=2?0.90:1.50;
     m.pureScore=clamp(Math.round((m.pureScore+intv.pure)*100)/100,0.50,pureCap);
-    const r=h.relationToGod;
+    const r=h.relationToGod, relChanges=[];
     if(d.intvId==='IDLE'){r.faith=clamp(r.faith-2,0,100);r.autonomy=clamp(r.autonomy+5,0,100);}
-    if(d.intvId==='WHISPER')r.faith=clamp(r.faith+3,0,100);
-    if(d.intvId==='FATE')r.faith=clamp(r.faith+6,0,100);
-    if(d.intvId==='ORACLE'){r.faith=clamp(r.faith+18,0,100);r.dependency=clamp(r.dependency+15,0,100);}
-    if(d.intvId==='SMITE'){r.faith=clamp(r.faith-10,0,100);r.fear=clamp(r.fear+25,0,100);}
-    if(d.intvId==='MIRACLE'){r.faith=clamp(r.faith+20,0,100);r.dependency=clamp(r.dependency+20,0,100);}
+    if(d.intvId==='WHISPER'){r.faith=clamp(r.faith+3,0,100);relChanges.push('신앙 +3');}
+    if(d.intvId==='FATE'){r.faith=clamp(r.faith+6,0,100);relChanges.push('신앙 +6');}
+    if(d.intvId==='ORACLE'){r.faith=clamp(r.faith+18,0,100);r.dependency=clamp(r.dependency+15,0,100);relChanges.push('신앙 +18','의존 +15');}
+    if(d.intvId==='SMITE'){r.faith=clamp(r.faith-10,0,100);r.fear=clamp(r.fear+25,0,100);relChanges.push('신앙 -10','공포 +25');}
+    if(d.intvId==='MIRACLE'){r.faith=clamp(r.faith+20,0,100);r.dependency=clamp(r.dependency+20,0,100);relChanges.push('신앙 +20','의존 +20');}
     r.attitudeSummary=res.godPerceptionUpdate||r.attitudeSummary;
     const sd=res.stateMutations.statDeltas||{};
     const boost=(d.intvId==='ORACLE'?1.35:1.0)*(d.themeId==='SERENDIPITY'||d.themeId==='EPIPHANY'?1.2:1.0);
@@ -673,6 +721,20 @@ function commitTx(tx,res){
       h.stats[k]=clamp(Math.round(h.stats[k]+raw*vObj.grow*boost),1,100);
     });
     h.stats.influence=clamp(Math.round(h.stats.influence+clamp(Number(sd.influence)||0,-8,18)),0,100);
+    // 선대 유산 계승 처리
+    let inheritedObj=null;
+    if(d.targetLegacy&&!d.isFatalTurn){
+      inheritedObj={name:d.targetLegacy.name,fromHeroName:d.targetLegacy.fromHeroName,fromHeroGrade:d.targetLegacy.fromHeroGrade,story:res.inheritedLegacyStory||`선대 ${d.targetLegacy.fromHeroName}의 유산 '${d.targetLegacy.name}'을(를) 계승했다.`};
+      if(!Array.isArray(h.inheritedLegacies))h.inheritedLegacies=[];
+      h.inheritedLegacies.push(`${d.targetLegacy.name} (선대 ${d.targetLegacy.fromHeroName})`);
+      if(!h.artifacts.includes(d.targetLegacy.name))h.artifacts.push(d.targetLegacy.name);
+      h.stats.POW=clamp(h.stats.POW+5,1,100);h.stats.INT=clamp(h.stats.INT+5,1,100);h.stats.WIL=clamp(h.stats.WIL+5,1,100);
+      m.histImpact=clamp(m.histImpact+55,0,1000);
+      S.activeRun.availableLegacies=(S.activeRun.availableLegacies||[]).filter(l=>l.id!==d.targetLegacy.id);
+      const arch=S.dimensionArchive.find(a=>a.dimId===S.activeRun.dimension.id);
+      const legRef=arch?.legacies?.find(l=>l.id===d.targetLegacy.id);
+      if(legRef)legRef.claimedBy=h.name;
+    }
     const died=Boolean(d.isFatalTurn||res.isHeroDead||(!d.isFatalTurn&&Array.isArray(res.nextChoices)&&res.nextChoices.length===0&&res.crisisAlert?.isDeathImminent));
     let imp=clamp(Number(res.stateMutations.histImpactGain)||45,10,150);
     if(d.intvId==='IDLE'&&!died)imp=Math.round(imp*1.2);
@@ -690,7 +752,20 @@ function commitTx(tx,res){
     if(res.stateMutations.ledgerOneLineSummary){h.keyHistorySummary.push(res.stateMutations.ledgerOneLineSummary);if(h.keyHistorySummary.length>8)h.keyHistorySummary=h.keyHistorySummary.slice(-8);}
     S.pantheon.forEach(p=>{if(p.injuryTurns>0)p.injuryTurns--;});
     const decisionTxt=d.intvId==='WHISPER'?`[속삭임] ${d.choiceLabel}`:`[자율] ${res.heroAutoDecision||d.themeName}`;
-    S.activeRun.turnLogs.push({turn:m.turnCount,age:h.age,year:d.newYear,theme:d.themeName,title:res.turnTitle,narrative:res.chronicleNarrative,monologue:res.heroMonologue,intv:d.intvName,decision:decisionTxt,artifact:art||'',dpGain:baseGain+faithGain,crisis:res.crisisAlert});
+    // 신적 개입 상세 리포트 구성
+    let intvRep=null;
+    if(d.intvId!=='IDLE'){
+      const apiRep=res.interventionReport||{};
+      const mech=`DP -${d.dpCost} │ 순도 ${pureBefore.toFixed(2)}→${m.pureScore.toFixed(2)}${relChanges.length?' │ '+relChanges.join(', '):''}${d.refused?' │ [용사가 유도 거부]':''}`;
+      intvRep={
+        typeName:d.intvName,
+        userNote:d.intvNote||'',
+        how:apiRep.howGodIntervened||`신은 [${d.intvName}]의 권능을 현세에 드리웠다.`,
+        result:apiRep.interventionResult||'개입의 여파로 용사의 운명 궤적이 뚜렷하게 뒤틀렸다.',
+        mech
+      };
+    }
+    S.activeRun.turnLogs.push({turn:m.turnCount,age:h.age,year:d.newYear,theme:d.themeName,title:res.turnTitle,narrative:res.chronicleNarrative,monologue:res.heroMonologue,intv:d.intvName,intvRep,inherited:inheritedObj,decision:decisionTxt,artifact:art||'',dpGain:baseGain+faithGain,crisis:res.crisisAlert});
     if(died){
       S.activeRun.currentChoices=[];
       S.activeRun.pendingFinalization={ready:true};
@@ -698,7 +773,7 @@ function commitTx(tx,res){
     }else{
       const nc=Array.isArray(res.nextChoices)&&res.nextChoices.length>0?res.nextChoices.slice(0,3):defaultChoices();
       S.activeRun.currentChoices=nc;
-      UI.selChoice=0;UI.selIntv='IDLE';UI.showIntv=false;
+      UI.selChoice=0;UI.selIntv='IDLE';UI.intvNote='';UI.showIntv=false;
       if(UI.autoIdle){
         if(res.crisisAlert?.dangerLevel==='치명'){stopAuto('치명 위기 감지 — 자동 방치 정지');}
         else{UI.autoTimer=setTimeout(()=>{if(UI.autoIdle&&!UI.busy&&S.activeRun.phase==='OBSERVING'&&!S.activeRun.pendingFinalization?.ready)A.advanceTurn();},1200);}
@@ -824,15 +899,47 @@ window.A={
   setDimTier(t){UI.selDimTier=t;render();},
   exploreDim(){
     const tier=clamp(UI.selDimTier,1,S.god.unlockedDimTier);
-    const dt=DIM_TIERS[tier-1], vessels=[rollVessel(),rollVessel(),rollVessel()];
-    const prompt=`[요청] ${dt.name}(위계 ${tier}, 분위기 예시:${dt.ex}) 차원 1개와 서로 배경·직업이 완전히 다른 용사 후보 3명을 생성하라. 정치·행정 관료 일색을 피하고 모험가, 무인, 사냥꾼, 유랑자, 기술자, 약초꾼, 몰락 기사 등 다채로운 인물을 배치하라.
+    const dt=DIM_TIERS[tier-1], gObj=rollGenre(tier), vessels=[rollVessel(),rollVessel(),rollVessel()];
+    const prompt=`[요청] 완전히 독립된 거대 세계(차원) 1개와, 그 세계 각지에서 살아가는 서로 배경·직업이 완전히 다른 용사 후보 3명을 생성하라.
+- 차원 위계: ${dt.name} (위계 ${tier})
+- 세계관 장르 지정: ${gObj.name}
+- 힘의 체계 예시: ${gObj.power}
+[절대 금지] 차원명이나 무대를 "OO 백작령", "OO 변경백령", "제N변방 영지" 같은 좁은 지방 영지로 축소하지 마라. 반드시 대륙·강호·우주·세계 전체를 아우르는 고유 세계 이름(예: 중원 무림계, 에테리아 대륙 세계, 네오-테라 사이버계 등)을 창작하라.
 각 후보의 숨겨진 그릇 감각 단서(등급명 절대 노출 금지):
 0번: ${vessels[0].clue}
 1번: ${vessels[1].clue}
 2번: ${vessels[2].clue}
 출력 JSON 스키마:
-{"dimension":{"name":"","tier":${tier},"startYear":800,"calendarName":"","eraAndLaw":"","culturalTone":"","dominantFactions":["","",""]},"candidates":[{"slotIndex":0,"name":"","age":18,"gender":"남|여","socialStatus":"","currentPredicament":"","personalitySnapshot":"","flaw":"","mundaneHabit":"","hiddenFear":"","speechStyle":"","sensoryClue":{"scent":"","color":"","omen":""},"firstLine":"","initialStats":{"POW":15,"INT":15,"WIL":15}}]}`;
-    runTx({id:uid('tx'),type:'EXPLORE',isHi:false,validatorKey:'EXPLORE',directive:{tier,vessels},prompt});
+{"dimension":{"name":"세계 고유 명칭","tier":${tier},"worldGenre":"${gObj.name}","powerSystem":"이 세계의 구체적 힘의 체계","startYear":1000,"calendarName":"세계 역법명","eraAndLaw":"이 세계 전체의 판도·힘의 법칙·거대한 위기(90~150자)","culturalTone":"문체·명명법 규칙","dominantFactions":["거대 세력1","거대 세력2","거대 세력3"]},"candidates":[{"slotIndex":0,"name":"","age":18,"gender":"남|여","socialStatus":"","currentPredicament":"","personalitySnapshot":"","flaw":"","mundaneHabit":"","hiddenFear":"","speechStyle":"","sensoryClue":{"scent":"","color":"","omen":""},"firstLine":"","initialStats":{"POW":15,"INT":15,"WIL":15}}]}`;
+    runTx({id:uid('tx'),type:'EXPLORE',isHi:false,validatorKey:'EXPLORE',directive:{tier,genreObj:gObj,vessels,reenterDim:null},prompt});
+  },
+  reenterDim(dimId){
+    if(S.activeRun.phase!=='IDLE'&&S.activeRun.phase!=='SELECTING'){
+      alert('현재 관측 중인 용사가 있습니다. 현재 용사의 일대기를 마친 뒤 재진입해 주세요.');return;
+    }
+    const arch=S.dimensionArchive.find(a=>a.dimId===dimId);
+    if(!arch)return;
+    UI.tab='obs';
+    const gap=80+Math.floor(Math.random()*90);
+    const startYear=(Number(arch.latestYear)||900)+gap;
+    const vessels=[rollVessel(),rollVessel(),rollVessel()];
+    const unclaimed=(arch.legacies||[]).filter(l=>!l.claimedBy);
+    const prompt=`[기존 차원 후대 재진입 요청]
+플레이어가 과거에 용사를 키웠던 세계로 ${gap}년 뒤의 후대 시점에 다시 진입한다.
+- 세계명: ${arch.name} (${arch.tier}위계 / ${arch.worldGenre})
+- 힘의 체계: ${arch.powerSystem}
+- 새 시점: ${arch.calendarName} ${startYear}년
+- 과거 세계 설정: ${arch.eraAndLaw}
+- 이 세계에 전설을 남긴 선대 영웅들: ${JSON.stringify(arch.heroes.map(h=>({name:h.name,grade:h.grade,epithet:h.epithet,aftermath:h.aftermath})))}
+- 세계 어딘가에 잠든 미계승 선대 유산: ${JSON.stringify(unclaimed.map(l=>`${l.name}(${l.fromHeroName}의 유산)`))}
+[지시] 선대 영웅의 사후 ${gap}년이 흘러 변화된 세계의 새 정세(eraAndLaw)를 갱신하고, 이 후대 시대에 살아가는 새 용사 후보 3명을 생성하라. 후보 중 일부는 선대 영웅의 전설이나 유적 소문과 희미한 접점을 가져도 좋다.
+각 후보의 숨겨진 그릇 감각 단서(등급명 노출 금지):
+0번: ${vessels[0].clue}
+1번: ${vessels[1].clue}
+2번: ${vessels[2].clue}
+출력 JSON:
+{"dimension":{"name":"${arch.name}","tier":${arch.tier},"worldGenre":"${arch.worldGenre}","powerSystem":"${arch.powerSystem}","startYear":${startYear},"calendarName":"${arch.calendarName}","eraAndLaw":"선대 영웅 사후 ${gap}년 뒤 변화된 세계의 현재 정세와 위기","culturalTone":"${arch.culturalTone}","dominantFactions":["","",""]},"candidates":[{"slotIndex":0,"name":"","age":18,"gender":"남|여","socialStatus":"","currentPredicament":"","personalitySnapshot":"","flaw":"","mundaneHabit":"","hiddenFear":"","speechStyle":"","sensoryClue":{"scent":"","color":"","omen":""},"firstLine":"","initialStats":{"POW":15,"INT":15,"WIL":15}}]}`;
+    runTx({id:uid('tx'),type:'EXPLORE',isHi:false,validatorKey:'EXPLORE',directive:{tier:arch.tier,vessels,reenterDim:JSON.parse(JSON.stringify(arch)),startYear},prompt});
   },
   pickCand(idx){
     const c=S.activeRun.candidates[idx];if(!c)return;
@@ -840,22 +947,23 @@ window.A={
     S.activeRun.hiddenVessel=c.hiddenVessel.id;
     S.activeRun.heroLedger={
       name:c.name,age:Number(c.age)||18,origin:c.socialStatus,flaw:c.flaw,mundaneHabit:c.mundaneHabit,hiddenFear:c.hiddenFear,speechStyle:c.speechStyle,
-      artifacts:[],physicalState:[],relationships:[],keyHistorySummary:[`${c.age}세: ${c.currentPredicament.slice(0,45)}`],
+      artifacts:[],inheritedLegacies:[],physicalState:[],relationships:[],keyHistorySummary:[`${c.age}세: ${c.currentPredicament.slice(0,45)}`],
       stats:{POW:clamp(Number(c.initialStats?.POW)||15,8,30),INT:clamp(Number(c.initialStats?.INT)||15,8,30),WIL:clamp(Number(c.initialStats?.WIL)||15,8,30),influence:5},
       relationToGod:{faith:10,autonomy:55,dependency:5,fear:5,attitudeSummary:'자신을 내려다보는 시선의 존재를 알지 못한다.'}
     };
     S.activeRun.metrics={turnCount:0,histImpact:15,pureScore:1.00,consecutiveIdleTurns:0,miracleCount:0,lastThemeId:'',styleScores:{패왕:0,책사:0,불굴:0,기습:0,이단:0}};
-    S.activeRun.turnLogs=[{turn:0,age:S.activeRun.heroLedger.age,year:S.activeRun.dimension.currentYear,theme:'간택',title:'운명의 발화점',narrative:c.currentPredicament,monologue:c.firstLine,intv:'간택',decision:'차원 진입',artifact:'',dpGain:0,crisis:{dangerLevel:'낮음',dangerContext:'첫 모험과 시련의 기척이 다가오고 있다.'}}];
+    S.activeRun.turnLogs=[{turn:0,age:S.activeRun.heroLedger.age,year:S.activeRun.dimension.currentYear,theme:'간택',title:'운명의 발화점',narrative:c.currentPredicament,monologue:c.firstLine,intv:'간택',intvRep:null,inherited:null,decision:'차원 진입',artifact:'',dpGain:0,crisis:{dangerLevel:'낮음',dangerContext:'첫 모험과 시련의 기척이 다가오고 있다.'}}];
     S.activeRun.currentChoices=defaultChoices();
-    UI.selChoice=0;UI.selIntv='IDLE';UI.showIntv=false;S.meta.totalRuns++;
+    UI.selChoice=0;UI.selIntv='IDLE';UI.intvNote='';UI.showIntv=false;S.meta.totalRuns++;
     saveState();render();
   },
-  toggleIntvBox(){UI.showIntv=!UI.showIntv;if(!UI.showIntv)UI.selIntv='IDLE';render();},
+  toggleIntvBox(){UI.showIntv=!UI.showIntv;if(!UI.showIntv){UI.selIntv='IDLE';UI.intvNote='';}render();},
   selChoice(i){UI.selChoice=i;UI.selIntv='WHISPER';UI.showIntv=true;render();},
   selIntv(id){UI.selIntv=id;if(id!=='IDLE')UI.showIntv=true;render();},
+  setIntvNote(v){UI.intvNote=v;},
   toggleAutoIdle(){
     if(UI.autoIdle){stopAuto('자동 방치 정지');render();return;}
-    UI.selIntv='IDLE';UI.showIntv=false;UI.autoIdle=true;
+    UI.selIntv='IDLE';UI.intvNote='';UI.showIntv=false;UI.autoIdle=true;
     render();
     if(!UI.busy&&S.activeRun.phase==='OBSERVING'&&!S.activeRun.pendingFinalization?.ready)A.advanceTurn();
   },
@@ -877,14 +985,24 @@ window.A={
     const refused=(isWhisper&&h.relationToGod.autonomy>=70&&Math.random()<0.20);
     const intvName=INTVS.find(x=>x.id===UI.selIntv)?.name||'완전 방치';
     const theme=rollTheme(m.lastThemeId,UI.selIntv);
-    const d={yearElapsed:yrEl,newAge,newYear,heroName:h.name,choiceLabel:ch?ch.label:'용사 자율 선택',tendencyHint:ch?ch.tendencyHint:'',intvId:UI.selIntv,intvName,dpCost:cost,isFatalTurn:isFatal,refused,themeId:theme.id,themeName:theme.name};
-    const modeRule=isWhisper
-      ?`신이 '운명의 속삭임'으로 선택지 [${ch?.label}: ${ch?.description}] 방향을 유도했다(개입거부여부:${refused}).`
-      :`신은 선택지를 지정하지 않고 '${intvName}' 상태로 지켜보았다. 제시된 갈림길(${JSON.stringify(ar.currentChoices.map(x=>x.label))}) 중 하나를 용사가 자신의 성격·결함대로 스스로 택하거나, 아예 제3의 돌발 행동을 스스로 결정해 전개하라.`;
+    // 선대 유산 계승 트리거 판정
+    let targetLegacy=null;
+    const availLegs=ar.availableLegacies||[];
+    if(!isFatal&&availLegs.length>0&&(UI.selIntv==='FATE'||theme.id==='SERENDIPITY'||theme.id==='EXPEDITION'||Math.random()<0.32)){
+      targetLegacy=availLegs[0];
+    }
+    const intvNote=(UI.intvNote||'').trim();
+    const d={yearElapsed:yrEl,newAge,newYear,heroName:h.name,choiceLabel:ch?ch.label:'용사 자율 선택',tendencyHint:ch?ch.tendencyHint:'',intvId:UI.selIntv,intvName,intvNote,dpCost:cost,isFatalTurn:isFatal,refused,themeId:theme.id,themeName:theme.name,targetLegacy};
+    const modeRule=UI.selIntv==='IDLE'
+      ?`[완전 방치] 신은 아무 개입도 하지 않고 지켜보았다. 제시된 갈림길(${JSON.stringify(ar.currentChoices.map(x=>x.label))}) 중 하나를 용사가 스스로 택하거나 제3의 돌발 행동을 스스로 결정해 전개하라. interventionReport.didIntervene은 false로 빈 문자열 반환.`
+      :`[신적 개입 발동: ${intvName}]${isWhisper?` 목표 선택지: [${ch?.label}: ${ch?.description}], 거부여부:${refused}.`:''}${intvNote?` 플레이어의 구체적 개입 지시: "${intvNote}".`:''} 반드시 interventionReport에 ① 신이 어떤 구체적 현상·방식으로 개입했는지(howGodIntervened, 50~100자)와 ② 그 개입으로 어떤 직접적인 결과·파장·대가가 나왔는지(interventionResult, 50~100자)를 명확히 써라.`;
+    const legacyRule=targetLegacy
+      ?`[필수 이벤트: 선대 유산 계승] 이번 턴 용사는 반드시 선대 영웅 '${targetLegacy.fromHeroName}'(${targetLegacy.fromHeroGrade}급)이 이 세계에 남긴 유산 '${targetLegacy.name}'(${targetLegacy.originDesc||'전설의 유물·비기'})을 우연한 계기나 탐험 끝에 발견하고 계승한다! inheritedLegacyStory(60~110자)에 그 장면을 별도로 생생히 기록하라.`
+      :`선대 유산 계승 없음(inheritedLegacyStory는 빈 문자열).`;
     const lifeRule=isFatal
       ?`[임종 확정] 이번 턴에 용사는 반드시 사망한다(isHeroDead:true, nextChoices:[]). 격렬한 최후 또는 생애의 끝을 그려라.`
       :`[생존 절대 보장] mustSurvive=true. 이번 턴에 용사는 절대 죽지 않는다(isHeroDead:false). 치명적 위기가 와도 구사일생으로 살아남아 다음 갈림길 3개(nextChoices)를 반드시 제시하라.`;
-    const prompt=`[Memory Ledger]\n${JSON.stringify({dimension:ar.dimension,heroLedger:h})}\n[이번 턴 필수 사건 테마: ${theme.name}]\n${theme.hint}\n[engineDirective]\n${JSON.stringify({신적개입:intvName,경과연수:yrEl,새나이:newAge,mustSurvive:!isFatal,isFatalTurn:isFatal})}\n[진행 규칙]\n- ${modeRule}\n- ${lifeRule}\n- 정치·행정 회의만 반복하지 말고 역동적인 사건, 전투, 탐험, 기연(addedArtifact)을 생생히 묘사하라. 다음 갈림길 3개도 모험·사투·기연·인연 등 서로 다른 결로 제시하라.\n출력 JSON: {"yearElapsed":${yrEl},"newAge":${newAge},"isHeroDead":${isFatal},"heroAutoDecision":"용사가 스스로 내린 결정 1줄(10~25자)","chosenStyle":"패왕|책사|불굴|기습|이단","turnTitle":"","chronicleNarrative":"","heroMonologue":"","godPerceptionUpdate":"","stateMutations":{"statDeltas":{"POW":0,"INT":0,"WIL":0,"influence":0},"histImpactGain":60,"addedArtifact":"이번 턴 얻은 기연/무구/비술명(없으면 빈 문자열)","addedPhysicalTraits":[],"updatedRelationships":[{"name":"","role":"","status":""}],"ledgerOneLineSummary":""},"crisisAlert":{"isDeathImminent":false,"dangerLevel":"낮음|보통|높음|치명","dangerContext":""},"nextChoices":[{"choiceId":"A","label":"","description":"","riskTag":"안정|모험|비정|파격","tendencyHint":"패왕|책사|불굴|기습|이단"}]}`;
+    const prompt=`[Memory Ledger]\n${JSON.stringify({dimension:ar.dimension,heroLedger:h})}\n[이번 턴 필수 사건 테마: ${theme.name}]\n${theme.hint}\n[engineDirective]\n${JSON.stringify({신적개입:intvName,경과연수:yrEl,새나이:newAge,mustSurvive:!isFatal,isFatalTurn:isFatal})}\n[진행 규칙]\n- ${modeRule}\n- ${legacyRule}\n- ${lifeRule}\n- 이 세계의 장르(${ar.dimension.worldGenre})와 힘의 체계(${ar.dimension.powerSystem})를 적극 살려 역동적인 사건을 묘사하라.\n출력 JSON: {"yearElapsed":${yrEl},"newAge":${newAge},"isHeroDead":${isFatal},"heroAutoDecision":"용사가 내린 결정 1줄(10~25자)","chosenStyle":"패왕|책사|불굴|기습|이단","interventionReport":{"didIntervene":${UI.selIntv!=='IDLE'},"howGodIntervened":"","interventionResult":""},"inheritedLegacyStory":"","turnTitle":"","chronicleNarrative":"","heroMonologue":"","godPerceptionUpdate":"","stateMutations":{"statDeltas":{"POW":0,"INT":0,"WIL":0,"influence":0},"histImpactGain":60,"addedArtifact":"이번 턴 새로 얻은 기연/무구/비술명(없으면 빈 문자열)","addedPhysicalTraits":[],"updatedRelationships":[{"name":"","role":"","status":""}],"ledgerOneLineSummary":""},"crisisAlert":{"isDeathImminent":false,"dangerLevel":"낮음|보통|높음|치명","dangerContext":""},"nextChoices":[{"choiceId":"A","label":"","description":"","riskTag":"안정|모험|비정|파격","tendencyHint":"패왕|책사|불굴|기습|이단"}]}`;
     runTx({id:uid('tx'),type:'TURN',isHi:false,validatorKey:'TURN',directive:d,prompt});
   },
   triggerFinalize(){
@@ -896,7 +1014,7 @@ window.A={
     const combatStyle=Object.entries(m.styleScores).sort((a,b)=>b[1]-a[1])[0]?.[0]||'불굴';
     const loyaltyTier=loyaltyFromLedger(h.relationToGod,m.miracleCount);
     const d={heroName:h.name,dimName:ar.dimension.name,age:h.age,year:ar.dimension.currentYear,lScore,grade:gr.g,gradeTitle:gr.t,authCount:gr.au,dpReward:gr.dp,combatStyle,loyaltyTier,histImpact:m.histImpact,mDim:dt.m,pureScore:m.pureScore,bEnd};
-    const prompt=`[Memory Ledger]\n${JSON.stringify({dimension:ar.dimension,heroLedger:h})}\n[engineDirective]\n${JSON.stringify({최종등급:gr.g,칭호:gr.t,L_score:lScore,전투성향:combatStyle,충성도:loyaltyTier,권능개수:gr.au,자생순도:m.pureScore,기적횟수:m.miracleCount})}\n[지시] 권능 배열(authorities)은 정확히 ${gr.au}개를 생성하며, 생전에 얻은 기연·무구·비술(artifacts)과 상처를 권능에 적극 반영하라. 신전 첫 독백은 충성도(${loyaltyTier})와 방치/개입 이력을 정확히 기억하고 반응하라.\n출력 JSON: {"epithet":"","deathRecord":{"deathAge":${h.age},"deathYear":${ar.dimension.currentYear},"deathScene":"","lastWords":""},"dimensionAftermath":{"aftermathYear":${ar.dimension.currentYear+100},"historicalVerdict":""},"valueTags":["현실주의|이상주의|수호자|학살자|광신|반역자|염세 중 2개"],"authorities":[{"name":"","originEvent":"","effectDescription":"","synergyCondition":""}],"pantheonArrival":{"primeAppearance":"","firstMonologueToGod":""}}`;
+    const prompt=`[Memory Ledger]\n${JSON.stringify({dimension:ar.dimension,heroLedger:h})}\n[engineDirective]\n${JSON.stringify({최종등급:gr.g,칭호:gr.t,L_score:lScore,전투성향:combatStyle,충성도:loyaltyTier,권능개수:gr.au,자생순도:m.pureScore,기적횟수:m.miracleCount})}\n[지시] 권능 배열(authorities)은 정확히 ${gr.au}개를 생성하며, 생전에 얻은 기연·무구·비술(artifacts)과 선대에게 계승한 유산(inheritedLegacies), 상처를 권능에 적극 반영하라. 신전 첫 독백은 충성도(${loyaltyTier})와 방치/개입 이력을 정확히 기억하고 반응하라.\n출력 JSON: {"epithet":"","deathRecord":{"deathAge":${h.age},"deathYear":${ar.dimension.currentYear},"deathScene":"","lastWords":""},"dimensionAftermath":{"aftermathYear":${ar.dimension.currentYear+100},"historicalVerdict":""},"valueTags":["현실주의|이상주의|수호자|학살자|광신|반역자|염세 중 2개"],"authorities":[{"name":"","originEvent":"","effectDescription":"","synergyCondition":""}],"pantheonArrival":{"primeAppearance":"","firstMonologueToGod":""}}`;
     runTx({id:uid('tx'),type:'FINALIZE',isHi:true,validatorKey:'FINALIZE',directive:d,prompt});
   },
   acceptHero(){
@@ -908,16 +1026,39 @@ window.A={
       stats:{POW:h.stats.POW,INT:h.stats.INT,WIL:h.stats.WIL,LEG:clamp(Math.round(d.lScore/32),15,100)},
       pureScore:d.pureScore,loyaltyTier:d.loyaltyTier,valueTags:(pf.valueTags||[]).slice(0,2),
       originDimId:ar.dimension.id,originDimName:ar.dimension.name,authorities:(pf.authorities||[]).slice(0,d.authCount),
-      artifacts:(h.artifacts||[]).slice(),injuryTurns:0,record:{wins:0,losses:0},primeAppearance:pf.pantheonArrival.primeAppearance,
+      artifacts:(h.artifacts||[]).slice(),inheritedLegacies:(h.inheritedLegacies||[]).slice(),
+      injuryTurns:0,record:{wins:0,losses:0},primeAppearance:pf.pantheonArrival.primeAppearance,
       firstMonologue:pf.pantheonArrival.firstMonologueToGod,chronicleSummary:h.keyHistorySummary.slice(-6),
       deathRecord:pf.deathRecord,speechStyle:h.speechStyle,flaw:h.flaw
     };
     S.pantheon.unshift(hero);
     let arch=S.dimensionArchive.find(x=>x.dimId===ar.dimension.id);
-    if(!arch){arch={dimId:ar.dimension.id,name:ar.dimension.name,tier:ar.dimension.tier,eraAndLaw:ar.dimension.eraAndLaw,factions:ar.dimension.dominantFactions||[],heroes:[]};S.dimensionArchive.unshift(arch);}
-    arch.heroes.push({heroId:hero.id,name:hero.name,epithet:hero.epithet,grade:hero.grade,deathAge:pf.deathRecord.deathAge,deathYear:pf.deathRecord.deathYear,aftermath:pf.dimensionAftermath.historicalVerdict,summary:hero.chronicleSummary});
+    if(!arch){
+      arch={
+        dimId:ar.dimension.id,name:ar.dimension.name,tier:ar.dimension.tier,
+        worldGenre:ar.dimension.worldGenre||'판타지 세계',powerSystem:ar.dimension.powerSystem||'고유 이능',
+        calendarName:ar.dimension.calendarName||'역년',culturalTone:ar.dimension.culturalTone||'연대기 문체',
+        eraAndLaw:ar.dimension.eraAndLaw,factions:ar.dimension.dominantFactions||[],
+        latestYear:pf.deathRecord.deathYear||ar.dimension.currentYear,heroes:[],legacies:[]
+      };
+      S.dimensionArchive.unshift(arch);
+    }else{
+      arch.eraAndLaw=ar.dimension.eraAndLaw;
+      arch.latestYear=Math.max(Number(arch.latestYear)||0,Number(pf.deathRecord.deathYear)||ar.dimension.currentYear);
+    }
+    arch.heroes.push({heroId:hero.id,name:hero.name,epithet:hero.epithet,grade:hero.grade,deathAge:pf.deathRecord.deathAge,deathYear:pf.deathRecord.deathYear,aftermath:pf.dimensionAftermath.historicalVerdict,summary:hero.chronicleSummary,inherited:hero.inheritedLegacies});
+    // 이 차원에 유산(계승 가능한 기연/무구/비기) 남기기
+    const newLegs=[];
+    (hero.artifacts||[]).slice(0,2).forEach(aName=>{
+      if(!arch.legacies.some(l=>l.name===aName))newLegs.push({id:uid('leg'),name:aName,type:'유물·기연',fromHeroName:hero.name,fromHeroGrade:hero.grade,originDesc:`${hero.epithet} ${hero.name}이(가) 생전에 사용했던 기연·무구`,claimedBy:null});
+    });
+    if(pf.authorities?.[0]){
+      const au=pf.authorities[0], legName=`${au.name}의 전승`;
+      if(!arch.legacies.some(l=>l.name===legName))newLegs.push({id:uid('leg'),name:legName,type:'비기·전승',fromHeroName:hero.name,fromHeroGrade:hero.grade,originDesc:au.effectDescription,claimedBy:null});
+    }
+    arch.legacies=[...newLegs,...(arch.legacies||[])].slice(0,8);
     setDp(d.dpReward);
-    S.activeRun={phase:'IDLE',dimension:null,candidates:[],hiddenVessel:null,heroLedger:null,metrics:null,turnLogs:[],currentChoices:[],pendingFinalization:null};
+    S.activeRun={phase:'IDLE',dimension:null,candidates:[],hiddenVessel:null,heroLedger:null,metrics:null,availableLegacies:[],turnLogs:[],currentChoices:[],pendingFinalization:null};
     UI.panId=hero.id;UI.tab='pan';
     saveState();render();
   },
@@ -958,7 +1099,7 @@ window.A={
         stats:{POW:clamp(avgStat+(st==='패왕'?8:0),15,100),INT:clamp(avgStat+(st==='책사'?8:0),15,100),WIL:clamp(avgStat+(st==='불굴'?8:0),15,100),LEG:clamp(avgStat,15,100)}};
     });
     const d={tier,aiArchetype:aiObj.id,laws,rosterSpec};
-    const prompt=`[요청] 신격 ${tier}위계의 적대 신(AI 성향:${aiObj.id} - ${aiObj.hint})과 그 적 영령단 ${teamLen}명, 전장 정보를 생성하라.
+    const prompt=`[요청] 신격 ${tier}위계의 적대 신(AI 성향:${aiObj.id} - ${aiObj.hint})과 그 적 영령단 ${teamLen}명, 전장 정보를 생성하라. 각 적 영령은 서로 다른 거대 차원(무협, 판타지, 사이버펑크, 신화, 선협 등) 출신으로 설정하라.
 활성 전장 법칙: ${laws.map(id=>lawInfo(id)?.name).join(', ')||'없음(표준 전장)'}
 영령 명세(변경 금지): ${JSON.stringify(rosterSpec.map(r=>({position:r.position,grade:r.grade,combatStyle:r.combatStyle})))}
 출력 JSON: {"rivalGod":{"name":"","aiArchetype":"${aiObj.id}","philosophy":"","speechStyle":"","tacticalSignature":"","tauntBeforeWar":""},"battlefield":{"name":"","activeLawIds":${JSON.stringify(laws)},"sensoryAtmosphere":""},"enemyRoster":[{"position":"","name":"","epithet":"","originDimensionBrief":"","lifeSummary":"","flawAndScar":"","combatStyle":"","primaryAuthority":{"name":"","effectDescription":""},"scoutIntelSnippet":""}]}`;
@@ -985,10 +1126,10 @@ window.A={
     const enemies=riv.roster.map(e=>Object.assign({},JSON.parse(JSON.stringify(e)),{hp:1,repaired:false,defeated:false}));
     const synergy=calcSynergy(allies,riv.laws);
     S.holyWar.currentWar={rival:riv,laws:riv.laws,allies,enemies,synergy,ai:0,ei:0,round:1,enemyDp:godCfg(riv.tier).eDp,swapped:false,eSwapped:false,lastWinner:null,logs:[],preDialogue:null,finished:false,won:false,conclusion:null};
-    const prompt=`[요청] 성전 출진 직전 신전 대기실에서 아군 영령들이 나누는 짧은 대화(4~5줄)를 생성하라.
+    const prompt=`[요청] 성전 출진 직전 신전 대기실에서 아군 영령들이 나누는 짧은 대화(4~5줄)를 생성하라. 같은 차원 선·후대 영령이나 유산 계승 관계가 있다면 이를 대화에 적극 반영하라.
 적대 신 도발: ${riv.name} — ${riv.tauntBeforeWar}
 팀 관계 판정: ${synergy.type} (${synergy.note})
-아군 영령: ${JSON.stringify(allies.map(a=>({pos:a.pos,name:a.name,epithet:a.epithet,origin:a.originDimName,tags:a.valueTags,loyalty:a.loyaltyTier,speechStyle:a.speechStyle})))}
+아군 영령: ${JSON.stringify(allies.map(a=>({pos:a.pos,name:a.name,epithet:a.epithet,origin:a.originDimName,inherited:a.inheritedLegacies,tags:a.valueTags,loyalty:a.loyaltyTier,speechStyle:a.speechStyle})))}
 출력 JSON: {"tensionMood":"","dialogues":[{"speakerName":"","actionBeat":"","line":""}],"synergyFlavorNote":""}`;
     runTx({id:uid('tx'),type:'PREBATTLE',isHi:true,validatorKey:'PREBATTLE',directive:{allies,synergy},prompt});
   },
@@ -1100,16 +1241,35 @@ function renderObs(){
       return `<button class="sm ${UI.selDimTier===d.tier?'pri':''}" ${lk?'disabled':''} onclick="A.setDimTier(${d.tier})">${d.name} (×${d.m})</button>`;
     }).join('');
     let body=`<div class="panel stack">
-      <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">차원 개방 및 용사 간택</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.exploreDim()">새 차원 탐색</button></div>
+      <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">차원 개방 및 용사 간택</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.exploreDim()">새 차원(세계) 탐색</button></div>
       <div class="row">${dimBtns}</div>
-      <div class="muted">해금된 차원 위계: ${S.god.unlockedDimTier}위계 (성전에서 승리해 신격을 올리면 상위 차원이 열립니다).</div>
+      <div class="muted">각 차원은 독립된 거대 세계(판타지·무협·사이버펑크·헌터·신화·선협 등)로 생성됩니다. 현재 해금: ${S.god.unlockedDimTier}위계.</div>
+      ${S.dimensionArchive.length?`
+        <hr class="hr">
+        <div class="h3" style="margin-top:0">기존 차원 후대로 재진입 (선대 유산 계승)</div>
+        <div class="grid2">${S.dimensionArchive.slice(0,4).map(a=>{
+          const un=(a.legacies||[]).filter(l=>!l.claimedBy).length;
+          return `<div class="card bet">
+            <div><b class="ser">${esc(a.name)}</b> <span class="tag indi">${esc(a.worldGenre)}</span>
+              <div class="muted" style="margin-top:3px">배출 영령 ${a.heroes.length}명 │ 미계승 유산 <b style="color:var(--gold)">${un}개</b></div>
+            </div>
+            <button class="sm indi" ${UI.busy?'disabled':''} onclick="A.reenterDim('${a.dimId}')">후대 재진입</button>
+          </div>`;
+        }).join('')}</div>
+      `:''}
     </div>`;
     if(ar.dimension){
       const dm=ar.dimension;
       body+=`<div class="panel stack" style="margin-top:14px">
-        <div class="bet"><div class="h2" style="margin:0">◆ ${esc(dm.name)}</div><span class="tag gold">${dm.tier}위계 · ${esc(dm.calendarName)} ${dm.startYear}년</span></div>
+        <div class="bet">
+          <div><div class="h2" style="margin:0">◆ ${esc(dm.name)} ${dm.isRevisit?'<span class="tag indi">후대 재진입</span>':''}</div>
+            <div class="row" style="margin-top:5px"><span class="tag gold">${dm.tier}위계 · ${esc(dm.worldGenre)}</span><span class="tag indi">힘의 체계: ${esc(dm.powerSystem)}</span></div>
+          </div>
+          <span class="mono sec">${esc(dm.calendarName)} ${dm.startYear}년</span>
+        </div>
         <div class="prose">${esc(dm.eraAndLaw)}</div>
         <div class="row">${(dm.dominantFactions||[]).map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
+        ${ar.availableLegacies?.length?`<div class="leg-box"><b style="color:#A3B6DB">◆ 이 세계에 잠든 선대 유산 (${ar.availableLegacies.length}개):</b> ${ar.availableLegacies.map(l=>`${esc(l.name)}(${esc(l.fromHeroName)})`).join(' · ')}</div>`:''}
         <div class="h3">신의 직감에 포착된 후보 3인 (1명 선택)</div>
         <div class="grid3">${ar.candidates.map((c,i)=>`<div class="card stack">
           <div class="bet"><b class="ser" style="font-size:16px">${esc(c.name)}</b><span class="tag">${c.age}세 · ${esc(c.gender)}</span></div>
@@ -1136,7 +1296,8 @@ function renderObs(){
     const isWhisper=UI.selIntv==='WHISPER';
     return `<div class="split">
       <div class="panel sticky stack">
-        <div><div class="muted">${esc(dm.name)} · ${esc(dm.calendarName)} ${dm.currentYear}년</div>
+        <div>
+          <div class="muted">${esc(dm.name)} (${esc(dm.worldGenre)}) · ${esc(dm.calendarName)} ${dm.currentYear}년</div>
           <div class="h2" style="margin:2px 0">${esc(h.name)} <span class="mono sec" style="font-size:13px">${h.age}세</span></div>
           <div class="sec">${esc(h.origin)}</div>
         </div>
@@ -1152,6 +1313,7 @@ function renderObs(){
             <span class="tag">의존 ${h.relationToGod.dependency}</span><span class="tag">공포 ${h.relationToGod.fear}</span>
           </div>
         </div>
+        ${h.inheritedLegacies?.length?`<div><div class="h3">계승한 선대 유산</div><div class="row">${h.inheritedLegacies.map(x=>`<span class="tag indi">◆ ${esc(x)}</span>`).join('')}</div></div>`:''}
         ${h.artifacts?.length?`<div><div class="h3">획득 기연 · 무구 · 비술</div><div class="row">${h.artifacts.map(a=>`<span class="tag gold">◆ ${esc(a)}</span>`).join('')}</div></div>`:''}
         <div><div class="h3">신체 상태 및 결함</div>
           <div class="row"><span class="tag ochr">결함: ${esc(h.flaw)}</span>${(h.physicalState||[]).map(p=>`<span class="tag crim">${esc(p)}</span>`).join('')}</div>
@@ -1160,18 +1322,37 @@ function renderObs(){
       </div>
       <div class="panel stack">
         ${last?.crisis&&!isFatalReady?`<div class="banner ${last.crisis.dangerLevel==='치명'||last.crisis.dangerLevel==='높음'?'err':'warn'}"><b>위기 경보 [${esc(last.crisis.dangerLevel)}]</b> — ${esc(last.crisis.dangerContext)}</div>`:''}
-        ${ar.turnLogs.length>1?`<details><summary>이전 연대기 펼치기 (${ar.turnLogs.length-1}턴 기록)</summary><div class="stack" style="margin-top:8px">${ar.turnLogs.slice(0,-1).reverse().map(l=>`<div class="inset"><div class="bet"><b class="ser">${esc(l.title)}</b><span class="mono muted">${l.year}년 (${l.age}세) · ${esc(l.intv)}</span></div><div class="sec" style="margin-top:4px;line-height:1.65">${esc(l.narrative)}</div></div>`).join('')}</div></details>`:''}
+        ${ar.turnLogs.length>1?`<details><summary>이전 연대기 펼치기 (${ar.turnLogs.length-1}턴 기록)</summary><div class="stack" style="margin-top:8px">${ar.turnLogs.slice(0,-1).reverse().map(l=>`<div class="inset stack" style="gap:5px">
+          <div class="bet"><b class="ser">${esc(l.title)}</b><span class="mono muted">${l.year}년 (${l.age}세) · ${esc(l.intv)}</span></div>
+          ${l.intvRep?`<div style="font-size:12px;color:var(--gold)">▪ 개입(${esc(l.intvRep.typeName)}): ${esc(l.intvRep.how)} → ${esc(l.intvRep.result)}</div>`:''}
+          ${l.inherited?`<div style="font-size:12px;color:#A3B6DB">▪ 선대 유산 계승: ${esc(l.inherited.name)} (${esc(l.inherited.fromHeroName)})</div>`:''}
+          <div class="sec" style="line-height:1.65">${esc(l.narrative)}</div>
+        </div>`).join('')}</div></details>`:''}
         <div class="bet">
           <div>${last.theme?`<span class="tag indi">${esc(last.theme)}</span> `:''}<span class="tag">${esc(last.decision||last.choice||'')}</span></div>
           <span class="mono muted">${last.year}년 · ${last.age}세 ${last.dpGain?`(+${last.dpGain} DP)`:''}</span>
         </div>
         <div class="h2" style="margin:2px 0">◆ ${esc(last.title)}</div>
-        ${last.artifact?`<div class="banner info" style="margin:4px 0"><b>기연 획득:</b> ${esc(last.artifact)}</div>`:''}
+
+        ${last.intvRep?`<div class="intv-box stack" style="gap:5px">
+          <div class="bet"><b style="color:var(--gold)">◆ 신적 개입 기록 — ${esc(last.intvRep.typeName)}</b><span class="mono muted" style="font-size:11.5px">${esc(last.intvRep.mech)}</span></div>
+          ${last.intvRep.userNote?`<div class="muted">지시: "${esc(last.intvRep.userNote)}"</div>`:''}
+          <div class="sec"><b style="color:var(--t-pri)">개입 방식:</b> ${esc(last.intvRep.how)}</div>
+          <div class="sec"><b style="color:var(--t-pri)">개입 결과:</b> ${esc(last.intvRep.result)}</div>
+        </div>`:''}
+
+        ${last.inherited?`<div class="leg-box stack" style="gap:4px">
+          <b style="color:#A3B6DB">◆ 선대 유산 계승: ${esc(last.inherited.name)} (선대 ${esc(last.inherited.fromHeroName)} · ${last.inherited.fromHeroGrade}급)</b>
+          <div class="ser" style="font-size:14px;line-height:1.7">${esc(last.inherited.story)}</div>
+          <div class="mono muted" style="font-size:11.5px">보너스 적용: POW +5 / INT +5 / WIL +5 / 역사 업적 +55</div>
+        </div>`:''}
+
+        ${last.artifact?`<div class="banner info" style="margin:2px 0"><b>새 기연·무구 획득:</b> ${esc(last.artifact)}</div>`:''}
         <div class="prose">${esc(last.narrative)}</div>
         <div class="quote"><small>${esc(h.name)}의 독백</small>${esc(last.monologue)}</div>
         <div class="muted">▪ 신에 대한 인식: ${esc(h.relationToGod.attitudeSummary)}</div>
         <hr class="hr">
-        ${isFatalReady?`<div class="inset stack"><div class="h2" style="color:var(--crim)">임종의 순간이 도래했습니다.</div><div class="sec">생애 업적과 자생 순도, 획득한 기연을 정산해 전설 등급과 고유 권능을 확정합니다.</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.triggerFinalize()">임종 및 전설화 정산 진행</button></div>`:`
+        ${isFatalReady?`<div class="inset stack"><div class="h2" style="color:var(--crim)">임종의 순간이 도래했습니다.</div><div class="sec">생애 업적과 자생 순도, 획득한 기연을 정산해 전설 등급을 확정하고 이 세계에 후대가 계승할 유산을 남깁니다.</div><button class="pri" ${UI.busy?'disabled':''} onclick="A.triggerFinalize()">임종 및 전설화 정산 진행</button></div>`:`
           <div class="inset stack">
             <div class="bet">
               <div><b style="color:var(--gold)">${UI.selIntv==='IDLE'?'방치 관측 모드 (용사 자율 행동)':`신적 개입 준비: ${selIntvObj.name}`}</b>
@@ -1200,6 +1381,8 @@ function renderObs(){
                 <div class="muted" style="margin-top:4px;font-size:11.5px;line-height:1.45">${v.desc}</div>
               </div>`;
             }).join('')}</div>
+            ${UI.selIntv!=='IDLE'?`<div class="inset"><label class="sec">구체적 개입 지시 (선택사항 — 비워두면 AI가 상황에 맞게 연출)</label>
+              <input style="margin-top:5px" placeholder="예: 벼랑 아래 숨겨진 동굴로 발을 헛디디게 해 고대 비급을 발견하게 한다" value="${esc(UI.intvNote)}" oninput="A.setIntvNote(this.value)"></div>`:''}
           `:''}
         `}
       </div>
@@ -1228,7 +1411,7 @@ function renderObs(){
         <div class="quote"><small>신전 첫 독백</small>${esc(pf.pantheonArrival.firstMonologueToGod)}</div>
       </div>
     </div>
-    <div class="row" style="justify-content:flex-end"><button class="pri" onclick="A.acceptHero()">신전으로 영접 (+${d.dpReward} DP 정산)</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="pri" onclick="A.acceptHero()">신전으로 영접 (+${d.dpReward} DP · 유산 차원 보관)</button></div>
   </div>`;
 }
 
@@ -1245,6 +1428,7 @@ function renderPanDetail(){
       <div class="inset mono" style="font-size:13px">POW ${h.stats.POW} │ INT ${h.stats.INT}<br>WIL ${h.stats.WIL} │ LEG ${h.stats.LEG}</div>
       <div class="inset sec">출신 차원: <b>${esc(h.originDimName||'미상')}</b><br>전설 점수: <span class="mono">${h.lScore}</span></div>
     </div>
+    ${h.inheritedLegacies?.length?`<div><div class="h3">계승한 선대 유산</div><div class="row">${h.inheritedLegacies.map(x=>`<span class="tag indi">◆ ${esc(x)}</span>`).join('')}</div></div>`:''}
     ${h.artifacts?.length?`<div><div class="h3">생전 기연 · 무구</div><div class="row">${h.artifacts.map(a=>`<span class="tag gold">◆ ${esc(a)}</span>`).join('')}</div></div>`:''}
     <div><div class="h3">고유 권능</div><div class="stack">${h.authorities.map(a=>`<div class="card"><b class="ser" style="color:var(--gold)">${esc(a.name)}</b> <span class="muted">— ${esc(a.originEvent)}</span><div class="sec" style="margin-top:4px">${esc(a.effectDescription)}</div><div class="muted" style="margin-top:2px">시너지: ${esc(a.synergyCondition)}</div></div>`).join('')}</div></div>
     <div><div class="h3">생애 요약</div><div class="inset stack" style="gap:4px;font-size:12.5px">${(h.chronicleSummary||[]).map(s=>`<div>▪ ${esc(s)}</div>`).join('')}</div></div>
@@ -1419,11 +1603,23 @@ function renderChrDetail(){
   const a=S.dimensionArchive.find(x=>x.dimId===UI.chrId);
   if(!a)return `<div class="muted">좌측에서 차원을 선택해 역사를 열람하세요.</div>`;
   return `<div class="stack">
-    <div class="bet"><div class="h1" style="margin:0;border:none;padding:0">${esc(a.name)}</div><span class="tag gold">${a.tier}위계</span></div>
+    <div class="bet">
+      <div><div class="h1" style="margin:0;border:none;padding:0">${esc(a.name)}</div>
+        <div class="row" style="margin-top:4px"><span class="tag gold">${a.tier}위계 · ${esc(a.worldGenre)}</span><span class="tag indi">힘의 체계: ${esc(a.powerSystem)}</span></div>
+      </div>
+      <button class="pri sm" ${UI.busy?'disabled':''} onclick="A.reenterDim('${a.dimId}')">이 차원의 후대로 재진입</button>
+    </div>
     <div class="prose">${esc(a.eraAndLaw)}</div>
-    <div class="h3">배출된 영령과 사후 100년 기록</div>
+    ${a.legacies?.length?`<div><div class="h3">이 차원에 남은 계승 유산 (${a.legacies.length})</div><div class="stack" style="gap:6px">${a.legacies.map(l=>`<div class="inset bet">
+      <div><b style="color:var(--gold)">◆ ${esc(l.name)}</b> <span class="tag">${esc(l.type)}</span> <span class="muted">(${esc(l.fromHeroName)} · ${l.fromHeroGrade}급)</span>
+        <div class="sec" style="font-size:12px;margin-top:2px">${esc(l.originDesc)}</div>
+      </div>
+      ${l.claimedBy?`<span class="tag verd">${esc(l.claimedBy)} 계승 완료</span>`:'<span class="tag indi">미계승</span>'}
+    </div>`).join('')}</div></div>`:''}
+    <div class="h3">배출된 영령과 사후 100년 기록 (${a.heroes.length}명)</div>
     ${a.heroes.map(h=>`<div class="card stack">
       <div class="bet"><div><span class="g-badge g-${h.grade}">${h.grade}</span> <b class="ser">${esc(h.name)}</b> <span class="sec">${esc(h.epithet)}</span></div><span class="mono muted">${h.deathYear}년 · 향년 ${h.deathAge}세</span></div>
+      ${h.inherited?.length?`<div class="row">${h.inherited.map(x=>`<span class="tag indi">계승: ${esc(x)}</span>`).join('')}</div>`:''}
       <div class="prose" style="font-size:14.5px">${esc(h.aftermath)}</div>
       <details><summary>생애 연표 (${h.summary.length}줄)</summary><div class="sec" style="margin-top:6px">${h.summary.map(s=>`<div>▪ ${esc(s)}</div>`).join('')}</div></details>
     </div>`).join('')}
@@ -1433,18 +1629,21 @@ function renderChrDetail(){
 function renderChr(){
   let list=[...S.dimensionArchive];
   if(UI.chrF.t!=='ALL')list=list.filter(x=>String(x.tier)===UI.chrF.t);
-  if(UI.chrF.q.trim()){const q=UI.chrF.q.trim();list=list.filter(x=>x.name.includes(q)||x.heroes.some(h=>h.name.includes(q)));}
+  if(UI.chrF.q.trim()){const q=UI.chrF.q.trim();list=list.filter(x=>x.name.includes(q)||x.worldGenre.includes(q)||x.heroes.some(h=>h.name.includes(q)));}
   if(!UI.chrId&&list[0])UI.chrId=list[0].dimId;
   return `<div class="stack">
     <div class="panel row">
       <select style="width:auto" onchange="A.chrFilter('t',this.value)"><option value="ALL">전체 위계</option>${DIM_TIERS.map(d=>`<option value="${d.tier}" ${UI.chrF.t===String(d.tier)?'selected':''}>${d.name}</option>`).join('')}</select>
-      <input style="max-width:260px" placeholder="차원명 또는 영령명 검색..." value="${esc(UI.chrF.q)}" oninput="A.chrFilter('q',this.value)">
+      <input style="max-width:260px" placeholder="세계명, 장르, 영령명 검색..." value="${esc(UI.chrF.q)}" oninput="A.chrFilter('q',this.value)">
     </div>
     <div class="split">
-      <div id="chr-list" class="panel scroll-list stack">${list.length?list.map(d=>`<div class="card click ${UI.chrId===d.dimId?'sel':''}" data-id="${d.dimId}" onclick="A.chrSelect('${d.dimId}')">
-        <div class="bet"><b class="ser">${esc(d.name)}</b><span class="tag gold">${d.tier}위계</span></div>
-        <div class="muted" style="margin-top:4px">배출 영령 ${d.heroes.length}명 · 대표: ${esc(d.heroes[0]?.name||'-')} (${d.heroes[0]?.grade||'-'})</div>
-      </div>`).join(''):'<div class="muted">기록된 차원 역사가 아직 없습니다.</div>'}</div>
+      <div id="chr-list" class="panel scroll-list stack">${list.length?list.map(d=>{
+        const un=(d.legacies||[]).filter(l=>!l.claimedBy).length;
+        return `<div class="card click ${UI.chrId===d.dimId?'sel':''}" data-id="${d.dimId}" onclick="A.chrSelect('${d.dimId}')">
+          <div class="bet"><b class="ser">${esc(d.name)}</b><span class="tag gold">${d.tier}위계</span></div>
+          <div class="row" style="margin-top:4px"><span class="tag indi">${esc(d.worldGenre)}</span><span class="muted">영령 ${d.heroes.length}명 · 유산 ${un}개</span></div>
+        </div>`;
+      }).join(''):'<div class="muted">기록된 차원 역사가 아직 없습니다.</div>'}</div>
       <div id="chr-detail" class="panel">${renderChrDetail()}</div>
     </div>
   </div>`;
