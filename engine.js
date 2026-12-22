@@ -8,9 +8,6 @@ import {
 } from './data.js';
 import { createEmptyRun } from './api.js';
 
-/* =========================================================
- * 1. Core Helpers & Lookups
- * ========================================================= */
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
 export const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -82,9 +79,6 @@ export function getCrossoverPool(S, curDimId) {
   return out.slice(0, 24);
 }
 
-/* =========================================================
- * 2. Transparency: Power, Threat, Lethality, Artifacts
- * ========================================================= */
 export function getActiveArtifactSummary(hero) {
   const arts = (hero?.artifacts || []).filter(a => !a.used);
   const weapons = arts.filter(a => a.type === 'WEAPON');
@@ -255,9 +249,6 @@ export function getPredictedThreat(S, isCrisis = false) {
   };
 }
 
-/* =========================================================
- * 3. Exploration, Re-entry, Candidate & Blessing
- * ========================================================= */
 function rollGenre(S, tier, sel) {
   if (sel && sel !== 'RANDOM') {
     const found = WORLD_GENRES.find(g => g.name === sel);
@@ -415,9 +406,6 @@ function defaultChoices() {
   ];
 }
 
-/* =========================================================
- * 4. Observing Actions: Mentors, Baits, Trials, Elixirs, Turn
- * ========================================================= */
 export function assignSpiritMentor(S, heroId) {
   const ar = S.activeRun;
   if (ar.phase !== 'OBSERVING') return { ok: false, msg: '관측 중이 아닙니다.' };
@@ -517,12 +505,10 @@ export function prepareTurnOrCrossroads(S, opts) {
     ? { id: 'WORLD_CRISIS', name: '최종 위기 결전', hint: `차원 최종 위기 [${wc.name}]와 정면 격돌한다.` }
     : rollTheme(m.lastThemeId, intvId, tObj, ar.activeBait, ar.blessing);
 
-  // 1. Stat Check & Crit Roll (Life in Adventure style)
   const threat = getPredictedThreat(S, isCrisis);
   const checkRoll = Math.random() * 100;
   const checkGrade = checkRoll < 6 ? 'CRIT_OK' : checkRoll > 94 ? 'CRIT_FAIL' : (checkRoll < (threat?.winPct || 55) ? 'OK' : 'FAIL');
 
-  // 2. Active Artifact Trigger Selection
   const artSum = getActiveArtifactSummary(h);
   let usedWeapon = null, usedManual = null, autoElixir = null;
   if (artSum.weapons.length && (isCrisis || theme.id === 'HUNT' || theme.id === 'BATTLEFIELD' || Math.random() < 0.45)) {
@@ -531,7 +517,6 @@ export function prepareTurnOrCrossroads(S, opts) {
     usedWeapon = artSum.relics[0];
   }
 
-  // 3. Breakthrough Roll
   const bkInfo = calcBreakthroughInfo(S, theme.id, intvId);
   let bkRes = '', bkRollVal = 0;
   if (bkInfo.can) {
@@ -540,7 +525,6 @@ export function prepareTurnOrCrossroads(S, opts) {
     if (artSum.manuals.length) usedManual = artSum.manuals[0];
   }
 
-  // 4. 3-Stage Crisis Roll
   let criRes = '', criStage = 0, criStageName = '', criWinP = 0, criRollVal = 0, criDeathP = 0;
   if (isCrisis && wc && !wc.resolved && !wc.ruined) {
     const ci = getCrisisStageInfo(dm);
@@ -555,7 +539,6 @@ export function prepareTurnOrCrossroads(S, opts) {
     else { criRes = 'FAIL'; criDeathP = 0.70; }
   }
 
-  // 5. Lethality Check & Elixir Auto-Save / Crossroads Interception
   const riskInfo = calcDeathRiskBreakdown(S, { intvId, choice: ch, isLeap: actualLeap, isCrisis });
   const bkDeathAdd = bkRes === 'FAIL' ? (REALM_FAIL_PEN[h.realmIdx + 1]?.deathAdd || 0) : 0;
   const effDeathP = clamp((riskInfo.totalPct / 100) + bkDeathAdd, 0.02, 0.94);
@@ -566,13 +549,11 @@ export function prepareTurnOrCrossroads(S, opts) {
     (m.turnCount >= 2 && Math.random() < effDeathP)
   );
 
-  // Auto-consume Elixir to survive fatal blow (unless natural old age >= 82)
   if (wouldDie && newAge < 82 && artSum.elixirs.length) {
     autoElixir = artSum.elixirs[0];
     wouldDie = false;
   }
 
-  // Build Judge Preview for UI animation during API wait
   let judgePreview = null;
   if (criRes) {
     judgePreview = { title: `최종 위기 ${criStageName}`, chance: Math.round(criWinP * 100), rolled: Math.round(criRollVal * 100), success: criRes === 'WIN', tag: criRes === 'WIN' ? '단계 돌파' : criRes === 'PARTIAL' ? '분전 패퇴' : '압도적 완패' };
@@ -593,7 +574,6 @@ export function prepareTurnOrCrossroads(S, opts) {
     riskPct: riskInfo.totalPct, judgePreview, isFatal: false, usedPossess: false, usedCrossroadsMiracle: false
   };
 
-  // Trigger '생사의 기로' Crossroads Popup if fatal and not forced natural death at 82+
   if (wouldDie && newAge < 82) {
     const mirCost = getInterventionCost(S, 'MIRACLE');
     const cause = criRes ? `${criStageName} 격전 중 치명상` : bkRes === 'FAIL' ? `${bkInfo.nextName} 돌파 반동(주화입마)` : `${theme.name} 도중 절체절명의 위기`;
@@ -639,7 +619,6 @@ function finalizeTurnTxFromDraft(S, d) {
   const sm = ar.spiritMentorId ? S.pantheon.find(x => x.id === ar.spiritMentorId) : null;
   const bl = ar.blessing;
 
-  // Mentor, Schism, Limit Break, Legacy, Artifact, Rival, Arc, Org rolls
   const spawnMentor = !d.isFatal && !bl?.eff?.noMentor && !ar.worldMentor && m.turnCount >= 1 && m.turnCount <= 6 && h.realmIdx <= 3 && Math.random() < (d.intvId === 'FATE' ? 0.45 : 0.15);
   const gradMentor = !d.isFatal && Boolean(ar.worldMentor && ar.worldMentor.turnsLeft <= 1);
   const gradType = gradMentor ? pick(['노환 별세', '원수 복수', '스승 타락 · 청출어람']) : '';
@@ -647,7 +626,6 @@ function finalizeTurnTxFromDraft(S, d) {
   const smClash = sm && (['적대', '불신'].includes(sm.loyaltyTier) || (sm.valueTags?.includes('수호자') && ['피에 굶주린 전투광', '냉혹한 야심가'].includes(h.personality?.temp)));
   const schism = !d.isFatal && smClash && Math.random() < 0.18;
 
-  // Limit Break (Fear or Dependency >= 80 -> 70% Darken / 30% Awaken)
   let limitBreak = '';
   if (!d.isFatal && !m.limitBreakTriggered && (h.relationToGod.fear >= 80 || h.relationToGod.dependency >= 80)) {
     const awakenP = bl?.eff?.awakenP || 0.30;
@@ -727,11 +705,8 @@ function finalizeTurnTxFromDraft(S, d) {
   return { id: uid('tx'), type: 'TURN', isHigh: false, validatorKey: 'TURN', directive: fullD, prompt };
 }
 
-/* =========================================================
- * 5. Finalization & Pantheon Enrollment
- * ========================================================= */
 export function buildFinalizeTx(S) {
-  const ar = S.activeRun, h = ar.heroLedger, m = ar.metrics, dm = ar.dimension, dt = dimCfg(dm.tier), doc = calcDoc(S);
+  const ar = S.activeRun, h = ar.heroLedger, m = ar.metrics, dm = ar.dimension, dt = dimCfg(dm.tier), doc = calcDoctrine(S);
   const pureCap = ar.blessing?.eff?.pureCap || 1.55;
   const effPure = clamp(Math.round((m.pureScore + (doc.id === 'OBS' ? 0.05 : 0)) * 100) / 100, 0.50, pureCap);
   const mDim = dt.m + (dm.fate === 'RUINED' ? 0.3 : 0);
@@ -844,9 +819,6 @@ export function acceptHeroToPantheon(S) {
   return { ok: true, hero };
 }
 
-/* =========================================================
- * 6. Pantheon Soul Forge, Healing, Chat & Spar
- * ========================================================= */
 export function forgeAbsorbHero(S, sacrificeId, targetId, statKey = 'POW') {
   if (sacrificeId === targetId) return { ok: false, msg: '같은 영령을 선택할 수 없습니다.' };
   if (isSpiritBusy(S, sacrificeId)) return { ok: false, msg: '수호령 파견 중인 영령은 바칠 수 없습니다.' };
@@ -928,9 +900,6 @@ export function buildPantheonSparTx(S, idA, idB) {
   return { id: uid('tx'), type: 'PAN_SPAR', isHigh: false, validatorKey: 'PAN_SPAR', directive: { a, b, win, cA: cA.cp, cB: cB.cp }, prompt };
 }
 
-/* =========================================================
- * 7. Holy War: Combat Math, 4-Triggers, 3-Tactics, AI
- * ========================================================= */
 export function heroBaseCp(h, w = [0.35, 0.25, 0.20, 0.20]) {
   const k = gradeInfo(h.grade).k, s = h.stats;
   return (w[0] * s.POW + w[1] * s.INT + w[2] * s.WIL + w[3] * s.LEG) * k;
@@ -1014,7 +983,7 @@ export function calcFighterCp(S, f, opp, posIdx, teamLen, syn, laws, dpBet, opts
   let divB = Math.min(divCap, 0.015 * Math.sqrt(Math.max(0, dpBet)));
   if (isLast && posName === '대장') divB *= 1.2;
   if (isAlly && hasPower(S, 'OVERCLOCK')) divB *= 1.15;
-  if (!isAlly && oppTactic === 'COUNTER') divB *= 0.50; // Ally Counter tactic halves enemy divine blessing!
+  if (!isAlly && oppTactic === 'COUNTER') divB *= 0.50;
 
   let mLaw = 1.0;
   if (laws.includes('LAW_BLOOD'))       { if (f.combatStyle === '패왕') mLaw *= 1.08; if (f.combatStyle === '책사') mLaw *= 0.94; }
@@ -1026,7 +995,6 @@ export function calcFighterCp(S, f, opp, posIdx, teamLen, syn, laws, dpBet, opts
   if (laws.includes('LAW_COLOSSEUM') && syn.type === '심각한 불화') mLaw *= 1.05;
   mLaw = clamp(mLaw, 0.80, 1.25);
 
-  // 4-Timing Authority Triggers
   const myTrigs = fighterTriggers(S, f);
   const oppTrigs = fighterTriggers(S, opp);
   const trigNotes = [];
@@ -1102,7 +1070,6 @@ export function buildScoutTx(S, mode = 'normal') {
   else if (tier === 4 || tier === 5) { const p = shuffle(BATTLEFIELD_LAWS.slice(0, 7)); laws.push(p[0].id, p[1].id); }
   else if (tier === 6) laws.push('LAW_MIRROR', pick(BATTLEFIELD_LAWS.slice(0, 7)).id);
 
-  // Dynamic Floor Scaling
   const topN = S.pantheon.slice().sort((a, b) => heroBaseCp(b) - heroBaseCp(a)).slice(0, tLen);
   const pTop = topN.length ? topN.reduce((s, h) => s + heroBaseCp(h), 0) / topN.length : 0;
   const dynAdd = pTop > gc.eCp[1] * 1.10 ? Math.min(gc.eCp[1] * 0.45, (pTop - gc.eCp[1]) * 0.55) : 0;
@@ -1263,9 +1230,6 @@ export function buildConcludeWarTx(S) {
   return { id: uid('tx'), type: 'CONCLUDE', isHigh: true, validatorKey: 'CONCLUDE', directive: { won: w.won, allies: w.allies, stolenPow, isFinal: w.rival.isFinal }, prompt };
 }
 
-/* =========================================================
- * 8. Validators, Compact Fallback & Transaction Commit
- * ========================================================= */
 export const VALIDATORS = {
   EXPLORE:   o => o?.dimension?.name && Array.isArray(o?.candidates) && o.candidates.length === 3,
   TURN:      o => o?.turnTitle && o?.chronicleNarrative && o?.stateMutations,
@@ -1373,7 +1337,7 @@ export function commitTransaction(S, tx, res) {
     dim.realmStages = realms; dim.realmFeats = feats; dim.worldCrisis = wc;
     if (re) { dim.id = re.dimId; dim.currentYear = d.startYear; dim.startYear = d.startYear; dim.tier = re.tier; }
     if (d.useFree && S.god.freeReroll > 0) S.god.freeReroll--;
-    const availLegacies = re ? (re.legacies || []).filter(l => !l.claimedBy).map(l => ({ ...l })) : [];
+    const availableLegacies = re ? (re.legacies || []).filter(l => !l.claimedBy).map(l => ({ ...l })) : [];
     const candidates = res.candidates.slice(0, 3).map((c, i) => ({ ...c, hiddenVessel: d.vessels[i], personality: d.pers[i] }));
 
     S.activeRun = {
@@ -1402,14 +1366,12 @@ export function commitTransaction(S, tx, res) {
     if (d.usedPossess) ar.possessUsed = true;
     m.lastThemeId = d.theme.id;
 
-    // DP Income + Golden Age Tribute
     const iMul = [1, 1, 1.25, 1.5, 2][Math.min(4, m.consecutiveIdleTurns)] * (doc.id === 'OBS' ? 1.2 : 1);
     const baseG = Math.round(12 * (d.intvId === 'IDLE' ? iMul : 1) * (d.isLeap ? 1.5 : 1));
     const fG = Math.floor((h.stats.influence || 0) * (h.relationToGod.faith || 0) * 0.008 * (doc.id === 'SAV' ? 1.25 : 1));
     const trib = S.dimensionArchive.filter(a => a.fate === 'GOLDEN' && a.dimId !== dm.id).reduce((s, a) => s + a.tier * 4, 0);
     fx.dpDiff += applyDp(S, baseG + fG + trib);
 
-    // Purity
     const intv = INTERVENTIONS.find(x => x.id === d.intvId) || INTERVENTIONS[0];
     const pBef = m.pureScore;
     const pCap = m.miracleCount >= 2 ? 0.90 : (bl?.eff?.pureCap || 1.50);
@@ -1417,7 +1379,6 @@ export function commitTransaction(S, tx, res) {
     const pDel = (d.usedPossess ? 0 : intv.pure) + (sm ? -0.02 : 0) + (trialObj && !d.isFatal ? trialObj.pure : 0);
     m.pureScore = clamp(Math.round((m.pureScore + pDel) * 100) / 100, 0.50, pCap);
 
-    // Relation to God
     const r = h.relationToGod, att = h.personality?.godAtt, rCh = [];
     if (d.intvId === 'IDLE') { r.faith = clamp(r.faith + (att === '무심형' ? 3 : att === '맹신형' ? -6 : -2), 0, 100); r.autonomy = clamp(r.autonomy + (att === '경쟁형' ? 9 : 5), 0, 100); }
     if (d.intvId === 'WHISPER') { r.faith = clamp(r.faith + (att === '경계형' ? -2 : 3), 0, 100); rCh.push('신앙' + (att === '경계형' ? '-2' : '+3')); }
@@ -1428,7 +1389,6 @@ export function commitTransaction(S, tx, res) {
     if (d.intvId === 'DROP_ART') { r.faith = clamp(r.faith + 12, 0, 100); rCh.push('신앙+12'); }
     r.attitudeSummary = res.godPerceptionUpdate || r.attitudeSummary;
 
-    // Stat Growth (Clamped, Soft-Capped, Aging, Trial/Crit/Blessing/Mentor)
     const sd = res.stateMutations.statDeltas || {};
     const cap = Math.min(100, dt.cap + (smT ? smT.cap : 0));
     const critMul = d.checkGrade === 'CRIT_OK' ? 1.35 : d.checkGrade === 'CRIT_FAIL' ? 0.6 : 1.0;
@@ -1464,7 +1424,6 @@ export function commitTransaction(S, tx, res) {
     if (d.usedWeapon) receipt.push({ txt: `무구 발동: ${d.usedWeapon.name}`, cls: 'gold' });
     if (d.usedManual) receipt.push({ txt: `비급 활용: ${d.usedManual.name}`, cls: 'indi' });
 
-    // Auto-Elixir save
     let elixirEv = '';
     if (d.autoElixir) {
       const ref = h.artifacts.find(a => a.id === d.autoElixir.id);
@@ -1474,7 +1433,6 @@ export function commitTransaction(S, tx, res) {
       fx.stamp = { text: '영약 구명', cls: 'verd' }; fx.sound = 'miracle';
     }
 
-    // Crossover Drop
     if (d.dropArt && !d.isFatal) {
       const artObj = { id: uid('art'), name: `[이계] ${d.dropArt.name}`, type: d.dropArt.type || 'RELIC', effectDesc: `${d.dropArt.from}에서 투하된 이계 유물`, costNote: '', used: false };
       h.artifacts.push(artObj);
@@ -1484,7 +1442,6 @@ export function commitTransaction(S, tx, res) {
       receipt.push({ txt: `이계 유물 투하`, cls: 'indi' });
     }
 
-    // Legacy Inheritance
     let inh = null;
     if (d.tLeg && !d.isFatal) {
       inh = { name: d.tLeg.name, from: d.tLeg.fromHeroName, grade: d.tLeg.fromHeroGrade, story: res.inheritedLegacyStory || `선대 ${d.tLeg.fromHeroName}의 유산 계승.` };
@@ -1499,7 +1456,6 @@ export function commitTransaction(S, tx, res) {
       fx.stamp = { text: '선대 유산 계승', cls: 'gold' }; fx.sound = 'stamp';
     }
 
-    // World Mentor & Schism
     let wmEv = '';
     if (ar.worldMentor) {
       ar.worldMentor.turnsLeft--;
@@ -1527,7 +1483,6 @@ export function commitTransaction(S, tx, res) {
       receipt.push({ txt: '수호령 결별', cls: 'neg' });
     }
 
-    // Breakthrough Resolution & Move Evolution
     let bkEv = '';
     if (d.bkRes === 'OK') {
       const oldRealm = dm.realmStages[h.realmIdx];
@@ -1560,7 +1515,6 @@ export function commitTransaction(S, tx, res) {
       receipt.push({ txt: `주력기 진화: ${h.signatureMove.name}`, cls: 'gold' });
     }
 
-    // Limit Break (Darken / Awaken)
     let lbEv = '';
     if (d.limitBreak && !d.isFatal) {
       m.limitBreakTriggered = true;
@@ -1580,7 +1534,6 @@ export function commitTransaction(S, tx, res) {
       }
     }
 
-    // 3-Stage Crisis & Erosion Clock
     let criEv = null;
     const wc = dm.worldCrisis;
     if (wc && !wc.resolved && !wc.ruined) {
@@ -1617,7 +1570,6 @@ export function commitTransaction(S, tx, res) {
       }
     }
 
-    // New Functional Artifact
     let newArt = null;
     if (d.allowArt && !d.isFatal && res.newArtifact?.name) {
       const na = res.newArtifact;
@@ -1631,7 +1583,6 @@ export function commitTransaction(S, tx, res) {
       if (!fx.stamp) { fx.stamp = { text: '기연 획득', cls: 'gold' }; fx.sound = 'stamp'; }
     }
 
-    // Arc Shift, Org Founding, Rival God Hero Intrusion
     let arcEv = '';
     if (d.newArc && !d.isFatal) {
       h.personality.temp = d.newArc;
@@ -1659,7 +1610,6 @@ export function commitTransaction(S, tx, res) {
       receipt.push({ txt: `타 신 용사 격퇴(첩보 획득)`, cls: 'neg' });
     }
 
-    // Finalize turn deltas & receipt
     const statDiffs = {
       POW: h.stats.POW - prevStats.POW,
       INT: h.stats.INT - prevStats.INT,
