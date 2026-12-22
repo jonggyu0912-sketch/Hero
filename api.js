@@ -48,12 +48,12 @@ export function getActiveModel(cfg, isHigh = false) {
 }
 
 /* =========================================================
- * 2. Game State Persistence & Migration
+ * 2. Game State Persistence & Legacy Save Migration
  * ========================================================= */
 export function createDefaultState() {
   const now = new Date().toISOString();
   return {
-    schemaVersion: '4.0.0',
+    schemaVersion: '4.0.1',
     meta: { createdAt: now, updatedAt: now, totalRuns: 0, apiCallCount: 0 },
     god: {
       tier: 1, xp: 0, dp: 120, maxDp: 300,
@@ -73,7 +73,7 @@ export function createDefaultState() {
 
 export function createEmptyRun() {
   return {
-    phase: 'IDLE', // IDLE | SELECTING | BLESSING | OBSERVING | FINALIZING
+    phase: 'IDLE',
     dimension: null,
     candidates: [],
     selectedCandidateIdx: null,
@@ -122,6 +122,46 @@ function normalizeArtifact(item, idx = 0) {
   }, item);
 }
 
+function normalizeFinalization(pf, ar) {
+  if (!pf || typeof pf !== 'object' || pf.ready) return pf;
+  const m = pf.meta || {};
+  const h = ar.heroLedger;
+  const dm = ar.dimension;
+  const met = ar.metrics;
+
+  const meta = {
+    heroName:    m.heroName ?? m.hName ?? h?.name ?? '무명 용사',
+    dimName:     m.dimName ?? dm?.name ?? '미상 차원',
+    age:         Number(m.age ?? pf.deathRecord?.deathAge ?? h?.age ?? 50),
+    year:        Number(m.year ?? m.yr ?? pf.deathRecord?.deathYear ?? dm?.currentYear ?? 1000),
+    lScore:      Number(m.lScore ?? m.lSc ?? 500),
+    grade:       m.grade ?? m.g ?? 'C',
+    gradeTitle:  m.gradeTitle ?? m.gT ?? m.gt ?? '호걸',
+    authCount:   Number(m.authCount ?? m.auC ?? m.auCnt ?? (pf.authorities?.length || 1)),
+    dpReward:    Number(m.dpReward ?? m.dpR ?? 110),
+    combatStyle: m.combatStyle ?? m.st ?? m.cSt ?? '불굴',
+    loyalty:     m.loyalty ?? m.loy ?? m.loyaltyTier ?? '계약',
+    histImpact:  Number(m.histImpact ?? m.imp ?? met?.histImpact ?? 300),
+    mDim:        Number(m.mDim ?? 1.0),
+    effPure:     Number(m.effPure ?? m.effP ?? m.pureScore ?? m.pure ?? met?.pureScore ?? 1.0),
+    bEnd:        Number(m.bEnd ?? 60),
+    realmName:   m.realmName ?? m.rN ?? m.rNm ?? dm?.realmStages?.[h?.realmIdx || 0] ?? '-',
+    worldRank:   m.worldRank ?? '일국의 강자',
+    triggers:    Array.isArray(m.triggers) && m.triggers.length ? m.triggers : ['OPEN', 'DYING', 'INHERIT', 'LAST_STAND']
+  };
+
+  return {
+    ...pf,
+    meta,
+    epithet: pf.epithet || `${meta.dimName}의 영웅`,
+    deathRecord: Object.assign({ deathAge: meta.age, deathYear: meta.year, deathScene: '', lastWords: '' }, pf.deathRecord || {}),
+    dimensionAftermath: Object.assign({ aftermathYear: meta.year + 100, historicalVerdict: '' }, pf.dimensionAftermath || {}),
+    pantheonArrival: Object.assign({ primeAppearance: '', firstMonologueToGod: '' }, pf.pantheonArrival || {}),
+    valueTags: Array.isArray(pf.valueTags) ? pf.valueTags : [],
+    authorities: Array.isArray(pf.authorities) ? pf.authorities : []
+  };
+}
+
 export function sanitizeState(raw) {
   const base = createDefaultState();
   if (!raw || typeof raw !== 'object') return base;
@@ -138,7 +178,32 @@ export function sanitizeState(raw) {
 
   s.activeRun = Object.assign(createEmptyRun(), raw.activeRun || {});
   if (!Array.isArray(s.activeRun.availableLegacies)) s.activeRun.availableLegacies = [];
-  if (!Array.isArray(s.activeRun.turnLogs)) s.activeRun.turnLogs = [];
+
+  s.activeRun.turnLogs = (Array.isArray(s.activeRun.turnLogs) ? s.activeRun.turnLogs : []).map(l => {
+    const out = {
+      ...l,
+      nar: l.nar ?? l.narrative ?? '',
+      mono: l.mono ?? l.monologue ?? '',
+      year: Number(l.year ?? l.yr ?? 1000),
+      dpGain: Number(l.dpGain ?? l.dpG ?? 0),
+      dec: l.dec ?? l.decision ?? l.choice ?? ''
+    };
+    if (out.intvRep && !out.intvRep.name) {
+      out.intvRep = { ...out.intvRep, name: out.intvRep.n || out.intvRep.typeName || '신적 개입' };
+    }
+    return out;
+  });
+
+  if (s.activeRun.metrics) {
+    const m = s.activeRun.metrics;
+    m.pureScore = Number(m.pureScore ?? 1.0);
+    m.histImpact = Number(m.histImpact ?? 0);
+    m.turnCount = Number(m.turnCount ?? 0);
+    m.miracleCount = Number(m.miracleCount ?? 0);
+    m.consecutiveIdleTurns = Number(m.consecutiveIdleTurns ?? 0);
+    m.breakPity = Number(m.breakPity ?? 0);
+    if (!m.styleScores) m.styleScores = { 패왕: 0, 책사: 0, 불굴: 0, 기습: 0, 이단: 0 };
+  }
 
   if (s.activeRun.dimension) {
     const dm = s.activeRun.dimension;
@@ -168,6 +233,10 @@ export function sanitizeState(raw) {
     if (!Array.isArray(h.personality.arc)) h.personality.arc = [h.personality.temp || '미상'];
   }
 
+  if (s.activeRun.phase === 'FINALIZING' && s.activeRun.pendingFinalization) {
+    s.activeRun.pendingFinalization = normalizeFinalization(s.activeRun.pendingFinalization, s.activeRun);
+  }
+
   if (s.activeRun.phase === 'OBSERVING' && !s.activeRun.pendingDeathChoice && !s.activeRun.pendingFinalization && (!s.activeRun.currentChoices || !s.activeRun.currentChoices.length)) {
     s.activeRun.pendingFinalization = { ready: true };
   }
@@ -179,6 +248,8 @@ export function sanitizeState(raw) {
       chronicleSummary: [], record: { wins: 0, losses: 0 }, realmName: '-',
       signatureMove: null, mentorId: null, schismId: null, crossMentor: false, equippedRelicId: null
     }, h);
+    out.pureScore = Number(out.pureScore ?? 1.0);
+    out.lScore = Number(out.lScore ?? 0);
     out.artifacts = (out.artifacts || []).map((a, i) => normalizeArtifact(a, i)).filter(Boolean);
     out.authorities = (out.authorities || []).map((au, i) => Object.assign({ trigger: triggers[(idx + i) % 4] }, au));
     return out;
@@ -342,7 +413,7 @@ export async function callGeminiRobust(cfg, prompt, { isHigh = false, validator 
 }
 
 /* =========================================================
- * 4. Procedural Web Audio SFX Engine (Zero External Files)
+ * 4. Procedural Web Audio SFX Engine
  * ========================================================= */
 export const SFX = {
   _ctx: null,
